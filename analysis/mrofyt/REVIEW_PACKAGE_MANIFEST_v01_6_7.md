@@ -80,8 +80,8 @@ fd1755fb3607509b0d3e06dc8c6d6dc4e3712d7b23c74801567efde10bd6d192  mrofyt_risk.py
 43513abb03041ca34b426ad82fc434ed49997cef2dfb26b3e2765b1ee8180426  mrofyt_exitstudy.py (MROF-YT-W5-EXIT-1.0: wave five, when a winning run is ending -- eight tape signs against a plain 10-point trail on every 20-point run of the DEV tape, Holm over eight, at most three nominated; and the half-life curves 5 s .. 3 h of every wave-one and wave-three family; DEV only unless --evaluate --unblind; wave four's runner, hooks only; Amendment 25)
 755d5e9c574a661cc7da557f24db7810db5c3bcbf5762539e68f1457ae9ea460  tests_mrofyt_exitstudy.py (19 tests: the trail against a re-implementation, the run state, each sign, a planted exit edge found and noise rejected, the cooldown, the unblind refusal, causality under a cut tape, the abandoned-run wind-back, evaluate's two modes and the ledger, the half-life curve by hand, wave-one ledger identity and the frozen hash; Amendment 25)
 3bcd8c642dc8cf478d81cdd611bc594245dc489e95d8923696c2c3d1be6299b8  MROF_YT_WAVE5_EXIT_REGISTRATION.md (FROZEN 2026-10-26 before any recorded session was read by it; Amendment 25)
-f4c13bfce9c504df6f1b27b04fb2faff01ad1cb67a27fdcc13764f6cd85acd3e  mrofyt_context.py (MROF-YT-CTX-1.1; supersedes 708c38ef… — the export's file name may give the contract as NinjaTrader's newer "NQ SEP16" as well as "NQ 09-16", both read as NQ 09-16; two files of one contract (the same contract under both names, or two series without a month) stop the read before anything is computed instead of one overwriting the other's sessions; nothing else changed, Amendment 51; earlier 708c38ef… supersedes 09bf75a6… — the stamp check ranks only minutes at or above half the peak average volume, so a thin minute with a sharp jump cannot outrank the cash open; BOM-tolerant reading; one parsing loop shared with mrofyt_smt; a Tick export stops with that reason, Amendment 27; earlier MROF-YT-CTX-1.0: long, short or neither by 10:30 ET from NinjaTrader minute exports -- 13 features, 676 rules, month-clustered t, Benjamini-Hochberg; searched on 2019-06-01 .. 2026-06-30, judged on every session before 2019-06-01, which no study in this repository has read; each mode drops the other's bars unread; nothing from 2026-07-01; Amendment 25)
-51c0778ae9959741bb9ddbfd0d9db921f62b16a86727f83d60833418d159ed08  tests_mrofyt_context.py (22 tests; supersedes 7fbdefcc… — X14 the newer contract names read identically to the numbered ones, and a folder with one contract twice or two month-less series stops, Amendment 51; earlier 21 tests, 7fbdefcc… supersedes fc334024… — X6a the peak filter of the stamp check, Amendment 27; earlier 20 tests: both DST regimes, end-of-bar UTC stamps, contract names, the value area, a day's statistics, the stamp check and its two refusals, the front contract and the same-contract gap across a roll, a planted context edge found and the noise rate bounded over 40 datasets, the split never crossed, the July 2026 refusal, evaluate's two modes, causality; Amendment 25)
+01e8c8878cb12b94f7bfee7f289ef840f28dca6000ca5fb80d74da930f14f230  mrofyt_context.py (MROF-YT-CTX-1.1, the version string unchanged because the ledgers record reads by it; supersedes f4c13bfc… — the stamp check leaves the minutes of the cash close, 15:50 to 16:14 ET, out of the peak and of the ranking: on the real ES export the closing minute carried several times the open's volume with a sharper jump, and a correctly stamped file was refused; misstamped files are still refused; nothing else changed, Amendment 67; earlier MROF-YT-CTX-1.1; supersedes 708c38ef… — the export's file name may give the contract as NinjaTrader's newer "NQ SEP16" as well as "NQ 09-16", both read as NQ 09-16; two files of one contract (the same contract under both names, or two series without a month) stop the read before anything is computed instead of one overwriting the other's sessions; nothing else changed, Amendment 51; earlier 708c38ef… supersedes 09bf75a6… — the stamp check ranks only minutes at or above half the peak average volume, so a thin minute with a sharp jump cannot outrank the cash open; BOM-tolerant reading; one parsing loop shared with mrofyt_smt; a Tick export stops with that reason, Amendment 27; earlier MROF-YT-CTX-1.0: long, short or neither by 10:30 ET from NinjaTrader minute exports -- 13 features, 676 rules, month-clustered t, Benjamini-Hochberg; searched on 2019-06-01 .. 2026-06-30, judged on every session before 2019-06-01, which no study in this repository has read; each mode drops the other's bars unread; nothing from 2026-07-01; Amendment 25)
+739a46727f63ff76b9bd9a43f69760fae872f02a697cf1a73f51c58720db946b  tests_mrofyt_context.py (23 tests; supersedes 51c0778a… — X6e ES's shape, the closing minute outweighing the open, names 09:30, and the same day five hours late is still refused, Amendment 67; earlier 22 tests; supersedes 7fbdefcc… — X14 the newer contract names read identically to the numbered ones, and a folder with one contract twice or two month-less series stops, Amendment 51; earlier 21 tests, 7fbdefcc… supersedes fc334024… — X6a the peak filter of the stamp check, Amendment 27; earlier 20 tests: both DST regimes, end-of-bar UTC stamps, contract names, the value area, a day's statistics, the stamp check and its two refusals, the front contract and the same-contract gap across a roll, a planted context edge found and the noise rate bounded over 40 datasets, the split never crossed, the July 2026 refusal, evaluate's two modes, causality; Amendment 25)
 55539749c0d916c6035b443c125fb5e41a4e445bc1235f837c3334486372aed5  MROF_YT_CONTEXT_REGISTRATION.md (supersedes 2a62f740… — §1 and §10 state the stamp check's peak filter, a precision of the implementation made before any real bar was read, Amendment 27; FROZEN 2026-10-26; Amendment 25)
 9a2aca7a98aa2237dafc1520e51a993bcb48be872ec8954bc32f5d177adefb2e  mrofyt_levelbreak.py (MROF-YT-W6-LEVELBREAK-1.0: wave six part A -- L2 with a fixed, a STRUCTURAL and a FLOW-INVALIDATION stop, L4, and L2 filtered by TRAPPED volume, net of costs, Holm over five; DEV describes, a replay holdout folder (sessions before 2026-09-01 only) or the --unblind checkpoint judges; wave three's runner, hooks only; Amendment 26)
 1e2a0b8a6696c4b5be78dd5a16e9ffe61d2022755e1133972e6b45f9f22a4737  tests_mrofyt_levelbreak.py (11 tests: the path exit against wave three's reference scan, the structural stop, the flow invalidation, the trapped-volume hook, end to end with a suite-only plumbing detector, the trapped filter, evaluate's modes, the holdout folder rule, wave three unchanged, the wind-back; Amendment 26)
@@ -221,7 +221,7 @@ Archived source directives:
 ```
 55d598a3c2e5453b9c47675f76932455dca8689084fddfd4535e5b4907def942  ../../docs/prompts/MROF_ONE_COMPLETE_CLAUDE_PROMPT_1.md
 b2a0122b40e6ef140a1cb6fe7011068bfa3cc52039a75b19da54c9fc1e7ae389  ../../docs/prompts/MROF_GODS_EYE_VIEW_CLAUDE_PROMPT_PINOKIO.md (the dashboard directive, Amendment 12; archived from the upload as it was read — 166 lines — so the hash is of this archived copy)
-764016b03a07115ed94c1616619fd6aaa936ae9c017ee4854100b59e9ef167c1  ../../docs/MROF_RESEARCH_REFERENCE_AND_ROADMAP.md (outside research on which way, when, for how long and how far, on market makers and on option data and its listed prices, with the roadmap of the describing and forecasting tools; no result of this project; Amendment 66)
+4c9b8d11075fcfb2ecfd709068adb64eed2568e2d97d3f5a602a6289c2a8280d  ../../docs/MROF_RESEARCH_REFERENCE_AND_ROADMAP.md (outside research, the roadmap; supersedes 764016b0… — two working papers on Nasdaq-100 dealer gamma read in full (Khan; Cha), no result of this project, Amendment 67; earlier outside research on which way, when, for how long and how far, on market makers and on option data and its listed prices, with the roadmap of the describing and forecasting tools; no result of this project; Amendment 66)
 ```
 
 Delivered package (249 files, repo layout preserved so every suite runs
@@ -234,7 +234,7 @@ from inside it unchanged):
 ```
 cd analysis/mrofyt && for f in tests_*.py; do python3 "$f" | tail -1; done
 cd ../godseye && python3 tests_godseye.py | tail -1
-# run from inside the unzipped package: 1066/1066 + 46/46, identical to the repo
+# run from inside the unzipped package: 1067/1067 + 46/46, identical to the repo
 ```
 
 ## Predecessors — reverified unmodified
@@ -276,7 +276,7 @@ for f in tests_*.py; do python3 "$f" | tail -1; done
 | `tests_mrofyt_discover.py` | 17/17 |
 | `tests_mrofyt_exitstudy.py` | 19/19 |
 | `tests_mrofyt_costs_risk.py` | 15/15 |
-| `tests_mrofyt_context.py` | 22/22 |
+| `tests_mrofyt_context.py` | 23/23 |
 | `tests_mrofyt_levelbreak.py` | 11/11 |
 | `tests_mrofyt_smt.py` | 6/6 |
 | `tests_mrofyt_flowlevels.py` | 20/20 |
@@ -317,9 +317,9 @@ for f in tests_*.py; do python3 "$f" | tail -1; done
 | `tests_mrofyt_dealer33.py` | 10/10 |
 | `tests_mrofyt_range34.py` | 10/10 |
 | `tests_mrofyt_stress35.py` | 8/8 |
-| **wave-one to thirty-five, tools total** | **1066/1066** |
+| **wave-one to thirty-five, tools total** | **1067/1067** |
 | `../godseye/tests_godseye.py` | 46/46 |
-| **package total** | **1112/1112** |
+| **package total** | **1113/1113** |
 
 ## Runnable research commands
 
@@ -2446,3 +2446,44 @@ detector hash so registering wave two provably changed nothing.
     (06ce854a…, and RVMR's e348f035…). Battery: 1066/1066 + 46/46
     (`tests_mles_v12.py` and `tests_mrof_barexport.py` need the Mono
     compiler, `mcs`).
+
+67. **The stamp check on the real ES export (2026-11-29).** The
+    operator's NQ and ES exports from the export script arrived before
+    any rule had read them. Checked here with `mrofyt_exportcheck.py`:
+    both complete, 45 contracts each. Every read of the minute bars
+    begins with the stamp check, which finds the minute where volume
+    jumps most and refuses the file unless it is 09:30 ET. On ES it
+    named 15:59: the closing minute carries several times the open's
+    average volume, with a sharper jump over the minute before, so 09:30
+    fell below half the day's peak and was not even ranked. The stamps are right: the same file gives 09:30 once
+    the close is left out, and read deliberately as Eastern or as bar
+    starts it is still refused. NQ named 09:30 before and after.
+
+    `mrofyt_context.py` now leaves the minutes of the cash close, 15:50
+    to 16:14 ET, out of the peak and of the ranking, as Amendment 27
+    left out thin minutes. Its version string is unchanged, because the
+    ledgers record reads by it; the check decides only whether a file
+    is read, never what a read computes, so no earlier result changes.
+    `tests_mrofyt_context.py` gains X6e on ES's shape. No rule,
+    threshold, window or registration changed, and no bar was read by
+    any rule.
+
+    Two findings of the same check, which the operator is told and
+    nothing here changes: the ES export starts on ES 03-16, so the
+    autumn of 2015, before it became the front contract, holds one
+    hole the reads' own rule sees (2015-10-09 to 2015-10-19), more than
+    two months before the first session any rule uses; the ES reads
+    are to be run with `--gaps-ok`. And against the 43 NQ files
+    exported by hand, the export is identical bar for bar on every
+    contract to 2024 and differs on a small share of the bars of each
+    contract from 06-25 on, mostly in volume: the export asks the data
+    feed, the window exported what this computer had stored.
+
+    The research reference adds the two working papers on Nasdaq-100
+    dealer gamma read in full (Khan, a model with no estimates; Cha, a
+    QQQ rule whose option filter does not beat a rule without it).
+
+    Package V57: the same 249 files with these three changed. Nothing
+    frozen changed (06ce854a…, and RVMR's e348f035…). Battery:
+    1067/1067 + 46/46 (`tests_mles_v12.py` and `tests_mrof_barexport.py`
+    need the Mono compiler, `mcs`).

@@ -438,6 +438,7 @@ class Reader(object):
                                bars=n, sessions=len(aggs)))
 
     PEAK_SHARE = 0.5
+    CLOSE_MINUTES = range(950, 975)      # 15:50-16:14 ET, the cash close
 
     def open_minute(self):
         """The ET minute of day with the largest jump in average volume
@@ -446,9 +447,15 @@ class Reader(object):
         the peak average volume of the day: 570 (09:30) on correctly
         stamped exports. The peak filter keeps a thin minute with a
         sharp jump (08:30 on a news day, the Globex reopen) from
-        outranking the cash open."""
+        outranking the cash open. The minutes of the cash close, 15:50
+        to 16:14 ET, are left out of both the peak and the ranking: on
+        ES the closing minute carries several times the open's volume,
+        with a sharper jump, which would refuse a correctly stamped
+        file. Misstamped files move the close out of that window and
+        are still refused."""
         best, best_m = None, None
-        mins = sorted(m for m in self.minute_vol if self.minute_n[m])
+        mins = sorted(m for m in self.minute_vol if self.minute_n[m] and
+                      m not in self.CLOSE_MINUTES)
         avg = {m: self.minute_vol[m] / self.minute_n[m] for m in mins}
         peak = max(avg.values()) if avg else 0.0
         for prev, m in zip(mins, mins[1:]):

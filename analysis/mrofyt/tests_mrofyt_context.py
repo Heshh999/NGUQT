@@ -200,6 +200,26 @@ for m, (vol, n) in {509: (100.0, 10), 510: (2500.0, 10),      # 08:29 -> 08:30
 t('X6a: the stamp check ignores a thin minute with a sharper jump (08:30 '
   'at 25x but a tenth of the peak) and names 09:30',
   rk.open_minute()[0] == 570)
+# ES's shape: the closing minute has four times the open's volume and a
+# sharper jump; before the close was left out this named 15:59
+re_ = CX.Reader('ES')
+for m, (vol, n) in {569: (2400.0, 10), 570: (10000.0, 10),    # 4.2x
+                    600: (9000.0, 10), 958: (8500.0, 10),
+                    959: (40000.0, 10), 960: (18000.0, 10),   # 4.7x
+                    1260: (300.0, 10), 1261: (200.0, 10)}.items():
+    re_.minute_vol[m], re_.minute_n[m] = vol, n
+sh = CX.Reader('ES')                  # the same, five hours late
+for m, (vol, n) in {569 + 300: (2400.0, 10), 570 + 300: (10000.0, 10),
+                    958 + 300: (8500.0, 10), 959 + 300: (40000.0, 10)
+                    }.items():
+    sh.minute_vol[m], sh.minute_n[m] = vol, n
+t('X6e: on ES\'s shape, where the closing minute outweighs the open, the '
+  'stamp check leaves 15:50-16:14 out and names 09:30; the same day five '
+  'hours late is still refused',
+  re_.open_minute()[0] == 570 and
+  re_.check_stamps()['open_minute'] == '09:30' and
+  sh.open_minute()[0] != 570 and
+  list(CX.Reader.CLOSE_MINUTES) == list(range(950, 975)))
 t('X6b: the front contract is chosen by the PREVIOUS session\'s volume: '
   'still the old one on the first day the new one leads, the new one the '
   'day after',

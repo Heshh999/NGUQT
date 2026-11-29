@@ -77,10 +77,18 @@ do the opposite, which dampens them.
 | B's authors: the rule earned more after a five-day fall, read as dealers more likely short gamma (in sample, SPY) | Zarattini, Aziz, Barbon *(full)* |
 
 **Open questions.** The studies disagree about which side dealers are
-on in the same-day-options era. No published study measures Nasdaq-100
-dealer gamma, which sits in QQQ options, NDX index options and options
-on NQ futures. Free and cheap gamma figures assume dealers are short
-calls and long puts; open interest does not say who holds what.
+on in the same-day-options era. No public study found here measures
+Nasdaq-100 dealer gamma against Nasdaq-100 prices on real data; it sits
+in QQQ options, NDX index options and options on NQ futures. Free and
+cheap gamma figures assume dealers are short calls and long puts; open
+interest does not say who holds what.
+
+Two working papers from November 2026, both read in full:
+
+| Paper | What it is | What it shows |
+| --- | --- | --- |
+| Khan, Dealer gamma exposure, intraday volatility and liquidity in the NASDAQ-100 | a hedging-feedback model, a simulation and a design for testing it on NDX, QQQ and NQ; "no empirical estimates are reported" | in the model, dealers short gamma make five-minute moves continue and long gamma makes them reverse; five-minute volatility rises under both, so only daily ranges tell them apart; the end-of-day pattern appears only when hedging is done near the close. It calls the assumed dealer sign "the largest source of measurement error in any GEX study" |
+| Cha, Does option gamma exposure add anything to a trend rule? QQQ, 2018 to 2026 | a daily rule in QQQ filtered by the sign of a gamma reading built from S&P 500 options, 1 to 8 days to expiry | Sharpe 0.88 after costs against 1.02 for the trend rule alone and 0.70 for a rule using no option data, none of the differences significant; the theory's direction lost and was reversed; it fails the deflated Sharpe ratio at twelve documented trials, and its first 17 holdout days lost 5.3 %. The author's verdict: "a hypothesis that has not been ruled out" |
 
 **Tested here without option data:** wave thirty-three
 (`MROF_YT_WAVE33_DEALER_REGISTRATION.md`) reads the dealers' side from
@@ -267,6 +275,8 @@ York Fed's Liberty Street Economics, BIS bulletins, CME research.
 - Quantpedia, Do S&P 500 0DTE options increase market volatility? (Dim, Eraker, Vilkov; Adams, Fontaine, Ornthanalai): https://quantpedia.com/do-sp500-0dtes-options-increase-market-volatility/
 - Beckmeyer, Branger, Gayda, Retail traders love 0DTE options (summary): https://www.cxoadvisory.com/individual-investing/retail-0dte-option-trader-performance
 - Cboe, 0DTEs decoded: https://www.cboe.com/insights/posts/0-dt-es-decoded-positioning-trends-and-market-impact
+- Khan, Dealer gamma exposure, intraday volatility and liquidity in the NASDAQ-100: https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7699738
+- Cha, Does option gamma exposure add anything to a trend rule? A daily test on QQQ, 2018 to 2026: https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7715198
 - Glassnode, the problem with open-interest-based gamma: https://research.glassnode.com/gamma-exposure/
 - Safari, Schmidhuber, Trends and reversion from minutes to decades: https://arxiv.org/abs/2501.16772
 - Kurth, Eisler, Rej, Bouchaud, Is trend still your friend?: https://arxiv.org/abs/2607.01550
