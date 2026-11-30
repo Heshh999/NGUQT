@@ -129,3 +129,28 @@ sessions from 2026-07-01. Nothing about trading changes by this file.
 - None of the three: about as likely as not.
 - B's mean on BIG30 sessions above its mean on the others, on ES and
   on RTY: about two in three.
+
+## Implementation record — 2026-11-30
+
+`mrofyt_use37.py`, `tests_mrofyt_use37.py` (8 tests), written after
+this file was frozen and before any bar was read by it; verified on
+days worked out by hand and on synthetic exports, never on market
+evidence. Nothing above this line was changed.
+
+| registered | implemented as | precision |
+| --- | --- | --- |
+| §1 the sessions | `readings` | wave thirty-six's `table`, `usable` and `walk`, without an events file: FIVE, THIRTY and BASE have no event input, so the forecasts are those of its report with or without one. A session is this file's when it has all three forecasts and the usual of each |
+| §2 the usual | `usual` | the mean of the logs over the 14 rows before the session in wave thirty-six's table (the eligible sessions with a range, in their order); none with fewer than 14 or when one of them lacks the quantity |
+| §2 BIG and q | `big`, `ratio` | "above" is strict; q is the exponential of the 10:00 forecast less its usual |
+| §3 ABIG and BBIG | `rules` | wave twenty-six's `rule_a` and wave thirty's `rule` at B's own times over this file's sessions, which the suite sets against wave twenty-four's `trade_a` and `rule_b` trade for trade; then only the trades of BIG5 and of BIG30 sessions |
+| §3 BSIZE | `rules` | B's trades with the leverage min(2 % ÷ (σ × q), 4), σ being wave twenty-six's `b_inputs` volatility; gross, cost and the number of position changes are B's |
+| §1 a session's result | `session_x` | wave twenty-four's `nets` in the rule's own sizing, 0 on a session without a trade; A's sessions are all of this file's, B's those with B's bounds and volatility |
+| §4 the bar | `judged` | wave twenty-four's `judge` on the rule's trades in this file's sessions, under wave twenty-five's costs for the market |
+| §4 Sharpe and fall ratio | `Y.perf`, `gains`, `decide` | wave thirty-two's `perf` on the session results; a rule or a change without a fall ratio (its mean is not above 0) gains nothing |
+| §5 beside | `split`, `quarters`, `judge_all` | wave thirty-three's `compare`; the years are calendar years; a session's quarter is its rank by q (ties by date) times 4 over the count, whole part; the mean leverage is over the rule's trades |
+| §6 once | `main`, `read_made`, `record_read` | each market is read once, recorded in the minute-history ledger before anything is shown; the index file and the output are checked before the bars are read, and a run that stops uses nothing up. The reader's own gate keeps out every session from 2026-07-01 |
+
+**Dry run, on synthetic data only.** On random-walk tapes the report
+ran end to end and A and B over this file's sessions were wave
+twenty-four's own trades. This shows that the code measures what this
+file says; it says nothing about the market.

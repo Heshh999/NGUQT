@@ -137,7 +137,11 @@ the smoother model, pooled slopes, the gap at the open, the first 5
 and the first 30 minutes, and whether the forecast's odds come true as
 often as they say. Wave thirty-one
 (`MROF_YT_WAVE31_SIZING_REGISTRATION.md`) asks whether a range regime
-used for size makes A and B steadier.
+used for size makes A and B steadier. Wave thirty-seven
+(`MROF_YT_WAVE37_USE_REGISTRATION.md`) puts the forecast to use: A on
+the days the 09:35 forecast calls bigger than usual, B on the days the
+10:00 forecast does, and B sized by that forecast, each against its
+own rule.
 
 ## 6. What a trade costs: market makers
 
@@ -224,6 +228,7 @@ that signs dealer positions.
 | 34 | does the options market's forecast of the range beat HAR? | judged |
 | 35 | how often would the account plan lose the account, and at what size is that rare? | planning only |
 | 36 | what do the gap, yesterday's move, event days, a smoother model, pooled slopes and the first minutes add to the range forecast, and are its odds honest? | judged |
+| 37 | do A and B do better on the days the forecast calls big, or B sized by the forecast? | three rules judged |
 
 **Next, after those reads**
 

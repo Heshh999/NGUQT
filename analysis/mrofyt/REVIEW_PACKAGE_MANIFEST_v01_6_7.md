@@ -200,6 +200,9 @@ fec0670061c6d773992bc31398d65b09dde4e478fb26d39d81763456b3038772  tests_mrofyt_s
 46c15c338a23d4ed949fd01d64537114dddf8d7a18b2a8757724a730dcb67d5d  MROF_YT_WAVE36_RANGE2_REGISTRATION.md (FROZEN 2026-11-30 before the tool was written, before any forecast was computed on any bar, and before any report of wave thirty-four or of any wave on ES or RTY was seen: how far, second version. The log of the cash range, of the range after 09:35 and of the range after 10:00, each year fitted on the sessions before it. Eight statements, each a change judged by what it adds to the forecast before it: the index's week and month, yesterday's move, event days, four weighted means in place of HAR, the gap at the open, one set of slopes for the three markets, the first five and the first thirty minutes. HELD when d is above 0 on ES and on RTY and, over both, with a weekly t of 2.5 or more; NQ is reported. ODDS HONEST when the base forecast's 50, 80 and 90 % calls came true within 4 points on ES and on RTY. The combination of what is held is left to a later file on the sessions from 2026-07-01, which this wave never reads; the implementation record was added with the tool; Amendment 68)
 171b95cdf84173bb6f6d7f4872e7ce04e82e90197c1df75c4284a79917af7ee8  mrofyt_range36.py (MROF-YT-W36-RANGE2-1.0: wave thirty-four's rows with the new inputs, each from what is known at its hour; least squares with a constant in plain Python, an input that is 0 on every session of a fit given 0; the walk forward for any of the three quantities with the level errors of each year's fit; the odds counted in whole calls; the rank correlation; each market read once and recorded before anything is shown; the pooled fit and the verdicts from the three reports, the bar put to unrounded numbers; Amendment 68)
 d5f9c3401757ff7b83167a5bd396d82fb770201697fca25c203ea04fe49542fb  tests_mrofyt_range36.py (12 tests: the three quantities and every input by hand, with a trading day that is not an eligible session; least squares with a constant against wave thirty-four's and with an input of 0; the walk forward against a rule that changes in the forecast year, the level errors and the odds by hand, the 4 points at their edge; a market's numbers against least squares worked out apart on a tape whose range follows the gap and the first minutes; the rank correlation with ties; the events left out and an event kind unseen before a year; the pooled fit against a fit with one column a market, and reports whose rows are not their own refused; the verdicts on fabricated reports, a weekly t just under and just over 2.5; the once-only reads and the ledger through the command; what is printed; the registration's tables and constants; Amendment 68)
+3127c6ffa5d804a824843f15a1eb0839f0171751384bf36ea806db3cc41923aa  MROF_YT_WAVE37_USE_REGISTRATION.md (FROZEN 2026-11-30 before its tool was written, before any forecast of waves thirty-four or thirty-six was computed on any bar, and before any report of those waves or of any wave on ES or RTY was seen: A and B with the forecast. BIG5 when wave thirty-six's 09:35 forecast of the rest of the day is above the mean of the 14 sessions before, BIG30 the same at 10:00. ABIG is A on BIG5 sessions, BBIG is B on BIG30 sessions, BSIZE is B with its volatility multiplied by the 10:00 forecast over the usual. Each is BETTER THAN its rule when it passes wave twenty-four's bar on NQ, ES and RTY and, on ES and on RTY, the rule's Sharpe is above 0, the change's is at least 1.05 times it and its fall ratio is lower. Sessions from 2026-07-01 are never read; the implementation record was added with the tool; Amendment 69)
+b1cc7d9c8754f55ae432d524651cf32617ae64646a81fb53cf6a66eb0541b653  mrofyt_use37.py (MROF-YT-W37-USE-1.0: wave thirty-six's own table and walk for the three forecasts; the usual of the 14 sessions before; A by wave twenty-six and B by wave thirty over the sessions that have a forecast; the three changes; wave twenty-four's bar and wave thirty-two's Sharpe and fall ratio under wave twenty-five's costs; the big days against the others by wave thirty-three's comparison; each market read once and recorded before anything is shown; the verdict from the three reports; Amendment 69)
+ecc60bf52eb8e8b02bae9da0ff01c7a262bd629099ef29a8d8d3ed9163ee6d42  tests_mrofyt_use37.py (8 tests: the usual by hand; the forecasts against wave thirty-six's own walk, BIG strictly above, q by hand; A and B against wave twenty-four's own trades, the three changes and BSIZE's leverage by hand; a market's numbers against independent sums; the verdict on fabricated reports, the 1.05 at its edge; the once-only reads and the ledger through the command under the market's costs; what is printed; the constants against the registration; Amendment 69)
 ```
 
 Frozen DEV results (Amendment 24; shipped in the package from V26 because `tests_mrofyt_costs_risk.py` reproduces them):
@@ -224,10 +227,10 @@ Archived source directives:
 ```
 55d598a3c2e5453b9c47675f76932455dca8689084fddfd4535e5b4907def942  ../../docs/prompts/MROF_ONE_COMPLETE_CLAUDE_PROMPT_1.md
 b2a0122b40e6ef140a1cb6fe7011068bfa3cc52039a75b19da54c9fc1e7ae389  ../../docs/prompts/MROF_GODS_EYE_VIEW_CLAUDE_PROMPT_PINOKIO.md (the dashboard directive, Amendment 12; archived from the upload as it was read — 166 lines — so the hash is of this archived copy)
-ed58df819d3fc7e0a8309fc08823a80795328f0f2f2786cf5ad587ac2b74e0f3  ../../docs/MROF_RESEARCH_REFERENCE_AND_ROADMAP.md (outside research, the roadmap; supersedes 4c9b8d11… — four studies of the range forecast read in full (Kambouroudis, McMillan and Tsakou; Bollerslev, Hood, Huss and Pedersen; Engle, Sokalska and Chanda; Astreka) and wave thirty-six in the roadmap, no result of this project, Amendment 68; earlier 4c9b8d11… supersedes 764016b0… — two working papers on Nasdaq-100 dealer gamma read in full (Khan; Cha), no result of this project, Amendment 67; earlier outside research on which way, when, for how long and how far, on market makers and on option data and its listed prices, with the roadmap of the describing and forecasting tools; no result of this project; Amendment 66)
+bc34fe3e7c80ab646d7b5e802d91e35b91c0773b2e048302c66801cc29d0bec5  ../../docs/MROF_RESEARCH_REFERENCE_AND_ROADMAP.md (outside research, the roadmap; supersedes ed58df81… — wave thirty-seven in the roadmap, Amendment 69; earlier ed58df81… supersedes 4c9b8d11… — four studies of the range forecast read in full (Kambouroudis, McMillan and Tsakou; Bollerslev, Hood, Huss and Pedersen; Engle, Sokalska and Chanda; Astreka) and wave thirty-six in the roadmap, no result of this project, Amendment 68; earlier 4c9b8d11… supersedes 764016b0… — two working papers on Nasdaq-100 dealer gamma read in full (Khan; Cha), no result of this project, Amendment 67; earlier outside research on which way, when, for how long and how far, on market makers and on option data and its listed prices, with the roadmap of the describing and forecasting tools; no result of this project; Amendment 66)
 ```
 
-Delivered package (252 files, repo layout preserved so every suite runs
+Delivered package (255 files, repo layout preserved so every suite runs
 from inside it unchanged):
 
 ```
@@ -237,7 +240,7 @@ from inside it unchanged):
 ```
 cd analysis/mrofyt && for f in tests_*.py; do python3 "$f" | tail -1; done
 cd ../godseye && python3 tests_godseye.py | tail -1
-# run from inside the unzipped package: 1079/1079 + 46/46, identical to the repo
+# run from inside the unzipped package: 1087/1087 + 46/46, identical to the repo
 ```
 
 ## Predecessors — reverified unmodified
@@ -321,9 +324,10 @@ for f in tests_*.py; do python3 "$f" | tail -1; done
 | `tests_mrofyt_range34.py` | 10/10 |
 | `tests_mrofyt_stress35.py` | 8/8 |
 | `tests_mrofyt_range36.py` | 12/12 |
-| **wave-one to thirty-six, tools total** | **1079/1079** |
+| `tests_mrofyt_use37.py` | 8/8 |
+| **wave-one to thirty-seven, tools total** | **1087/1087** |
 | `../godseye/tests_godseye.py` | 46/46 |
-| **package total** | **1125/1125** |
+| **package total** | **1133/1133** |
 
 ## Runnable research commands
 
@@ -2533,3 +2537,37 @@ detector hash so registering wave two provably changed nothing.
     files). Nothing frozen changed (06ce854a…, and RVMR's e348f035…).
     Battery: 1079/1079 + 46/46 (`tests_mles_v12.py` and
     `tests_mrof_barexport.py` need the Mono compiler, `mcs`).
+
+69. **Wave thirty-seven: A and B with the forecast (2026-11-30).** The
+    forecasts of waves thirty-four and thirty-six exist to grade A and
+    B: take the signal or not, and at what size. Once a forecast or a
+    result on ES or RTY has been seen, the ten years can no longer
+    test that use cleanly, so `MROF_YT_WAVE37_USE_REGISTRATION.md` was
+    frozen on the same day as wave thirty-six, before its tool was
+    written and before any forecast was computed on any bar.
+
+    At 09:35, where A enters, the session is BIG5 when wave
+    thirty-six's forecast of the rest of the day is above the mean of
+    the 14 sessions before; at 10:00, B's first decision, BIG30 the
+    same way. Three changes: A on BIG5 sessions only; B on BIG30
+    sessions only; B on every session with its volatility multiplied
+    by the 10:00 forecast over the usual. Each is judged against its
+    own rule by wave thirty-three's bar: it passes wave twenty-four's
+    bar on NQ, ES and RTY, and on ES and on RTY the rule's Sharpe is
+    above 0, the change's is at least 1.05 times it and its fall ratio
+    is lower. A better change goes on only if its rule passes wave
+    twenty-five, and only after a later file has confirmed the
+    forecast and its use together on the sessions from 2026-07-01,
+    which this wave never reads.
+
+    `mrofyt_use37.py` takes the forecasts from wave thirty-six's own
+    table and walk; `tests_mrofyt_use37.py` (8) sets A and B over the
+    sessions that have a forecast against wave twenty-four's own
+    trades. No bar has been read by this wave.
+
+    Package V59 adds the registration, the tool and its suite (255
+    files); V58 (0cf468ae…, 252 files, waves to thirty-six) was built
+    and tested and is superseded by it. Nothing frozen changed
+    (06ce854a…, and RVMR's e348f035…). Battery: 1087/1087 + 46/46
+    (`tests_mles_v12.py` and `tests_mrof_barexport.py` need the Mono
+    compiler, `mcs`).
