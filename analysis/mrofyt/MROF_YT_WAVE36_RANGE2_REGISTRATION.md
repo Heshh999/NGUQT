@@ -224,3 +224,38 @@ reported, never judged.
 - **ODDS HONEST:** about one in two.
 - The first 30 minutes' rank correlation with what is left of the day:
   near the published 0.4 to 0.6; with OPEN30's error: clearly lower.
+
+## Implementation record — 2026-11-30
+
+`mrofyt_range36.py`, `tests_mrofyt_range36.py` (12 tests), written
+after this file was frozen and before any bar was read by it; verified
+on days worked out by hand and on synthetic exports, never on market
+evidence. Nothing above this line was changed.
+
+| registered | implemented as | precision |
+| --- | --- | --- |
+| §1 the three quantities | `W34.cash_range`, `rest_range`, `table` | R is wave thirty-four's. R after 09:35 and after 10:00 are the highest of the minute highs less the lowest of the minute lows from minute 6 and from minute 31 to minute 390, over wave twenty-four's open. A session without one of the three has no logarithm and is not compared |
+| §2 H and I | `W34.table` | wave thirty-four's own rows: "previous eligible sessions" are the eligible sessions with a range, in their order |
+| §2 I3 | `iv_means` | the last 1, 5 and 22 values of the index dated before the session's date, when the last is at most 5 calendar days before and 22 exist; the older values have no age limit |
+| §2 L | `table`, `sizes` | the return wave twenty-four's chain holds for the trading day before the session, which need not be an eligible session; no return there, no input. The two sizes are in per cent; least squares does not depend on the unit |
+| §2 EV | `table`, `W34.read_events` | wave thirty-four's events file; FOMC_UNSCHEDULED may be in it and is not an input |
+| §2 E | `table` | every previous eligible session with a range, the newest weighted 1 and each one before it c ÷ (1 + c) times the one after it; the weights are divided by their sum; 22 previous sessions are needed |
+| §2 G | `table`, `sizes` | wave twenty-four's open over its previous close (the previous trading day's cash close on the session's own contract), in per cent |
+| §2 F5 and F30 | `first_range`, `table` | the range of the first 5 and of the first 30 minute bars over the open; the sum of their volumes over the mean of the same sum on the 14 eligible sessions before. A range or a volume of 0 has no logarithm, and the session is not compared |
+| §2 compared | `usable` | all three quantities and every input of the table; EV exists whenever an events file is given, and without one EVENTS is neither fitted nor reported |
+| §2 an input that is 0 | `solve` | such an input is left out of that fit and its coefficient is 0. The fit is worked on the inputs less their means, which is the least squares with a constant; the suite sets it against wave thirty-four's `ols`. An input that never moves and is not 0 does not determine a fit and stops the run with nothing recorded |
+| §3 walk-forward | `walk`, `fit`, `W34.forecast_years` | wave thirty-four's years; they are in each report |
+| §3 POOLED | `rows_of`, `pooled_fit`, `pooling` | from the three reports' rows (log R and BASE's four inputs, to ten decimals). Each market's rows less that market's own means over the fitting sessions, one least squares over all of them, each market's level from its means: the same fit as one 0-or-1 input a market, which the suite checks. BASE is worked out again from the rows and must give back the report's mean loss, or nothing is decided |
+| §3 d and HELD | `evaluate`, `over_both`, `judge`, `decide` | d per scored session is in each market's report to nine decimals. The bar is put to the unrounded mean and weekly t (wave twenty-eight's `stats`); "above 0" is strict. A statement without a report of it from ES or from RTY is NOT TESTED |
+| §3 what it leads to | `decide`, `CHANGES` | the next forecast is listed, never fitted or used here |
+| §4 the odds | `level_errors`, `odds`, `within` | the levels are whole per cents; k is the whole part of (level × count + 99) ÷ 100; "at or below" counts as came true; within 4 points when 100 × the calls that came true differs from level × the sessions by at most 4 × the sessions |
+| §5 beside | `evaluate`, `ranks`, `rank_corr` | R² as wave thirty-four's. A rank correlation needs three sessions and a spread in both. The fit on every compared session and the spread of the out-of-sample errors are in the report for each of the eleven forecasts fitted on one market |
+| §6 once | `main`, `read_made`, `record_read` | each market is read once, recorded in the minute-history ledger before anything is shown; the index file, the events file and the output are checked before the bars are read, and a run that stops uses nothing up. The reader's own gate keeps out every session from 2026-07-01 |
+
+**Dry run, on synthetic data only.** On a tape built so that a day's
+range follows its gap and its first minutes, GAP ADDS, FIVE ADDS and
+THIRTY ADDS came out with d above 0, as they must on such a tape, and
+the forecasts, the odds and the pooled fit agreed with an independent
+linear-algebra library to the rounding of the reports. This shows that
+the code measures what this file says; it says nothing about the
+market.

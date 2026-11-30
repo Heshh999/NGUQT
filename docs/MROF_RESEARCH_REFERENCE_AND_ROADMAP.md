@@ -1,7 +1,8 @@
 # MROF research reference and roadmap — describing and forecasting NQ
 
-Written 2026-11-28. This file holds **outside research and the plan
-only**. It holds none of this project's results; those stay with the
+Written 2026-11-28; four papers on the range forecast read in full
+were added on 2026-11-30. This file holds **outside research and the
+plan only**. It holds none of this project's results; those stay with the
 operator. Where a registration in `analysis/mrofyt/` tests an idea, it
 is named. **THIS PROJECT DOES NOT AUTHORIZE LIVE TRADING.**
 
@@ -120,11 +121,21 @@ The most forecastable part.
 | Volatility from falls predicts more than volatility from rises | Patton, Sheppard 2015 |
 | News releases: the size of the reaction grows with the surprise and is absorbed within about a minute; no reliable drift after | LSEG; CME research |
 | Volatility-managed sizing fails out of sample across about a hundred strategies | Cederburg and co-authors (via Alpha Architect) |
+| Ten stock indices, 2001 to 2019, one day ahead. For the Nasdaq-100, adding implied volatility (VXN) to HAR cut the forecast error by about 13 %; the gap from yesterday's close to today's open alone cut it 9 %, and yesterday's up or down move 7 %; the three together cut it 22 %, the best of sixteen models. The gap and yesterday's move without any option data did about as well as implied volatility alone. Volatility of volatility added nothing for the Nasdaq-100. The models with the gap were the most accurate and a little too cautious in a value-at-risk check | Kambouroudis, McMillan, Tsakou 2021 *(full)* |
+| 58 markets. Volatility divided by its own average behaves alike in all of them. A smoother model than HAR (four exponentially weighted averages, centred near 1, 5, 25 and 125 days) and one set of coefficients for every market each forecast better out of sample than HAR fitted market by market: for stock indices the share explained rose from 41 % to 47 % pooled, 48 % with the smoother model and 51 % with both. The tables are a month ahead; an appendix says the same held at a day and a week, without numbers. Up and down volatility and jumps did not help at a month. No implied volatility is used | Bollerslev, Hood, Huss, Pedersen 2018 *(full)* |
+| Intraday volatility as the day's forecast times the time of day times how today is running; the last part improved forecasts for about three stocks in five, and pooling stocks helped. Three months of US stocks in 2000, the daily forecast bought from a vendor: a design, not evidence about futures | Engle, Sokalska, Chanda 2005 *(full)* |
+| NQ and ES, December 2024 to August 2026. The range of the first 30 minutes had a rank correlation with the range after 10:00 of 0.59 on the sessions it was built on and 0.43 on the 2026 sessions held back (ES: 0.56); the direction of the first 30 minutes carried over on 53.7 % of sessions, not separable from a coin. It does not ask what the first 30 minutes add to a forecast made before the open, and has no control for event days | Astreka 2026 *(full; a trading-research site, not peer-reviewed)* |
 
 **Tested here:** wave thirty-four
 (`MROF_YT_WAVE34_RANGE_REGISTRATION.md`) sets VIX, VXN and RVX against
 HAR and a plain average range, with downside volatility, RVMR, expiry
-days and event days reported beside. Wave thirty-one
+days and event days reported beside. Wave thirty-six
+(`MROF_YT_WAVE36_RANGE2_REGISTRATION.md`) asks what the four studies
+above suggest, each change judged by what it adds to the forecast
+before it: the index's week and month, yesterday's move, event days,
+the smoother model, pooled slopes, the gap at the open, the first 5
+and the first 30 minutes, and whether the forecast's odds come true as
+often as they say. Wave thirty-one
 (`MROF_YT_WAVE31_SIZING_REGISTRATION.md`) asks whether a range regime
 used for size makes A and B steadier.
 
@@ -212,12 +223,14 @@ that signs dealer positions.
 | 33 | does B work when dealers are likely short gamma, read from price? | reported; two rules judged |
 | 34 | does the options market's forecast of the range beat HAR? | judged |
 | 35 | how often would the account plan lose the account, and at what size is that rare? | planning only |
+| 36 | what do the gap, yesterday's move, event days, a smoother model, pooled slopes and the first minutes add to the range forecast, and are its odds honest? | judged |
 
 **Next, after those reads**
 
 1. **The state sheet:** one line a session, written before the open and
-   at fixed times: expected range (wave thirty-four's forecast), RVMR,
-   FALL, MODE, calendar and event flags.
+   at fixed times: expected range (wave thirty-four's forecast, and
+   what wave thirty-six holds once it is confirmed), RVMR, FALL, MODE,
+   calendar and event flags.
 2. **The odds tables:** for each state, how often A and B won and how
    far the day went, on data read so far; labelled as exposed.
 3. **The forward log:** the sheet's forecasts written down before the
@@ -226,8 +239,9 @@ that signs dealer positions.
    retired.
 5. **The prop account's own rules** in place of wave twenty-six's
    account, once the firm is known.
-6. **Event dates** for CPI and employment reports from the official
-   archives, added to the events file.
+6. **The next range forecast:** the changes wave thirty-six holds,
+   confirmed together on the sessions from 2026-07-01 by a file frozen
+   before they are read; odds only if they proved honest.
 
 **Later, and only on unread data**
 
@@ -287,6 +301,10 @@ York Fed's Liberty Street Economics, BIS bulletins, CME research.
 - Albers, VIX1D next-day volatility forecasts: https://ideas.repec.org/a/wly/jfutmk/v45y2025i11p2092-2108.html
 - HARd to Beat, HAR against machine learning: https://arxiv.org/html/2406.08041v1
 - Patton, Sheppard, Good volatility, bad volatility: https://public.econ.duke.edu/~ap172/Patton_Sheppard_Realized_Semivariance_7oct11.pdf
+- Kambouroudis, McMillan, Tsakou, Forecasting realized volatility: the role of implied volatility, leverage effect, overnight returns and volatility of realized volatility: https://doi.org/10.1002/fut.22241
+- Bollerslev, Hood, Huss, Pedersen, Risk everywhere: modeling and managing volatility: https://pure.au.dk/ws/files/154593513/Bollerslev_2018_Risk_everywhere_VOR.pdf
+- Engle, Sokalska, Chanda, Forecasting intraday volatility in the US equity market: https://archive.nyu.edu/handle/2451/26361
+- Astreka, Does the first 30 minutes predict the rest of the NQ trading day?: https://www.astreka.com/market-insights/does-the-first-30-minutes-predict-the-rest-of-the-nq-trading-day
 - LSEG, How markets react to CPI surprises: https://www.lseg.com/content/dam/data-analytics/en_us/documents/ebooks/lseg-tick-history-research-paper-how-markets-react-to-cpi-surprises.pdf
 - CME, How FX and equities trade economic data: https://www.cmegroup.com/insights/economic-research/2025/how-fx-equities-trade-economic-data-sets.html
 - Alpha Architect, The performance of volatility-managed portfolios: https://alphaarchitect.com/the-performance-of-volatility-managed-portfolios/
