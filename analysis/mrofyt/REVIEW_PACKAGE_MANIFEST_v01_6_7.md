@@ -2598,3 +2598,27 @@ detector hash so registering wave two provably changed nothing.
     checked. It has holes in October 2015 and the same April 2023 days
     the feed lacks; it is read with `--gaps-ok` as the others are.
 
+71. **Wave twenty-nine was read: nothing qualifies (2026-12-01).** The
+    operator ran the speed study once on the recordings on 2026-12-01.
+    The read is in the operator's `MROF_W29_SPEED_READS.json`; the
+    report and the saved panel are with the operator and not in this
+    repository. Run again here from the saved panel, the tool gave the
+    same report, number for number.
+
+    **The verdict, by §6:** no way to trade the tape qualifies at 60
+    seconds or more: not taking, not joining, not the deep orders.
+    Nothing was frozen. By the registration there is then nothing to
+    confirm: §8 is not run, the sessions from 2026-11-16 stay unread
+    for a later wave, and no variant of this wave is tried on the
+    sessions it read.
+
+    Two facts about the recordings, for whoever reads the report: not
+    every session the exposure ledger names was in the folders, and the
+    micro contract's recordings end before the last weeks, so its
+    inputs were missing on part of the sessions the forecast was judged
+    on. The verdict stands as read.
+
+    The tape's spread, measured over whole sessions for the first time,
+    is in the report. It bears on what an A or B trade costs, which
+    wave twenty-five's 2c measures and which has not been run yet.
+
