@@ -2594,3 +2594,7 @@ detector hash so registering wave two provably changed nothing.
     is said here before any result on them exists. HG's check wrote no
     report; HG is not read until it has one.
 
+    Added the same day, before HG was read: HG was exported again and
+    checked. It has holes in October 2015 and the same April 2023 days
+    the feed lacks; it is read with `--gaps-ok` as the others are.
+
