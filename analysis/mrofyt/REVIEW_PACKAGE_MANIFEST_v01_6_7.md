@@ -2571,3 +2571,26 @@ detector hash so registering wave two provably changed nothing.
     (06ce854a…, and RVMR's e348f035…). Battery: 1087/1087 + 46/46
     (`tests_mles_v12.py` and `tests_mrof_barexport.py` need the Mono
     compiler, `mcs`).
+
+70. **Holes in the other markets' exports, said before any read
+    (2026-12-01).** The operator's exports of RTY, CL, NG, GC, SI, HG,
+    6E, 6J and BTC, made with the export script, were checked with
+    `mrofyt_exportcheck.py` before any rule read them. No price, range
+    or result was looked at; the check reports contracts, dates and
+    holes only.
+
+    RTY starts with CME's contract in July 2017. It has one hole the
+    reads' rule sees: no trading day between 2023-04-05 and
+    2023-04-17. The contract that spans it, RTY 06-23 (from 2022-12-13
+    to 2023-06-16), came back from the feed with those days missing,
+    so the feed has no bars for them and a new export would give the
+    same. The same days are missing from NG, GC, SI, 6E, 6J and BTC;
+    NQ, ES and CL have them. CL, NG and 6E also have holes in 2015,
+    and BTC in its first years (2017 to 2020).
+
+    As wave twenty-five's reads and wave twenty-eight's gate 2 allow
+    where the feed has no bars for the missing days, every read of
+    RTY, CL, NG, GC, SI, 6E, 6J and BTC is made with `--gaps-ok`; this
+    is said here before any result on them exists. HG's check wrote no
+    report; HG is not read until it has one.
+
