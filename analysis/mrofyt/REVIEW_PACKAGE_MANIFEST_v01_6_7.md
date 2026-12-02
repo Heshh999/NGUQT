@@ -2622,3 +2622,89 @@ detector hash so registering wave two provably changed nothing.
     is in the report. It bears on what an A or B trade costs, which
     wave twenty-five's 2c measures and which has not been run yet.
 
+72. **RTY and seven other markets were read; every read of NQ and of
+    ES stopped before a bar was read (2026-12-02).** The operator ran
+    the lines of waves twenty-five, twenty-six, twenty-eight and thirty
+    to thirty-seven. The reports are with the operator and not in this
+    repository; what follows is verdicts only.
+
+    **What was read.** RTY, once by each of waves twenty-five (2a),
+    twenty-six, thirty, thirty-one, thirty-two, thirty-three,
+    thirty-four, thirty-six and thirty-seven. CL, NG, GC, SI, HG, 6E
+    and 6J, once each by wave twenty-eight. Each read is in the
+    operator's `MROF_MINUTE_HISTORY_EXPOSURE.json`.
+
+    **What stopped, with nothing computed and nothing recorded.** Every
+    read of ES (nine), of NQ's ten years (seven) and of NQ's later
+    months (five), and wave thirty-five's account stress. The two
+    export folders held a zipped copy of a contract file beside the
+    file itself (two contracts in ES's folder, one in NQ's), and the
+    minute reader refuses two files of one contract. The eight
+    `--decide` lines stopped for want of those reports. The copies are
+    moved out of the folders and the same lines are run again; no tool
+    and no rule changes. BTC stopped at wave twenty-eight's gate 3: its
+    export holds every monthly contract, and too few of its sessions
+    are eligible (a complete day session needs a bar in nearly every
+    minute). By the registration a market that never passes gates 1
+    to 3 is never read.
+
+    **What RTY alone settles, under the rules as frozen.**
+
+    - *Wave twenty-five.* On RTY, A fails the bar, B fails the bar and
+      E passes it. By §3 a rule goes on only when it passes on ES and
+      on RTY: **A and B do not go on to the third step, whatever ES
+      shows**, and no variant of them is tried on this wave's data. E
+      waits for ES and for the later months.
+    - *Wave twenty-six.* A1 and A3 fail the bar on RTY and are
+      dropped. A2 passes it there; a change goes on only if A passes
+      wave twenty-five, so none goes on.
+    - *Wave thirty.* BF and BT fail the bar on RTY: NOT BETTER. The
+      verdict on the clocks (BS) waits for NQ and ES.
+    - *Wave thirty-one.* On RTY neither measure is better for B, and
+      RVMR is not better for A. Nothing can go on for a rule that did
+      not pass wave twenty-five.
+    - *Wave thirty-two.* BL is NOT BETTER: it fails the bar on RTY,
+      where B's Sharpe is not above 0. LATE-HEAVY is NOT HELD on RTY.
+    - *Wave thirty-three.* BFALL and BMODE are NOT BETTER. FALL HELPS
+      and MODE HELPS are NOT HELD on RTY, so neither holds on both.
+      MODE PERSISTS is HELD on RTY and waits for ES.
+    - *Wave thirty-four.* The mean of d is not above 0 on RTY: the
+      options market's forecast DOES NOT ADD, and by the registration
+      the describing tool's expected range starts from HAR.
+    - *Wave thirty-six.* GAP ADDS is NOT HELD: its d is not above 0 on
+      RTY. On RTY the six other statements read there have d above 0
+      and BASE's odds are within the 4 points; all wait for ES, and
+      POOLING HELPS for the three reports. Its statements are judged
+      against BASE as registered; the later file that confirms the
+      next forecast sets it against HAR as well.
+    - *Wave thirty-seven.* ABIG, BBIG and BSIZE each fail the bar on
+      RTY: NOT BETTER, all three.
+
+    **Wave twenty-eight.** Six markets were judged (CL, NG, GC, SI, HG,
+    6E); 6J was left out by the cost gate, as expected beforehand; BTC
+    is never read. The decision line (`--decide --final`) is the
+    operator's to run and record. Worked out here from the seven
+    reports, without a ledger, it reads: **neither A nor B holds
+    outside stock indices, no class passes, and nothing goes on to the
+    shadow step.** The registration called that the most likely
+    outcome.
+
+    **Against what was expected beforehand.** As expected: wave
+    twenty-eight's decision; none of wave thirty-seven's three changes
+    better; none of the changes to B better. Not as expected: the
+    options index (wave thirty-four, given two chances in three) and
+    the gap (wave thirty-six, two in three) add nothing on RTY, and B
+    did not earn more on the days the forecast called big (two in
+    three).
+
+    **Expected of the reads still to be made (written 2026-12-02, with
+    RTY's reports seen and before any read of ES or NQ).** On ES, by
+    wave twenty-five's bar: A about one chance in four, B about two in
+    five, E about two in three. Wave thirty-six, held on ES and RTY
+    together: THREE ADDS, YESTERDAY ADDS, EVENTS ADD and THIRTY ADDS
+    each about four chances in five; FIVE ADDS about one in two;
+    POOLING HELPS about one in three; SMOOTH BEATS HAR about one in
+    ten; ODDS HONEST a little under one in two. MODE PERSISTS on both:
+    about one in two. NQ's later months: A and B IN LINE or WEAK, E TOO
+    FEW.
+
