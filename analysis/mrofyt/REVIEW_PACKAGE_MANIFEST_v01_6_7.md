@@ -203,6 +203,12 @@ d5f9c3401757ff7b83167a5bd396d82fb770201697fca25c203ea04fe49542fb  tests_mrofyt_r
 3127c6ffa5d804a824843f15a1eb0839f0171751384bf36ea806db3cc41923aa  MROF_YT_WAVE37_USE_REGISTRATION.md (FROZEN 2026-11-30 before its tool was written, before any forecast of waves thirty-four or thirty-six was computed on any bar, and before any report of those waves or of any wave on ES or RTY was seen: A and B with the forecast. BIG5 when wave thirty-six's 09:35 forecast of the rest of the day is above the mean of the 14 sessions before, BIG30 the same at 10:00. ABIG is A on BIG5 sessions, BBIG is B on BIG30 sessions, BSIZE is B with its volatility multiplied by the 10:00 forecast over the usual. Each is BETTER THAN its rule when it passes wave twenty-four's bar on NQ, ES and RTY and, on ES and on RTY, the rule's Sharpe is above 0, the change's is at least 1.05 times it and its fall ratio is lower. Sessions from 2026-07-01 are never read; the implementation record was added with the tool; Amendment 69)
 b1cc7d9c8754f55ae432d524651cf32617ae64646a81fb53cf6a66eb0541b653  mrofyt_use37.py (MROF-YT-W37-USE-1.0: wave thirty-six's own table and walk for the three forecasts; the usual of the 14 sessions before; A by wave twenty-six and B by wave thirty over the sessions that have a forecast; the three changes; wave twenty-four's bar and wave thirty-two's Sharpe and fall ratio under wave twenty-five's costs; the big days against the others by wave thirty-three's comparison; each market read once and recorded before anything is shown; the verdict from the three reports; Amendment 69)
 ecc60bf52eb8e8b02bae9da0ff01c7a262bd629099ef29a8d8d3ed9163ee6d42  tests_mrofyt_use37.py (8 tests: the usual by hand; the forecasts against wave thirty-six's own walk, BIG strictly above, q by hand; A and B against wave twenty-four's own trades, the three changes and BSIZE's leverage by hand; a market's numbers against independent sums; the verdict on fabricated reports, the 1.05 at its edge; the once-only reads and the ledger through the command under the market's costs; what is printed; the constants against the registration; Amendment 69)
+02630aef922e08d9355253d71ade89f9433b593a85e31140541fd77c4e1cdf41  MROF_YT_WAVE38_NEXT_REGISTRATION.md (FROZEN 2026-12-02 before its tool was written and before any session from 2026-07-01 was read by anything that computes a range: the next forecast on sessions it has not seen. Wave thirty-six's next forecast (HAR, the index with its week and month, yesterday's move, the event days; updates at 09:35 and at 10:00), fitted once on every compared session before 2026-07-01 and set against HAR, against wave thirty-four's HAR+IMPLIED and against its own inputs on the sessions of 2026-07-01 to 2026-11-13. HOLDS UP when d is above 0 on ES and on RTY, AGAINST when at or below 0 on both, MIXED otherwise; only AGAINST counts against a forecast; NQ is reported; the odds are reported, not judged. Sessions from 2026-11-16 stay unread; the implementation record was added with the tool; Amendment 75)
+eb96e32aadf08b80b374fdae3ab710748966e0cdbc15fbd5932dd640f8ef0d1d  mrofyt_next38.py (MROF-YT-W38-NEXT-1.0: wave thirty-six's own rows and least squares, each forecast fitted once on the sessions before 2026-07-01; the reader's refusal at 2026-11-14 for the read and put back; the losses, the mean error, the rank correlation, the level errors and the calls that came true over the window; the stops before a read is used up; each market read once and recorded before anything is shown; the three verdicts and what the describing tool starts from, out of the three reports; Amendment 75)
+795e3061f5bbebb81d0d802c85ab8ab0a18b4f8ab5fc6df83d344acd670bf302  tests_mrofyt_next38.py (10 tests: every number of a market against least squares worked out apart, on a tape whose range follows the index, yesterday's fall, the event days and the first minutes; no session of the window, and none after it, in a fit; too few sessions to compare or to fit; the three verdicts before any rounding and what each leads to; reports that are not the wave's; the events file's reach and the holes; the refusal moved for the read and put back; the once-only reads, the stops and the ledger through the command; what is printed; the registration's tables and rules; Amendment 75)
+0073777ecf4109926683d88c36aefa4c2e7be174f1163ad6bbc4226aeea3a8cb  MROF_YT_WAVE39_SHADOW_REGISTRATION.md (FROZEN 2026-12-02 before its tool was written, before any session from 2026-11-16 was read by anything and before any ES session from 2026-07-01 was read by a tool that runs a rule: the third step. E as wave twenty-five decides, tracked on sessions from 2026-11-16 and read at four dates fixed now; B on NQ and ES as a new and narrower claim, ES's later months read once now and the forward sessions at the same dates; A reported beside on NQ. Wave twenty-five's verdicts, with two and a half standard errors for the forward record; only COLLAPSED drops a rule; no verdict authorizes an order; the implementation record was added with the tool; Amendment 76)
+a2a2f753070eaa07832e8f7d4ff6bbe4e9bf706a9da867f4f5d5866132fe6f61  mrofyt_shadow39.py (MROF-YT-W39-SHADOW-1.0: wave twenty-four's A, B and E under wave twenty-five's costs over a window, a trade belonging to it by its entry session; the refusal at the day after a read's last session and put back; exports that must go past it; part one before part two, and a read after the verdicts of the one before; E over the three markets as one number a week and B on NQ and ES together, from the reports; every read and every read's verdicts recorded once; a dropped rule tracked no further; Amendment 76)
+3214149371fe0ab909d742d510035bae0a8f3b51861e62b08b31c933ab3ddd19  tests_mrofyt_shadow39.py (9 tests: the verdict at its edges, and wave twenty-five's own with two standard errors; the windows, the four dates and what is tracked after a rule is dropped; E as one number a week and B together, by hand; the verdicts of a read on fabricated reports; a window's numbers against wave twenty-five's own later months and wave twenty-four's trades; the stops that use nothing up; the order of the reads and the ledger through the command; what is printed; the registration's tables and rules; Amendment 76)
 ```
 
 Frozen DEV results (Amendment 24; shipped in the package from V26 because `tests_mrofyt_costs_risk.py` reproduces them):
@@ -227,10 +233,10 @@ Archived source directives:
 ```
 55d598a3c2e5453b9c47675f76932455dca8689084fddfd4535e5b4907def942  ../../docs/prompts/MROF_ONE_COMPLETE_CLAUDE_PROMPT_1.md
 b2a0122b40e6ef140a1cb6fe7011068bfa3cc52039a75b19da54c9fc1e7ae389  ../../docs/prompts/MROF_GODS_EYE_VIEW_CLAUDE_PROMPT_PINOKIO.md (the dashboard directive, Amendment 12; archived from the upload as it was read — 166 lines — so the hash is of this archived copy)
-bc34fe3e7c80ab646d7b5e802d91e35b91c0773b2e048302c66801cc29d0bec5  ../../docs/MROF_RESEARCH_REFERENCE_AND_ROADMAP.md (outside research, the roadmap; supersedes ed58df81… — wave thirty-seven in the roadmap, Amendment 69; earlier ed58df81… supersedes 4c9b8d11… — four studies of the range forecast read in full (Kambouroudis, McMillan and Tsakou; Bollerslev, Hood, Huss and Pedersen; Engle, Sokalska and Chanda; Astreka) and wave thirty-six in the roadmap, no result of this project, Amendment 68; earlier 4c9b8d11… supersedes 764016b0… — two working papers on Nasdaq-100 dealer gamma read in full (Khan; Cha), no result of this project, Amendment 67; earlier outside research on which way, when, for how long and how far, on market makers and on option data and its listed prices, with the roadmap of the describing and forecasting tools; no result of this project; Amendment 66)
+6ec91e8954abb4efb2448cdb82f4fe01bd2d167eff335546e82217abce412c0c  ../../docs/MROF_RESEARCH_REFERENCE_AND_ROADMAP.md (outside research, the roadmap; supersedes bc34fe3e… — waves thirty-eight and thirty-nine in the roadmap and the reads of 2026-12-02 named, no result of this project, Amendments 75–76; earlier bc34fe3e… supersedes ed58df81… — wave thirty-seven in the roadmap, Amendment 69; earlier ed58df81… supersedes 4c9b8d11… — four studies of the range forecast read in full (Kambouroudis, McMillan and Tsakou; Bollerslev, Hood, Huss and Pedersen; Engle, Sokalska and Chanda; Astreka) and wave thirty-six in the roadmap, no result of this project, Amendment 68; earlier 4c9b8d11… supersedes 764016b0… — two working papers on Nasdaq-100 dealer gamma read in full (Khan; Cha), no result of this project, Amendment 67; earlier outside research on which way, when, for how long and how far, on market makers and on option data and its listed prices, with the roadmap of the describing and forecasting tools; no result of this project; Amendment 66)
 ```
 
-Delivered package (255 files, repo layout preserved so every suite runs
+Delivered package (261 files, repo layout preserved so every suite runs
 from inside it unchanged):
 
 ```
@@ -240,7 +246,7 @@ c24cbbe192b796232c5e5f973faff2314c8a813d6c29153624df80d99c1a518a  MROF_V1_Engine
 ```
 cd analysis/mrofyt && for f in tests_*.py; do python3 "$f" | tail -1; done
 cd ../godseye && python3 tests_godseye.py | tail -1
-# run from inside the unzipped package: 1087/1087 + 46/46, identical to the repo
+# run from inside the unzipped package: 1106/1106 + 46/46, identical to the repo
 ```
 
 ## Predecessors — reverified unmodified
@@ -325,9 +331,11 @@ for f in tests_*.py; do python3 "$f" | tail -1; done
 | `tests_mrofyt_stress35.py` | 8/8 |
 | `tests_mrofyt_range36.py` | 12/12 |
 | `tests_mrofyt_use37.py` | 8/8 |
-| **wave-one to thirty-seven, tools total** | **1087/1087** |
+| `tests_mrofyt_next38.py` | 10/10 |
+| `tests_mrofyt_shadow39.py` | 9/9 |
+| **wave-one to thirty-nine, tools total** | **1106/1106** |
 | `../godseye/tests_godseye.py` | 46/46 |
-| **package total** | **1133/1133** |
+| **package total** | **1152/1152** |
 
 ## Runnable research commands
 
@@ -2793,4 +2801,67 @@ detector hash so registering wave two provably changed nothing.
     on NQ and ES and fails on RTY is a fact of these reads; a claim
     that B works on the large-company indices is new, and is tested
     only by a file frozen before the sessions it reads.
+
+75. **Wave thirty-eight: the next forecast on sessions it has not seen
+    (2026-12-02).** Wave thirty-six left the combination of what it
+    held to a later file on the sessions from 2026-07-01. This is that
+    file, frozen (commit 1520b99) before its tool was written and
+    before any session from 2026-07-01 was read by anything that
+    computes a range.
+
+    The next forecast (HAR, the index with its week and month,
+    yesterday's move and the event days) and its updates at 09:35 and
+    at 10:00 are each fitted once on every compared session before
+    2026-07-01 and set to the sessions of 2026-07-01 to 2026-11-13 on
+    NQ, ES and RTY. Four statements, each a d: the next forecast
+    against HAR, against wave thirty-four's HAR+IMPLIED, and each
+    update against the next forecast's own inputs. A statement HOLDS UP
+    when d is above 0 on ES and on RTY, is AGAINST when at or below 0
+    on both, and MIXED otherwise. About 96 sessions cannot prove a
+    forecast, so only AGAINST counts against one: the describing tool
+    then starts from HAR, or leaves that update out. NQ is reported.
+    The odds in the window are reported, not judged.
+
+    `mrofyt_next38.py` runs wave thirty-six's own rows and least
+    squares; the reader's refusal stands at 2026-11-14 for the read and
+    is put back. `tests_mrofyt_next38.py` (10) sets every number of a
+    market against least squares worked out apart and shows that no
+    session of the window, and none after it, enters a fit. No bar has
+    been read by this wave. Sessions from 2026-11-16 stay unread.
+
+76. **Wave thirty-nine: the third step (2026-12-02).** Frozen (commit
+    3e5bc73) before its tool was written, before any session from
+    2026-11-16 was read by anything and before any ES session from
+    2026-07-01 was read by a tool that runs a rule.
+
+    **E** goes on as wave twenty-five's §3 decides: tracked on sessions
+    from 2026-11-16, no orders. Four read dates are fixed (sessions to
+    2027-02-12, 2027-05-14, 2027-08-13 and 2027-11-12), each read once,
+    where wave twenty-five speaks of one date: E trades too rarely for
+    one early date to say anything. E is judged on NQ, ES and RTY
+    together, one number a week.
+
+    **B** stays dropped by wave twenty-five. That B earns on NQ and ES
+    and not elsewhere is a claim made after the reads. This file states
+    it as a new and narrower claim and tests it only on sessions no
+    tool running B has read: ES's from 2026-07-01 to 2026-11-13, read
+    once now under wave twenty-five's own later-months verdict, and
+    both markets' sessions from 2026-11-16 at the four dates. B is
+    unchanged. A is reported beside on NQ and leads to nothing.
+
+    The forward verdicts are wave twenty-five's with two and a half
+    standard errors in place of two, because the file reads four times
+    and judges three series. Only COLLAPSED drops a rule, and a dropped
+    rule is tracked no further. The record can show a rule breaking; it
+    cannot prove one, and no verdict of the file authorizes an order.
+
+    `mrofyt_shadow39.py` runs wave twenty-four's rules under wave
+    twenty-five's costs; `tests_mrofyt_shadow39.py` (9) gets wave
+    twenty-five's own later-months numbers from the same path on
+    synthetic NQ exports. No bar has been read by this wave.
+
+    Package V60 adds the two registrations, the two tools and their
+    suites (261 files). Nothing frozen changed (06ce854a…, and RVMR's
+    e348f035…). Battery: 1106/1106 + 46/46 (`tests_mles_v12.py` and
+    `tests_mrof_barexport.py` need the Mono compiler, `mcs`).
 

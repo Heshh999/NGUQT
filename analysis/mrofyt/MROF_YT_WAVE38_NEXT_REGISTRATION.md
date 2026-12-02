@@ -175,3 +175,27 @@ Nothing about trading changes by this file.
 - **THE 09:35 UPDATE:** HOLDS UP about one in two; AGAINST about one in
   seven.
 - On NQ, the d of NEXT BEATS HAR above 0: about four in five.
+
+## Implementation record — 2026-12-02
+
+`mrofyt_next38.py`, `tests_mrofyt_next38.py` (10 tests), written after
+this file was frozen and before any bar was read by it; verified on
+days worked out by hand and on synthetic exports, never on market
+evidence. Nothing above this line was changed.
+
+| registered | implemented as | precision |
+| --- | --- | --- |
+| §1 quantities, inputs, compared sessions | `W36.table`, `W36.usable` | wave thirty-six's own rows; the events file is required, since NEXT has the event days among its inputs |
+| §2 the fits | `evaluate`, `W36.fit` | wave thirty-six's least squares with a constant on the compared sessions dated before 2026-07-01 (60 are needed); an input that is 0 on all of them gets 0. The suite sets each fit against least squares worked out apart, and shows that a window three times as wide, or sessions after it, change no coefficient |
+| §3 the window, the refusal | `read`, `in_window`, `run_market` | the refusal stands at 2026-11-14 for the call and is put back whatever happens; a session read from 2026-11-14 on stops the run; sessions after the window in the files are refused unread and counted |
+| §4 d and the verdicts | `evaluate`, `verdict`, `decide` | d per window session is in each report to nine decimals; the verdict is put to the unrounded means of those; "above 0" is strict and exactly 0 is "at or below"; the verdict needs the three reports, each once |
+| §4 what it leads to | `decide` | before the open NEXT unless NEXT BEATS HAR is AGAINST, then HAR and no update; each update unless its own statement is AGAINST; the fits of the forecasts in use are copied into the verdict for each market |
+| §5 beside | `evaluate` | the mean error is the mean of the log less the forecast; the rank correlation is wave thirty-six's; the weekly t over ES and RTY together is wave twenty-eight's on wave thirty-six's average of the two; the level errors are wave thirty-six's, from the fit's own sessions; the spread is the standard deviation of the fit's errors |
+| §6 once | `main`, `read_made`, `record_read` | each market once, recorded in the minute-history ledger before anything is shown; the index file, the events file and the output are checked before the bars are read |
+| §6 the stops | `run_market`, `events_short`, `window_holes`, `evaluate` | the events file must hold an FOMC date in the last 60 days of the window or after it, and a CPI and an NFP date in its last 30 or after it; a hole that reaches into the window stops the read even with `--gaps-ok`, an older one only without it; fewer than 80 compared sessions in the window stop it; a stop records nothing |
+
+**Dry run, on synthetic data only.** On a tape built so that a day's
+range follows the index, yesterday's fall, the event days and the first
+minutes, NEXT came out better than HAR and the 10:00 update better than
+NEXT's own inputs, as they must on such a tape. This shows that the
+code measures what this file says; it says nothing about the market.

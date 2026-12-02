@@ -192,3 +192,29 @@ In part one: B's result on ES for each month of the window.
   in twenty-five.
 - Most likely: the record neither breaks a rule nor proves one, and a
   later file has to say what a longer record would be worth.
+
+## Implementation record — 2026-12-02
+
+`mrofyt_shadow39.py`, `tests_mrofyt_shadow39.py` (9 tests), written
+after this file was frozen and before any bar was read by it; verified
+on hand-built series and synthetic exports, never on market evidence.
+Nothing above this line was changed.
+
+| registered | implemented as | precision |
+| --- | --- | --- |
+| §1 the rules, the costs | `run_window` | `S.rule_a`, `S.rule_b`, `S.rule_e` and `S.nets` under `W25.costs(market)`; nothing is copied or rewritten. On NQ's later months the suite gets wave twenty-five's own numbers for the three rules from this path |
+| §1 a window | `run_window` | a trade belongs to the window by its entry session; E's bench is the mean return of the window's trading days; an E trade still open at the last bar read is not counted, and is noted |
+| §2 part one | `main`, `run_window`, `verdict` | ES only, B only; the verdict is wave twenty-five's `window_verdict` (the suite checks that they agree); its word is recorded with the read, and part two reads it there |
+| §3 the reads | `READS`, `read`, `next_day`, `run_window` | the refusal stands at the calendar day after the read's last session for the call; "exports that go past" means the files held a session from that day on, refused unread |
+| §3 what is tracked | `tracked`, `dropped_so_far`, `main` | E on the three markets, B on NQ and ES, A on NQ while E or B is tracked there; part two is not read before part one; a read is not made while an earlier read has reports and no verdicts |
+| §3 the series and the verdict | `verdict`, `weekly_sums`, `decide` | B: a market's days traded in the read's sessions, 30 needed. E: the sum per ISO week (wave twenty-eight's week) over the three markets' trades, the weeks with a trade, 12 needed. The standard error is the standard deviation (n − 1) over the root of the count; exactly two and a half standard errors below 0 is still WEAK |
+| §3 what the verdicts lead to | `decide`, `record_decide`, `tracked` | the verdicts of a read are recorded once in the ledger with what they drop; a COLLAPSED E is not computed at later reads; a COLLAPSED B on either market, or in part one, ends B on both. A market on which nothing is tracked any more is not read |
+| §4 beside | `run_window`, `together`, `decide` | the mean before 2026-07-01 is over the same rule's trades entered before that day, E's bench there being the half's mean return of the trading days before it; B together is over every session that is an eligible session of the window on NQ or on ES; months are those of the entry |
+| §5 once | `main`, `read_made`, `record_read` | each (part, read, market) once, recorded before anything is shown; the output is tried before the bars are read |
+| §5 the stops | `run_window` | in this order: a session after the last one read; exports that do not go past it; fewer than 200 trading days before the window; fewer than 85 in 100 of its weekdays as trading days; a hole reaching into the window (always), an older hole (unless `--gaps-ok`). A stop records nothing |
+
+**Dry run, on synthetic data only.** On random-walk exports that run
+to February 2027, part one, the three markets of read 1 and its
+verdicts ran end to end, and read 2 stopped because the exports did not
+go past its last session. This shows that the code does what this file
+says; it says nothing about the market.

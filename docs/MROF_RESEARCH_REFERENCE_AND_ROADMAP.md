@@ -218,7 +218,8 @@ that signs dealer positions.
 
 ## 9. Roadmap
 
-**Frozen now, to be read once on ES, RTY and NQ**
+**Read on ES, RTY and NQ on 2026-12-02** (the verdicts are in the
+manifest, Amendments 72 to 74)
 
 | Wave | Question | Kind |
 | --- | --- | --- |
@@ -229,6 +230,13 @@ that signs dealer positions.
 | 35 | how often would the account plan lose the account, and at what size is that rare? | planning only |
 | 36 | what do the gap, yesterday's move, event days, a smoother model, pooled slopes and the first minutes add to the range forecast, and are its odds honest? | judged |
 | 37 | do A and B do better on the days the forecast calls big, or B sized by the forecast? | three rules judged |
+
+**Frozen now**
+
+| Wave | Question | Kind |
+| --- | --- | --- |
+| 38 | does the next range forecast hold up on the months no range tool has read? | judged; only a failure counts against it |
+| 39 | E's third step, and does B keep earning on NQ and ES on sessions nothing has read? | tracked; read at four fixed dates |
 
 **Next, after those reads**
 
@@ -245,8 +253,8 @@ that signs dealer positions.
 5. **The prop account's own rules** in place of wave twenty-six's
    account, once the firm is known.
 6. **The next range forecast:** the changes wave thirty-six holds,
-   confirmed together on the sessions from 2026-07-01 by a file frozen
-   before they are read; odds only if they proved honest.
+   set together to the sessions from 2026-07-01 by wave thirty-eight;
+   the state sheet starts from what that wave leaves standing.
 
 **Later, and only on unread data**
 
