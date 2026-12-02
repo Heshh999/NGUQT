@@ -2708,3 +2708,13 @@ detector hash so registering wave two provably changed nothing.
     about one in two. NQ's later months: A and B IN LINE or WEAK, E TOO
     FEW.
 
+73. **Wave twenty-eight's decision was made and recorded
+    (2026-12-02).** The operator ran `--decide --final` once on the
+    seven market reports; it is the 23rd entry of the operator's
+    ledger. It reads as Amendment 72 worked out: neither A nor B holds
+    outside stock indices, no class passes, nothing goes on to the
+    shadow step. No market of the wave is read again. In the same
+    sitting every read of NQ and ES stopped again, as in Amendment 72:
+    the zipped copies were still in the export folders. Nothing was
+    computed or recorded for them.
+
