@@ -2718,3 +2718,79 @@ detector hash so registering wave two provably changed nothing.
     the zipped copies were still in the export folders. Nothing was
     computed or recorded for them.
 
+74. **ES and NQ were read: the verdicts of waves twenty-five,
+    twenty-six and thirty to thirty-seven (2026-12-02).** Verdicts
+    only; the reports are with the operator.
+
+    **How the reads were made.** NQ's reads (its ten years and its
+    later months) ran first, from the export folder once NQ's zipped
+    copy was out of it. ES's folder still held its copies, so ES's
+    reads stopped again with nothing computed. The operator then copied
+    the minute files alone (no other file) into a folder of their own,
+    and ES was read from it. The lines were pasted twice: the second
+    pass was refused read by read, as the tools are built to do, and
+    the reports written by the first pass were kept. One output of the
+    second pass came out empty (a line the window garbled); wave
+    twenty-five's 2a read of ES, which its record allows to repeat, was
+    then made again by hand and gave the same report. The texts were
+    rebuilt here from the saved reports with each tool's own text, no
+    tool changed.
+
+    **Wave twenty-five.** On ES, A fails the bar, B passes it and E
+    passes it. In NQ's later months A and B are IN LINE and E is TOO
+    FEW; none is COLLAPSED. By §3: **A is dropped** (it fails on ES and
+    on RTY) and **B is dropped** (it fails on RTY). **E goes on to the
+    third step**: it passes on ES and on RTY and is not COLLAPSED, and
+    the cost bar of §2c applies to A and B only. E's third step tracks
+    it on sessions from 2026-11-16 with no orders, read once at a date
+    fixed beforehand, in a file frozen before any of those sessions is
+    read. Nothing trades.
+
+    **Wave twenty-six.** No change goes on. A2 passes on NQ and RTY and
+    is better than A on ES and RTY, but A did not pass wave twenty-five.
+
+    **Wave thirty.** The clock: MIXED. BF and BT: NOT BETTER.
+
+    **Wave thirty-one.** Neither measure goes on, for A or for B.
+
+    **Wave thirty-two.** LATE-HEAVY: NOT HELD on any market. NQ-MORE:
+    HELD. BL: NOT BETTER.
+
+    **Wave thirty-three.** FALL HELPS is held on NQ and ES, not on RTY;
+    MODE HELPS on none of the three (it is held in NQ's later months);
+    MODE PERSISTS on NQ and RTY, not on ES. None is held on both ES and
+    RTY. BFALL and BMODE: NOT BETTER.
+
+    **Wave thirty-four.** IMPLIED ADDS: DOES NOT ADD. The describing
+    tool's expected range starts from HAR.
+
+    **Wave thirty-five** (planning, nothing judged). The account is
+    lost often at wave twenty-six's sizes and rarely at a quarter of
+    them. Neither A nor B passed wave twenty-five, so the plan has no
+    rule to carry.
+
+    **Wave thirty-six.** HELD: THREE ADDS, YESTERDAY ADDS, EVENTS ADD,
+    FIVE ADDS, THIRTY ADDS and ODDS HONEST. NOT HELD: SMOOTH BEATS
+    HAR, GAP ADDS and POOLING HELPS. The next forecast is BASE with
+    the index's week and month, yesterday's move and the three event
+    kinds, updated at 09:35 and at 10:00. Its combination is confirmed
+    by a later file, frozen first, on sessions from 2026-07-01 before
+    the describing tool uses it.
+
+    **Wave thirty-seven.** ABIG, BBIG and BSIZE: NOT BETTER, each
+    failing the bar on RTY. BSIZE gained on NQ and on ES by Sharpe and
+    fall ratio; the verdict stands as registered.
+
+    **Against what was expected beforehand.** As expected: A failing
+    on ES; E passing on ES; the four inputs given four chances in five
+    each held; POOLING and SMOOTH not held; NQ's later months IN LINE
+    for A and B and TOO FEW for E. Less likely beforehand and held: B
+    passing on ES (two in five), FIVE ADDS (one in two), ODDS HONEST
+    (a little under one in two). MODE PERSISTS, given one in two on
+    both, is not held on ES.
+
+    **Not changed.** No rule, threshold, window or cost. That B passes
+    on NQ and ES and fails on RTY is a fact of these reads; a claim
+    that B works on the large-company indices is new, and is tested
+    only by a file frozen before the sessions it reads.
+

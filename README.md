@@ -348,7 +348,7 @@ capture installation and operation.
   inputs uncomputed, so it cannot fire on real data. A4 runs with one of its two
   alternative residual inputs uncomputed.
 - Twenty-three registered waves sit on the runner through observation hooks (see
-  `analysis/mrofyt/REVIEW_PACKAGE_MANIFEST_v01_6_7.md`, Amendments 18–73). On DEV, wave
+  `analysis/mrofyt/REVIEW_PACKAGE_MANIFEST_v01_6_7.md`, Amendments 18–74). On DEV, wave
   six's L2 (fade the failed break of a daily range level when the order flow turns) is
   the one idea with support: 57 trades, +6.15 points a trade net of costs, most of it from
   one session. Wave fourteen fixes the first L2 signal at each level per session as the
@@ -412,7 +412,10 @@ capture installation and operation.
   a bar was read (a zipped copy of a contract file sat beside the file) and is to be
   run again. On RTY, A and B fail wave twenty-five's bar and E passes it, so by the
   frozen rule A and B do not go on, whatever ES shows; outside stock indices neither A
-  nor B holds; no change to A or B can go on (Amendment 72). The
+  nor B holds; no change to A or B can go on (Amendment 72). ES and NQ were then read:
+  E passes on ES and RTY and goes on to the third step (tracked on unread sessions, no
+  orders); A and B are dropped; the range forecast keeps five of its eight changes and
+  its odds came true as often as they said (Amendment 74). The
   outside research behind these and the roadmap of the describing and forecasting tools
   are in `docs/MROF_RESEARCH_REFERENCE_AND_ROADMAP.md`, without any result of ours.
   `mrofyt_checkpoint.py` (V40, extended through V47) runs every recordings test on one
