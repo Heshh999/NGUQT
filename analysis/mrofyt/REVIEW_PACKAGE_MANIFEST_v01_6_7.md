@@ -236,6 +236,7 @@ b2a0122b40e6ef140a1cb6fe7011068bfa3cc52039a75b19da54c9fc1e7ae389  ../../docs/pro
 6ec91e8954abb4efb2448cdb82f4fe01bd2d167eff335546e82217abce412c0c  ../../docs/MROF_RESEARCH_REFERENCE_AND_ROADMAP.md (outside research, the roadmap; supersedes bc34fe3e… — waves thirty-eight and thirty-nine in the roadmap and the reads of 2026-12-02 named, no result of this project, Amendments 75–76; earlier bc34fe3e… supersedes ed58df81… — wave thirty-seven in the roadmap, Amendment 69; earlier ed58df81… supersedes 4c9b8d11… — four studies of the range forecast read in full (Kambouroudis, McMillan and Tsakou; Bollerslev, Hood, Huss and Pedersen; Engle, Sokalska and Chanda; Astreka) and wave thirty-six in the roadmap, no result of this project, Amendment 68; earlier 4c9b8d11… supersedes 764016b0… — two working papers on Nasdaq-100 dealer gamma read in full (Khan; Cha), no result of this project, Amendment 67; earlier outside research on which way, when, for how long and how far, on market makers and on option data and its listed prices, with the roadmap of the describing and forecasting tools; no result of this project; Amendment 66)
 fc567d0e6156a3c9eae78b90dd56a066ce59d40f374fc66c7a7cc3677c4e84a3  ../../docs/MROF_OTHER_MARKETS_RESEARCH_AND_CANDIDATES.md (outside research on crude oil, natural gas, gold, silver, copper, the euro, the yen and bitcoin, and ten sketches a market with their odds given beforehand; nothing registered, no result of this project; supersedes 4b61785c… — the Fed-day paper read in full, Amendment 79; earlier 4b61785c… supersedes 87ff17a5… — five more papers read in full, gold's hours, the month-end fix and bitcoin's trend rule taken from the papers themselves, Amendment 78; first version Amendment 77)
 1c455ee85af75fde8a6319ab3375fe59e17c50705d155f5de331b016fb2ce108  ../../docs/MROF_OWN_SKETCHES_NINE_MARKETS.md (this project's own sketches, untested: ten for NQ and ten for each of the eight other markets, five statistical and five free-form, with their odds given beforehand; nothing registered, no result of this project, Amendment 80)
+c1bf7ab7dbb20c9b05dd6146fcb03253fc44a0ef66d47f23cd0d76168fcc4683  ../../docs/MROF_ARCHITECTURE_HISTORY.md (the architecture as it is now and the five before it, each with what it was, how it ended and what was kept; outcomes as verdicts, quoted from records already in this repository; nothing registered, no number of a later report, Amendment 81)
 ```
 
 Delivered package (261 files, repo layout preserved so every suite runs
@@ -2963,3 +2964,46 @@ detector hash so registering wave two provably changed nothing.
     ninety would pass a first frozen test; four or five more would
     pass by luck if all ninety were tried; fewer than half of the
     passes would be real. The file names the few it would test first.
+
+81. **The architecture, as it is now and as it was (2026-12-03).** At
+    the operator's request, the README's Architecture section is
+    rewritten to the way the work has been done since 2026-11-24, and
+    the earlier ways are shown with how each ended.
+    `docs/MROF_ARCHITECTURE_HISTORY.md` is the full account.
+
+    **Now.** Seven steps: ideas with a reason; a registration frozen
+    first; the tool and its suite; the hash-pinned package; one read
+    on the operator's PC; a verdict in words; the ladder (a screen on
+    NQ's ten years, then the same rule, unchanged, on other markets
+    and on later months, then the forward record with no orders). The
+    file says when each part began: the funnel on 2026-11-24
+    (Amendment 52), its second step the next day (Amendment 53),
+    written expectations from wave twenty-six, the registration before
+    the tool from wave twenty-nine.
+
+    **Before.** Five architectures, each with what it was, how it
+    ended, why as read now, and what was kept: the rule-built
+    strategy; record in NinjaTrader and mine afterwards; the
+    statistics laboratory; the Level II order-flow programme; chart
+    levels on years of minute bars. Their outcomes are quoted from
+    records already in this repository (the spent-hypothesis registry,
+    the findings documents, Amendments 39 to 57 and 71). No number of
+    a later report is given. The file states one limit plainly: the
+    tool that measures what a trade costs on the recordings (wave
+    twenty-five's 2c, Amendment 54) is built and has not been run.
+
+    **The README.** Its general flow diagram is replaced by one
+    diagram of the present way and one small diagram for each earlier
+    architecture, ending where it ended. The Level II capture diagram
+    stays, under a heading that says the search for rules there is
+    over and the capture still runs. Lines that had fallen behind were
+    brought up to date: the status sentence (the held-out read passed
+    none of its 67 tests), the check count, wave twenty-nine's line
+    (read once, nothing qualifies), the size table and the structure
+    block. All seven diagrams were rendered once to check that they
+    parse.
+
+    Nothing is registered by this, no tool was written, no bar was
+    read and no package was built. Nothing frozen changed (06ce854a…).
+    No suite and no tool reads the README, this manifest or the new
+    file, so the battery stands as at V60: 1106/1106 + 46/46.

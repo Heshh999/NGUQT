@@ -3,7 +3,8 @@
 ## Reproducible Quantitative Research, Market Data, and Execution Platform
 
 NGUQT is an end-to-end Python and C# platform for turning trading ideas into **causal,
-falsifiable, testable software experiments** on NQ/MNQ index futures. It covers the full
+falsifiable, testable software experiments** on NQ/MNQ index futures and, since November
+2026, on ten other futures markets. It covers the full
 research lifecycle: auditing and canonicalizing market data, building multi-timeframe
 feature and context engines, freezing hypotheses before results are inspected, simulating
 them under explicit cost and latency assumptions, validating them out-of-sample, and
@@ -20,9 +21,15 @@ makes each result trustworthy**, including the many that came back negative.
 system.** Of 99 registered hypotheses, **67 are recorded as `DEAD_FROZEN`** (tested and
 rejected), 13 as descriptive-only, 14 reserved and untouched, 2 as insufficient-data, and
 3 as passing historical-exploratory screens only — none is promoted to live trading. The
-order-flow research program is currently classified `INSUFFICIENT_DATA`. **No strategy in
-this repository is approved for unattended live deployment**, and nothing here should be
-read as evidence of profitability.
+Level II order-flow program read its held-out sessions in November 2026 and passed none of
+its 67 tests. **No strategy in this repository is approved for unattended live
+deployment**, and nothing here should be read as evidence of profitability.
+
+Since 24 November 2026 the work runs as registered waves on NinjaTrader's one-minute
+exports (see the architecture below). Of the rules screened that way, one is tracked
+forward on sessions nothing has read, with no orders; a forecast of the size of the day
+held on markets it had not seen. Five earlier architectures, and how each ended, are set
+out in [`docs/MROF_ARCHITECTURE_HISTORY.md`](docs/MROF_ARCHITECTURE_HISTORY.md).
 
 ---
 
@@ -32,17 +39,19 @@ Recalculated from Git-tracked files at the current commit:
 
 | Dimension | Measured |
 |---|---|
-| Tracked files | **827** |
-| Python / C# / Markdown files | 222 / 49 / 190 |
-| Python / C# lines | 69,450 / 27,917 (**97,367** combined) |
+| Tracked files | **978** |
+| Python / C# / Markdown files | 320 / 52 / 234 |
+| Python / C# lines | 117,943 / 28,863 (**146,806** combined) |
 | Analysis module directories | **39** |
-| Dedicated test files | **34** (26 Python suites, 8 C# suites) |
+| Dedicated test files | **83** (75 Python suites, 8 C# suites) |
 | Findings reports | **52** |
-| Protocol, preregistration and freeze documents | **53** |
+| Protocol, preregistration, registration and freeze documents | **93** |
 | Data and provenance audits | 17 |
-| Registered hypotheses / distinct mechanism classes | **99 / 30** |
+| Registered hypotheses / distinct mechanism classes (the registry) | **99 / 30** |
+| Registered waves on the Level II and minute-bar tracks | **39** |
 | Canonical 1-minute records | **2,503,622** |
 | Exchange trading days covered | **2,218** (2019-07-04 → 2026-08-17 ET) |
+| Markets exported as one-minute bars for the wave tools | 11 (the exports are never committed) |
 
 The canonical dataset's complete audit is documented in
 [`analysis/mgsd/MGSD_V1_DATA_AUDIT.md`](analysis/mgsd/MGSD_V1_DATA_AUDIT.md). Related
@@ -60,27 +69,143 @@ halts.
 
 ## Architecture
 
+### How the work is done now (since 24 November 2026)
+
 ```mermaid
 flowchart TD
-    A["Historical MNQ OHLCV data"] --> B["Data audit and canonicalization"]
-    H["Live NQ/MNQ Level II data"] --> I["Event capture and book reconstruction"]
-    B --> C["Feature and context engines"]
-    I --> C
-    C --> D["Frozen hypotheses and test harnesses"]
-    D --> E["Cost-aware simulation"]
-    E --> F["Out-of-sample and robustness validation"]
-    F --> K{"Promotion gates passed?"}
-    K -->|"No"| G["Findings and rejection registry"]
-    K -->|"Yes"| J["Prospective NinjaTrader integration"]
-    J --> G
-    I --> M["God's Eye View: read-only monitoring dashboard"]
+    subgraph SRC["1. Ideas, each with a reason and with odds written down first"]
+        R1["Outside research<br/>two research references"]
+        R2["The project's own sketches"]
+    end
+    SRC --> REG["2. Registration, committed first<br/>the exact rule, windows, costs, verdict rule"]
+    REG --> TOOL["3. Tool and test suite, written after<br/>checked on synthetic data only"]
+    TOOL --> PKG["4. Hash-pinned package<br/>1106 research checks + 46 dashboard checks"]
+    subgraph PC["The operator's PC"]
+        NT["NinjaTrader 8: MrofBarExport<br/>one-minute bars, every contract, eleven markets"] --> CHK["Export check"]
+        CHK --> RD["Minute reader<br/>refuses months not yet released"]
+        PUB["Public series<br/>volatility indices, Fed, CPI and payroll dates"] --> RUN
+        REC["Level II recordings<br/>read by the tape study;<br/>trade-cost check not yet run"] --> RUN
+        RD --> RUN["5. One read per market and window<br/>gates stop a read before it is used up"]
+        RUN --> LED[("Exposure ledgers<br/>written before anything is shown")]
+        RUN --> REP[("Reports<br/>stay with the operator")]
+    end
+    PKG --> RUN
+    REP --> VER["6. Verdict in words<br/>one amendment in the review manifest"]
+    VER --> S1{"7. The ladder"}
+    S1 -->|"passes the screen on ten years of NQ"| S2["The same rule, unchanged,<br/>on other markets and on later months"]
+    S2 -->|"passes"| S3["Forward record<br/>unread sessions, fixed read dates, no orders"]
+    S1 -->|"fails"| DROP["Dropped: no variant is tried<br/>on the data that judged it"]
+    S2 -->|"fails"| DROP
+    classDef ended fill:#fde8e8,stroke:#b42318,color:#7a271a
+    classDef kept fill:#e6f4ea,stroke:#1e7b34,color:#14532d
+    class DROP ended
+    class S3 kept
 ```
 
-### Level II order-flow pipeline and the God's Eye View
+What defines it:
 
-The live order-flow program runs as a separate, outcome-blind pipeline. Every arrow into
-the dashboard is a read; nothing in it can write to the capture, change a frozen
-hypothesis, or place an order.
+- **A reason first.** An idea enters with its source and with what is expected of it,
+  written down before anything is computed (since wave twenty-six); the outcome is set
+  beside that afterwards, misses included.
+- **Frozen first.** A registration is committed before its tool is written (since wave
+  twenty-nine) and before a bar is read for it; nothing above its implementation record
+  changes afterwards.
+- **Other markets and unseen months are the judge.** A pass on NQ's own ten years earns
+  nothing by itself; the same rule has to repeat, unchanged, where it has not been tried.
+- **Reads are counted.** A market and a window are read once by a wave, and the read is
+  written to a ledger before a number is shown. A read stopped by a gate uses nothing up.
+- **How far, beside which way.** A forecast of the size of the day is built and judged
+  apart from any rule that picks a direction.
+- **Results stay out of this repository.** It holds the rules, the tools, the tests and
+  the verdicts in words; the reports stay with the operator.
+
+| Tool | Asks | Where it stands (verdicts; manifest Amendments 52 to 80) |
+|---|---|---|
+| The forecast | how far will the market move today | held on markets it had not seen; its next test, on months no range tool has read, is frozen and not yet read |
+| The rules | which way | of fifteen screened, one (weakness at the close) is tracked forward with no orders; the noise-area rule continues only as a narrower claim under the same forward test; the opening-range rule is dropped |
+| Other markets | do the rules travel | the two intraday rules do not hold outside stock indices; ten published ideas and ten of the project's own sketches a market are written down, untested |
+
+### Earlier architectures, and how each ended
+
+Five ways of working came before this one. Each looked harder at one market's own past;
+none found anything that survived data it had not searched. The full account, with what
+each left behind, is in
+[`docs/MROF_ARCHITECTURE_HISTORY.md`](docs/MROF_ARCHITECTURE_HISTORY.md).
+
+| # | Architecture | In use | What it was | How it ended |
+|---|---|---|---|---|
+| 1 | The rule-built strategy | before 19 August 2026 | a chart method coded as a NinjaTrader strategy with order entry, audited for obeying its specification (102 checks) | proved to obey its rules, never shown to earn; the research that followed found no edge in its building blocks; not approved for live use |
+| 2 | Record in NinjaTrader, mine afterwards | August 2026 | research hosts recorded structure, vector-candle, volume-profile and bar-level order-flow features; preregistered families on development, validation and out-of-sample splits | three programme verdicts of no robust edge (none of 8; none of 10 after 8,329 combinations; none of 8); twelve order-flow hypotheses, none proven; nothing promoted |
+| 3 | The statistics laboratory | August to September 2026 | an audited seven-year one-minute dataset, hypothesis families behind numbered gates, permutation tests, a registry that blocks retests | 99 hypotheses: 67 dead, 13 descriptive only, 3 past an exploratory screen only; none promoted |
+| 4 | The Level II order-flow program | September to November 2026 | a purpose-built recorder of depth, trades and quotes, an outcome-blind runner, fifteen development sessions and forty held out, more than twenty waves of level and order-flow rules | the held-out read passed none of its 67 tests; a later study of the tape from ten seconds to ten minutes found nothing that pays its costs |
+| 5 | Chart levels on years of minute bars | November 2026 | the levels traders watch and every way of trading them, on ten years of minute bars | no test passed; of 877 strategies counted as 181 hypotheses none went forward |
+
+Each one as it ran, with where it ended:
+
+**1. The rule-built strategy** (before 19 August 2026)
+
+```mermaid
+flowchart LR
+    A["A chart method,<br/>written as a specification"] --> B["NinjaTrader strategy<br/>with order entry"]
+    B --> C["102 checks:<br/>does the code obey the rules?"]
+    C --> X["ENDED<br/>obeys its rules;<br/>never shown to earn"]
+    classDef ended fill:#fde8e8,stroke:#b42318,color:#7a271a
+    class X ended
+```
+
+**2. Record in NinjaTrader, mine afterwards** (August 2026)
+
+```mermaid
+flowchart LR
+    A["NinjaTrader research hosts<br/>record features on every bar"] --> B["Preregistered families:<br/>development, validation,<br/>out-of-sample"]
+    B --> C["Bootstrap and<br/>shuffle tests"]
+    C --> X["ENDED<br/>none of 8, none of 10, none of 8;<br/>twelve order-flow ideas, none proven"]
+    classDef ended fill:#fde8e8,stroke:#b42318,color:#7a271a
+    class X ended
+```
+
+**3. The statistics laboratory** (August to September 2026)
+
+```mermaid
+flowchart LR
+    A["Seven years of<br/>one-minute bars, audited"] --> B["A frozen protocol per family:<br/>gates, base and stressed costs"]
+    B --> C["Permutation tests,<br/>multiple-comparison control"]
+    C --> D[("Spent-hypothesis registry:<br/>no retest under a new name")]
+    D --> X["ENDED<br/>99 hypotheses, 67 dead;<br/>none promoted"]
+    classDef ended fill:#fde8e8,stroke:#b42318,color:#7a271a
+    class X ended
+```
+
+**4. The Level II order-flow program** (September to November 2026)
+
+```mermaid
+flowchart LR
+    A["Purpose-built recorder:<br/>depth, trades, quotes"] --> B["Auditor, recovery tool,<br/>outcome-blind runner"]
+    B --> C["15 development sessions;<br/>more than twenty<br/>registered waves"]
+    C --> D["One read of the<br/>40 held-out sessions"]
+    D --> X["ENDED<br/>none of 67 tests passed;<br/>the tape study: nothing qualifies"]
+    classDef ended fill:#fde8e8,stroke:#b42318,color:#7a271a
+    class X ended
+```
+
+**5. Chart levels on years of minute bars** (November 2026)
+
+```mermaid
+flowchart LR
+    A["Ten years of NQ<br/>minute exports"] --> B["Every level traders watch<br/>and every way of trading it"]
+    B --> C["877 strategies counted<br/>as 181 hypotheses;<br/>half of the weeks locked away"]
+    C --> X["ENDED<br/>no test passed;<br/>none went forward"]
+    classDef ended fill:#fde8e8,stroke:#b42318,color:#7a271a
+    class X ended
+```
+
+### The Level II capture and the God's Eye View (architecture 4)
+
+As a search for rules the Level II order-flow program ended with its held-out read. Its
+recorder, auditor, recovery tool and dashboard still run, and the diagram below remains
+the description of that pipeline. It is outcome-blind: every arrow into the dashboard is
+a read; nothing in it can write to the capture, change a frozen hypothesis, or place an
+order.
 
 ```mermaid
 flowchart TB
@@ -222,6 +347,7 @@ validation blind enforced in its backend (see the architecture above).
 
 | Read this | Why it matters |
 |---|---|
+| [`docs/MROF_ARCHITECTURE_HISTORY.md`](docs/MROF_ARCHITECTURE_HISTORY.md) | The way the work is done now, and the five earlier architectures with how each ended |
 | [`analysis/mofad/MOFAD_V1_SPENT_HYPOTHESIS_REGISTRY.csv`](analysis/mofad/MOFAD_V1_SPENT_HYPOTHESIS_REGISTRY.csv) | 99 hypotheses, dispositions, binding failure reasons |
 | [`analysis/mgsd/MGSD_V1_DATA_AUDIT.md`](analysis/mgsd/MGSD_V1_DATA_AUDIT.md) | Dataset audit that disproved a claim in its own task statement |
 | [`docs/ES_NQ_DATA_V1_AUDIT.md`](docs/ES_NQ_DATA_V1_AUDIT.md) | A `NOT READY` verdict blocking a program on insufficient coverage |
@@ -241,10 +367,11 @@ validation blind enforced in its backend (see the architecture above).
 
 ```
 analysis/   39 research modules — features, protocols, findings, registries, tests
-  mrofyt/   Level II order flow: capture audit, recovery, outcome-blind runner, pilot, waves two to four
+  mrofyt/   Level II order flow and the minute-bar waves: capture audit, recovery, outcome-blind
+            runner, pilot, waves two to thirty-nine, the range forecast
   godseye/  God's Eye View: read-only research dashboard (stdlib Python + vanilla JavaScript)
-docs/       101 protocol, preregistration, findings, audit and runbook documents
-src/        34 C# files — NT8 strategies, research hosts, capture recorders
+docs/       105 protocol, preregistration, findings, audit, research and runbook documents
+src/        35 C# files — NT8 strategies, research hosts, capture recorders, the bar export
 tests/      C# deterministic suites, NT8 API stubs, parity drivers
 ```
 
@@ -290,7 +417,7 @@ cd analysis/mrofyt  && for f in tests_*.py; do python3 "$f" | tail -1; done   # 
 cd analysis/godseye && python3 tests_godseye.py                               # 46 checks
 ```
 
-At the current commit those 685 checks all pass, both from the repository and from inside
+At the current commit those 1152 checks all pass, both from the repository and from inside
 the unzipped review package
 ([`REVIEW_PACKAGE_MANIFEST_v01_6_7.md`](analysis/mrofyt/REVIEW_PACKAGE_MANIFEST_v01_6_7.md)
 pins every file by SHA-256). Four historical suites (MGSD, MOFAD, MTF, VTBS) need the
@@ -335,7 +462,9 @@ capture installation and operation.
   capture begins.
 - Order-flow research is at `INSUFFICIENT_DATA` pending a minimum number of recorded
   sessions; the outcome stage is gated behind an authorization file that does not exist,
-  and the ingest runner raises rather than computing outcomes.
+  and the ingest runner raises rather than computing outcomes. (This is the outcome
+  stage of the first registered families; the later waves were read as the checkpoint
+  below describes.)
 - Three candidates are frozen awaiting prospective validation; none is promoted.
 - Recorder build 1.2.2 is compiled in NinjaTrader and recording NQ and MNQ; the auditor
   confirms its disconnect repair on real feed disconnects. Mono stub compiles elsewhere in
@@ -348,7 +477,7 @@ capture installation and operation.
   inputs uncomputed, so it cannot fire on real data. A4 runs with one of its two
   alternative residual inputs uncomputed.
 - Twenty-three registered waves sit on the runner through observation hooks (see
-  `analysis/mrofyt/REVIEW_PACKAGE_MANIFEST_v01_6_7.md`, Amendments 18–80). On DEV, wave
+  `analysis/mrofyt/REVIEW_PACKAGE_MANIFEST_v01_6_7.md`, Amendments 18–81). On DEV, wave
   six's L2 (fade the failed break of a daily range level when the order flow turns) is
   the one idea with support: 57 trades, +6.15 points a trade net of costs, most of it from
   one session. Wave fourteen fixes the first L2 signal at each level per session as the
@@ -386,7 +515,8 @@ capture installation and operation.
   win: whether anything on the recorded tape forecasts NQ between ten seconds and ten
   minutes well enough to pay its costs and delay, with three ways to trade it, the bar
   and a one-time confirmation on unread sessions fixed before the tool was written
-  (Amendment 60); no recording has been read by it yet. Wave thirty fixes three
+  (Amendment 60); it was read once on 2026-12-01 and nothing qualifies (Amendment 71).
+  Wave thirty fixes three
   changes to B that make it act more often (other clocks, a ten-minute clock, fills
   timed by the five-minute give-back), judged against B itself on ES and RTY, before
   those are read (Amendment 61). Wave thirty-one asks whether a forecast of how far the
@@ -428,6 +558,8 @@ capture installation and operation.
   to 79: thirteen of its papers were read in full, the rest in summaries and marked so).
   Ninety untested sketches of this project's own, ten for NQ and ten for each of those
   eight markets, are in `docs/MROF_OWN_SKETCHES_NINE_MARKETS.md` (Amendment 80).
+  The architecture as it is now, and the five before it with how each ended, are in
+  `docs/MROF_ARCHITECTURE_HISTORY.md` (Amendment 81).
   `mrofyt_checkpoint.py` (V40, extended through V47) runs every recordings test on one
   read, each wave's report byte-identical to its own command; `--nq-only` reads NQ
   alone, about half the work. Package V60: 1106/1106 research checks and 46/46
