@@ -243,7 +243,7 @@ b2a0122b40e6ef140a1cb6fe7011068bfa3cc52039a75b19da54c9fc1e7ae389  ../../docs/pro
 fc567d0e6156a3c9eae78b90dd56a066ce59d40f374fc66c7a7cc3677c4e84a3  ../../docs/MROF_OTHER_MARKETS_RESEARCH_AND_CANDIDATES.md (outside research on crude oil, natural gas, gold, silver, copper, the euro, the yen and bitcoin, and ten sketches a market with their odds given beforehand; nothing registered, no result of this project; supersedes 4b61785c… — the Fed-day paper read in full, Amendment 79; earlier 4b61785c… supersedes 87ff17a5… — five more papers read in full, gold's hours, the month-end fix and bitcoin's trend rule taken from the papers themselves, Amendment 78; first version Amendment 77)
 1c455ee85af75fde8a6319ab3375fe59e17c50705d155f5de331b016fb2ce108  ../../docs/MROF_OWN_SKETCHES_NINE_MARKETS.md (this project's own sketches, untested: ten for NQ and ten for each of the eight other markets, five statistical and five free-form, with their odds given beforehand; nothing registered, no result of this project, Amendment 80)
 6d7c4591d6c2dc326164d0404efa819fa67de7d69a02065d2a06950b8d886aa6  ../../docs/MROF_NQ_FIFTY_OWN_STRATEGIES.md (fifty strategies of this project's own for NQ, untested, in two batches of 25, each with its reason, what would kill it and its odds given beforehand; written without opening a source; nothing registered, no result of this project, Amendment 85)
-857626d7dc562a2b2724680e8a856a02eabb930a25daed2c43c1c49a4007133b  ../../docs/MROF_ARCHITECTURE_HISTORY.md (the architecture as it is now and the five before it, each with what it was, how it ended and what was kept; outcomes as verdicts, quoted from records already in this repository; no number of a later report; supersedes 163a7397… — the battery's count taken out of the picture, so that it does not go stale, Amendment 84; earlier 163a7397… supersedes c1bf7ab7… — waves forty and forty-one added to what the present architecture has produced, Amendments 82 and 83; first version Amendment 81)
+ee7b501e64f2aec6aeb3388b22d1b4c04480359158998489bc774f93582473f4  ../../docs/MROF_ARCHITECTURE_HISTORY.md (the architecture as it is now and the five before it, each with what it was, how it ended and what was kept; outcomes as verdicts, quoted from records already in this repository; no number of a later report; supersedes 857626d7… — the rows of waves thirty-eight to forty-one say what Package V61's run gave, in words, Amendment 86; earlier 857626d7… supersedes 163a7397… — the battery's count taken out of the picture, so that it does not go stale, Amendment 84; earlier 163a7397… supersedes c1bf7ab7… — waves forty and forty-one added to what the present architecture has produced, Amendments 82 and 83; first version Amendment 81)
 ```
 
 Delivered package (267 files, repo layout preserved so every suite runs
@@ -3133,3 +3133,52 @@ detector hash so registering wave two provably changed nothing.
     The times and calendar facts written from memory are named in the
     file and are taken from their official sources before anything is
     frozen. Nothing frozen changed (06ce854a…, and RVMR's e348f035…).
+
+86. **Package V61 was run: the verdicts of wave thirty-eight and of
+    wave thirty-nine's part one; waves forty and forty-one read
+    (2026-12-03).** Verdicts only; the reports are with the operator.
+
+    **How the reads were made.** The operator ran V60's five lines and
+    V61's fourteen. Each read was made once and none stopped: wave
+    thirty-eight on NQ, ES and RTY; wave thirty-nine's part one on ES;
+    wave forty-one on its eight markets; wave forty on its six. The
+    ledger sent with the reports holds one entry for each.
+
+    **Wave thirty-eight.** NEXT BEATS HAR: **AGAINST**. NEXT BEATS
+    BASE: MIXED. THE 09:35 UPDATE: HOLDS UP. THE 10:00 UPDATE: HOLDS
+    UP. By §4 the describing tool's expected range before the open is
+    **HAR**, the three past ranges, and no update is shown. NEXT is
+    not taken up again on these sessions and no variant of it is tried
+    on them; it stays in the forward log of the describing tool, which
+    a later file sets up on sessions from 2026-11-16. On NQ, which is
+    reported and not judged, NEXT was not the better one either. The
+    odds in the window are reported and not judged. Nothing about
+    trading changes.
+
+    **Wave thirty-nine, part one.** B on ES's sessions from 2026-07-01
+    to 2026-11-13: **WEAK**. It is not COLLAPSED, so the claim (B on
+    NQ and ES) stands for part two. Nothing is proved by it.
+
+    **Against what was expected beforehand.** AGAINST was given about
+    one chance in twenty for NEXT BEATS HAR and HOLDS UP three in
+    four: the least likely outcome came. Wave thirty-six held each of
+    NEXT's additions on ten years; their combination, fitted once, did
+    not show itself on the new months of either judged market. The two
+    updates held up, given three chances in five and one in two. B on
+    ES was given three chances in four of IN LINE; WEAK came.
+
+    **Waves forty and forty-one.** Every market of each was read once.
+    The decision of a wave is made by its own command in a second
+    sitting, once it is seen that no market stopped; it has not been
+    made, and no verdict of either wave is recorded here. It follows
+    from the reports with nothing left to choose. The two commands
+    were rehearsed here on a copy of the operator's ledger, which
+    changes nothing on the operator's PC.
+
+    **For the fifty of Amendment 85.** Where a line of that file uses
+    the forecast, the forecast meant is the one the describing tool
+    starts from, which is HAR by this verdict. The registration of a
+    batch fixes it; no line of the fifty has been tested.
+
+    **Not changed.** No rule, threshold, window or cost. Nothing
+    frozen changed (06ce854a…, and RVMR's e348f035…).

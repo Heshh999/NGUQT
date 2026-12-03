@@ -119,11 +119,11 @@ What defines it:
 - **Results stay out of this repository.** It holds the rules, the tools, the tests and
   the verdicts in words; the reports stay with the operator.
 
-| Tool | Asks | Where it stands (verdicts; manifest Amendments 52 to 84) |
+| Tool | Asks | Where it stands (verdicts; manifest Amendments 52 to 86) |
 |---|---|---|
-| The forecast | how far will the market move today | held on markets it had not seen; its next test, on months no range tool has read, is frozen and not yet read |
+| The forecast | how far will the market move today | held on markets it had not seen; on months no range tool had read, the longer version was not better than the plain one (the three past ranges), so the describing tool starts from the plain one |
 | The rules | which way | of fifteen screened, one (weakness at the close) is tracked forward with no orders; the noise-area rule continues only as a narrower claim under the same forward test; the opening-range rule is dropped |
-| Other markets | do the rules travel | the two intraday rules do not hold outside stock indices; ten published ideas and ten of the project's own sketches a market are written down, and a first batch of them is frozen and built (waves forty and forty-one), not yet read |
+| Other markets | do the rules travel | the two intraday rules do not hold outside stock indices; ten published ideas and ten of the project's own sketches a market are written down, and a first batch of them is frozen and built (waves forty and forty-one) and every market of it has been read once; the two decisions are still to be made |
 
 ### Earlier architectures, and how each ended
 
@@ -477,7 +477,7 @@ capture installation and operation.
   inputs uncomputed, so it cannot fire on real data. A4 runs with one of its two
   alternative residual inputs uncomputed.
 - Twenty-three registered waves sit on the runner through observation hooks (see
-  `analysis/mrofyt/REVIEW_PACKAGE_MANIFEST_v01_6_7.md`, Amendments 18–85). On DEV, wave
+  `analysis/mrofyt/REVIEW_PACKAGE_MANIFEST_v01_6_7.md`, Amendments 18–86). On DEV, wave
   six's L2 (fade the failed break of a daily range level when the order flow turns) is
   the one idea with support: 57 trades, +6.15 points a trade net of costs, most of it from
   one session. Wave fourteen fixes the first L2 signal at each level per session as the
@@ -568,9 +568,14 @@ capture installation and operation.
   judged together and over holding that side anyway, before any return between two
   clock times was computed on those markets (Amendment 82). Wave forty-one takes E,
   unchanged, to eight markets that are not stock indices, under a pooled test and four
-  class tests (Amendment 83). Neither has read a bar. Before packaging, each of the
+  class tests (Amendment 83). Before packaging, each of the
   two suites was run against deliberate breaks of its tool; the two the second suite
-  missed are covered now (Amendment 84).
+  missed are covered now (Amendment 84). Package V61 was then run by the operator:
+  wave thirty-eight is AGAINST the next forecast (on ES and on RTY it was not better
+  than the three past ranges), so the describing tool starts from the three past
+  ranges; B on ES's later months is WEAK and not COLLAPSED, so wave thirty-nine's
+  claim stands and nothing is proved; every market of waves forty and forty-one was
+  read once, and the decision of each is still to be made (Amendment 86).
   `mrofyt_checkpoint.py` (V40, extended through V47) runs every recordings test on one
   read, each wave's report byte-identical to its own command; `--nq-only` reads NQ
   alone, about half the work. Package V61: 1140/1140 research checks and 46/46
