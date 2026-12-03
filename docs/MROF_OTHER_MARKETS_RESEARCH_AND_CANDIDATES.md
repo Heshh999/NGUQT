@@ -1,7 +1,8 @@
 # MROF research reference — the other markets: crude oil, natural gas, gold, silver, copper, the euro, the yen and bitcoin
 
-Written 2026-12-03; five more papers were read in full the same day
-and the gold, month-end and bitcoin lines were corrected from them.
+Written 2026-12-03; six more papers were read in full the same day
+and the gold, month-end, Fed-day and bitcoin lines were corrected from
+them.
 This file holds **outside research and a plan only**. It holds none
 of this project's results; where a wave of this project is named, only
 its verdict is given, in the words of the manifest. Nothing here is
@@ -292,9 +293,14 @@ hour before the next one (R² 1.4 %). No costs.
   returns persisted after cut announcements, 1983 to 2008 (Demirer and
   Kutan); the effect is priced days before the meeting ends and fades
   (IMF 2022).
-- **Currencies.** **Mueller, Tahbaz-Salehi, Vedolin (2017)**
-  *(summary)*: being short the dollar earns its return on the days of
-  scheduled Fed announcements. **Melvin and Prins (2015)** *(full: the
+- **Currencies.** **Mueller, Tahbaz-Salehi, Vedolin (2017)** *(full)*:
+  ten currencies, 1994 to 2013, returns from 16:00 to 16:00 New York.
+  On the 160 days of scheduled Fed announcements, being long the
+  foreign currency earned far more than on other days, and more the
+  higher its interest rate. The euro: 10 basis points on those days
+  (t 1.9) against about none otherwise. The yen: −4 basis points, not
+  significant. The paper finds it survives the bid-ask spread.
+  **Melvin and Prins (2015)** *(full: the
   2013 version)*: ten currencies, 2004 to 2012. A country whose shares
   rose more than the others' over the month sees its currency fall in
   the hour before the month-end London fix (10:00 to 11:00 New York),
@@ -450,7 +456,7 @@ found with a test behind it.
 | 3 | Range forecast | HAR, plus ECB, Fed, CPI and payroll days | §3.6 (no index left for the euro) | strong | as crude | 2 in 3 |
 | 4 | Trend | as crude | §3.1: currencies 0.57 as a sector | fair; poor in the 2010s | one pair is not a sector | 1 in 4 |
 | 5 | Month-end fix | on the last business day, 10:00–11:00: long the euro if American shares beat euro-area shares over the month, short if the reverse | Melvin and Prins *(full)* | fair but small (14 basis points for a 10 % gap), twelve a year; needs a euro-area share index | the wider fix window since 2015; most of the move reverses by the next noon | 1 in 8 |
-| 6 | Fed days | long on the days of scheduled Fed announcements | Mueller and co-authors | fair; eight a year | weakest when rate gaps are small | 1 in 6 |
+| 6 | Fed days | long from 16:00 the day before a scheduled Fed announcement to 16:00 on the day | Mueller and co-authors *(full)* | fair: 10 basis points a day on 160 days to 2013 (t 1.9) | eight a year: ten years of them cannot tell 10 basis points from none | 1 in 8 |
 | 7 | The Tokyo legs | short from 17:00 to the Tokyo fix, long from it to 02:00 | Krohn and co-authors | strong to 2013; first losing year 2018 | two more trades a day for a faded effect | 1 in 8 |
 | 8 | E | as crude | this project | untested here | as crude | 1 in 8 |
 | 9 | Carry | hold the side the interest gap pays | §3.2 | fair across pairs, weak on one | one pair, one decade | 1 in 10 |
@@ -504,6 +510,8 @@ uses.
   98 %, depending on the definition; no new gaps since 2026-05-29.
 - **The yen's March repatriation:** analysts disagree whether it ever
   showed; said to have faded as exporters moved abroad.
+- **The yen on Fed days:** the paper that finds the effect for the
+  euro finds none for the yen.
 - **The London-open breakout in the euro:** traders' lore; no study
   found.
 - **Day-of-week effects** in energy and bitcoin: each study finds a
@@ -609,6 +617,7 @@ Read in full or in their tables:
 - Zarattini, Pagani, Barbon, Catching crypto trends: https://concretumgroup.com/wp-content/uploads/2026/02/Catching-Crypto-Trends.pdf
 - Liu, Tsyvinski, Risks and returns of cryptocurrency: https://www.nber.org/papers/w24877
 - Shen, Urquhart, Wang, Bitcoin intraday time-series momentum: https://centaur.reading.ac.uk/100181/
+- Mueller, Tahbaz-Salehi, Vedolin, Exchange rates and monetary policy uncertainty: https://researchonline.lse.ac.uk/id/eprint/77256/
 - FRED, the oil and gold volatility indices: https://fred.stlouisfed.org/series/OVXCLS and https://fred.stlouisfed.org/series/GVZCLS
 
 In abstract or summary only:
@@ -634,7 +643,6 @@ In abstract or summary only:
 - Demirer, Kutan, The behavior of crude oil spot and futures prices around OPEC and SPR announcements: https://ideas.repec.org/a/eee/eneeco/v32y2010i6p1467-1476.html
 - Holmberg, Lönnbark, Lundström, Assessing the profitability of intraday opening range breakout strategies: https://ideas.repec.org/a/eee/finlet/v10y2013i1p27-33.html
 - Mou, Limits to arbitrage and commodity index investment: https://papers.ssrn.com/abstract=1716841
-- Mueller, Tahbaz-Salehi, Vedolin, Exchange rates and monetary policy uncertainty: https://researchonline.lse.ac.uk/id/eprint/77256
 - Evans, O'Neill, Rime, Saakvitne, Fixing the fix?: https://www.fca.org.uk/publications/occasional-papers/occasional-paper-no-46-fixing-fix-assessing-effectiveness-4pm-fix
 - Ranaldo, Söderlind, Safe haven currencies: https://econpapers.repec.org/RePEc:oup:revfin:v:14:y:2010:i:3:p:385-407
 - BIS, The market turbulence and carry trade unwind of August 2024: https://www.bis.org/publ/bisbull90.htm
