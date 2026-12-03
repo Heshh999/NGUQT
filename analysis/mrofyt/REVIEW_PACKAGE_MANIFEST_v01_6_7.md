@@ -209,6 +209,12 @@ eb96e32aadf08b80b374fdae3ab710748966e0cdbc15fbd5932dd640f8ef0d1d  mrofyt_next38.
 0073777ecf4109926683d88c36aefa4c2e7be174f1163ad6bbc4226aeea3a8cb  MROF_YT_WAVE39_SHADOW_REGISTRATION.md (FROZEN 2026-12-02 before its tool was written, before any session from 2026-11-16 was read by anything and before any ES session from 2026-07-01 was read by a tool that runs a rule: the third step. E as wave twenty-five decides, tracked on sessions from 2026-11-16 and read at four dates fixed now; B on NQ and ES as a new and narrower claim, ES's later months read once now and the forward sessions at the same dates; A reported beside on NQ. Wave twenty-five's verdicts, with two and a half standard errors for the forward record; only COLLAPSED drops a rule; no verdict authorizes an order; the implementation record was added with the tool; Amendment 76)
 a2a2f753070eaa07832e8f7d4ff6bbe4e9bf706a9da867f4f5d5866132fe6f61  mrofyt_shadow39.py (MROF-YT-W39-SHADOW-1.0: wave twenty-four's A, B and E under wave twenty-five's costs over a window, a trade belonging to it by its entry session; the refusal at the day after a read's last session and put back; exports that must go past it; part one before part two, and a read after the verdicts of the one before; E over the three markets as one number a week and B on NQ and ES together, from the reports; every read and every read's verdicts recorded once; a dropped rule tracked no further; Amendment 76)
 3214149371fe0ab909d742d510035bae0a8f3b51861e62b08b31c933ab3ddd19  tests_mrofyt_shadow39.py (9 tests: the verdict at its edges, and wave twenty-five's own with two standard errors; the windows, the four dates and what is tracked after a rule is dropped; E as one number a week and B together, by hand; the verdicts of a read on fabricated reports; a window's numbers against wave twenty-five's own later months and wave twenty-four's trades; the stops that use nothing up; the order of the reads and the ledger through the command; what is printed; the registration's tables and rules; Amendment 76)
+e02b0056ab04cca37bfef009a5f3d72e5f69d211fa4b8c9c523b9dacfe79da96  MROF_YT_WAVE40_CLOCK_REGISTRATION.md (FROZEN 2026-12-03 before its tool was written and before any return between two clock times was computed on any of its markets: the clock. Thirteen fixed-hour lines on GC, SI, NG, 6E, 6J and BTC, eleven with their hours and side from published studies and two of this project's own; a price is the close of the last bar that starts in the five minutes before the time; one number a day, after costs and over holding that side anyway, over s; the thirteen judged together by Benjamini and Hochberg at 10 %, above 0 in each half and with every cost doubled; a second look on the later months and a forward record for what passes; the implementation record was added with the tool; Amendment 82)
+2f25f6d290ae674d3c7f0f9d1ea67a1acbb9c068f4944360f64f3e1b7f004c95  mrofyt_clock40.py (MROF-YT-W40-CLOCK-1.0: the three fixes at their local times and where an instant falls in the reader's sessions; the price at a time and at the reopening; every line on wave twenty-eight's chain, front contract and costs; the gates before a read is used up, a line left out with too few days of its own; each market read once and recorded before anything is shown; the decision once, over thirteen; Amendment 82)
+43c33af13608b757d3ce4e9a0d800e64ecc2faa4fe640da6260f8b76ad0a869a  tests_mrofyt_clock40.py (21 tests: the lines and numbers against the registration; the fixes against nine days by hand and the time-zone database; the price rule bar by bar; every line worked out apart on hand-built days, the weeks the clocks differ and the daily break among them; a market from synthetic exports with a planted effect; the gates; the reader's refusal; the three conditions of a pass and the thirteen counted; the once-only reads and decision through the command; what is printed; Amendment 82)
+9fd0031005633e826015d744d49e7acc4d92b6be805b4a30058fc7fc01aa6079  MROF_YT_WAVE41_EELSEWHERE_REGISTRATION.md (FROZEN 2026-12-03 before its tool was written and before E was computed on any bar of its markets: E, unchanged, on CL, NG, GC, SI, HG, 6E, 6J and BTC, each on its own day session with wave twenty-eight's costs. One number a trade, over being long anyway and over s; a pooled test (weekly t of 2.5 or more, above 0 in each half) and four class tests under Benjamini and Hochberg at 10 %; what goes on is tracked forward under a later file; sessions from 2026-07-01 stay unread; the implementation record was added with the tool; Amendment 83)
+62a27a19d1a45e39627116ca64dad021134f78ede90ca49532258f6d6819474b  mrofyt_e41.py (MROF-YT-W41-E-1.0: wave twenty-four's own rule_e, nets and bench inside wave twenty-eight's set-up, its settings put back; a trade's x over s of the day it was bought; the gates; each market read once and recorded before anything is shown; the pooled and class verdicts, once, on at least four markets from two classes; Amendment 83)
+1b11a7ce7472c1b76737bcb202ea22e0e4342e19a3659a690a47aff26650ed2f  tests_mrofyt_e41.py (12 tests: the markets and numbers against the registration; E on a hand-built chain worked out apart; a market from synthetic exports against wave twenty-four's own functions, with a planted bounce; the gates; the reader's refusal; the pooled test, the class tests with a class without a market counted, and what goes on in both cases; the once-only reads and decision through the command; what is printed; Amendment 83)
 ```
 
 Frozen DEV results (Amendment 24; shipped in the package from V26 because `tests_mrofyt_costs_risk.py` reproduces them):
@@ -236,7 +242,7 @@ b2a0122b40e6ef140a1cb6fe7011068bfa3cc52039a75b19da54c9fc1e7ae389  ../../docs/pro
 6ec91e8954abb4efb2448cdb82f4fe01bd2d167eff335546e82217abce412c0c  ../../docs/MROF_RESEARCH_REFERENCE_AND_ROADMAP.md (outside research, the roadmap; supersedes bc34fe3e… — waves thirty-eight and thirty-nine in the roadmap and the reads of 2026-12-02 named, no result of this project, Amendments 75–76; earlier bc34fe3e… supersedes ed58df81… — wave thirty-seven in the roadmap, Amendment 69; earlier ed58df81… supersedes 4c9b8d11… — four studies of the range forecast read in full (Kambouroudis, McMillan and Tsakou; Bollerslev, Hood, Huss and Pedersen; Engle, Sokalska and Chanda; Astreka) and wave thirty-six in the roadmap, no result of this project, Amendment 68; earlier 4c9b8d11… supersedes 764016b0… — two working papers on Nasdaq-100 dealer gamma read in full (Khan; Cha), no result of this project, Amendment 67; earlier outside research on which way, when, for how long and how far, on market makers and on option data and its listed prices, with the roadmap of the describing and forecasting tools; no result of this project; Amendment 66)
 fc567d0e6156a3c9eae78b90dd56a066ce59d40f374fc66c7a7cc3677c4e84a3  ../../docs/MROF_OTHER_MARKETS_RESEARCH_AND_CANDIDATES.md (outside research on crude oil, natural gas, gold, silver, copper, the euro, the yen and bitcoin, and ten sketches a market with their odds given beforehand; nothing registered, no result of this project; supersedes 4b61785c… — the Fed-day paper read in full, Amendment 79; earlier 4b61785c… supersedes 87ff17a5… — five more papers read in full, gold's hours, the month-end fix and bitcoin's trend rule taken from the papers themselves, Amendment 78; first version Amendment 77)
 1c455ee85af75fde8a6319ab3375fe59e17c50705d155f5de331b016fb2ce108  ../../docs/MROF_OWN_SKETCHES_NINE_MARKETS.md (this project's own sketches, untested: ten for NQ and ten for each of the eight other markets, five statistical and five free-form, with their odds given beforehand; nothing registered, no result of this project, Amendment 80)
-c1bf7ab7dbb20c9b05dd6146fcb03253fc44a0ef66d47f23cd0d76168fcc4683  ../../docs/MROF_ARCHITECTURE_HISTORY.md (the architecture as it is now and the five before it, each with what it was, how it ended and what was kept; outcomes as verdicts, quoted from records already in this repository; nothing registered, no number of a later report, Amendment 81)
+163a7397adcebd036212235ec7924993de07704eb876cbfeb36ceaa2db16e846  ../../docs/MROF_ARCHITECTURE_HISTORY.md (the architecture as it is now and the five before it, each with what it was, how it ended and what was kept; outcomes as verdicts, quoted from records already in this repository; no number of a later report; supersedes c1bf7ab7… — waves forty and forty-one added to what the present architecture has produced, Amendments 82 and 83; first version Amendment 81)
 ```
 
 Delivered package (261 files, repo layout preserved so every suite runs
@@ -3007,3 +3013,72 @@ detector hash so registering wave two provably changed nothing.
     read and no package was built. Nothing frozen changed (06ce854a…).
     No suite and no tool reads the README, this manifest or the new
     file, so the battery stands as at V60: 1106/1106 + 46/46.
+
+82. **Wave forty: the clock (2026-12-03).** The operator asked for the
+    new strategies to be tested. The research reference (§8) puts
+    first the lines that need nothing beyond the minute exports: rules
+    that say the same hours do the same thing every day. Frozen (commit
+    fb68443) before its tool was written and before any return between
+    two clock times was computed on any of its markets,
+    `MROF_YT_WAVE40_CLOCK_REGISTRATION.md` fixes thirteen such lines on
+    gold, silver, natural gas, the euro, the yen and bitcoin. Eleven
+    take their hours and their side from published studies (gold
+    through the Asian day, the last half hour, the three currency
+    fixes, bitcoin's evening hours). Two are this project's own
+    sketches, "after the settle" on silver and on natural gas.
+
+    **How a line is judged.** One number a day: the return, less the
+    cost, less holding that side anyway for the same hours, over the
+    day's own s. A long line is not credited with a market that rose.
+    The thirteen are judged together (Benjamini and Hochberg at 10 %
+    over thirteen, a line left out or never read counted). A line
+    passes when it is kept, above 0 in each half, and above 0 with
+    every cost doubled. A pass leads to one second look on its
+    market's sessions from 2026-07-01 to 2026-11-13 and then to a
+    forward record with no orders. A line that does not pass is
+    dropped, and no variant of it is tried on these bars.
+
+    **Taken from the sources, not from memory.** The fixes are at
+    their local times, as the study defines them, so they fall an hour
+    later in New York in the weeks the clocks differ. The summer-time
+    rule of Frankfurt and London was checked against the IANA
+    database for 2010 to 2030 before the file was frozen. The yen's
+    line that needs the forecast, the lines that need a calendar and
+    bitcoin's fund fix are left for later files.
+
+    `mrofyt_clock40.py` applies it. `tests_mrofyt_clock40.py` (21)
+    works every line out apart on hand-built days and checks the price
+    rule, the fixes, the gates, the reader's refusal, the three
+    conditions of a pass and the once-only reads. The expectations
+    were written into the registration before anything was computed:
+    a little over one line of the thirteen is expected to pass, and
+    none about one time in three. No bar of these markets has been
+    read by the tool. The files are not in V60. Nothing frozen changed
+    (06ce854a…).
+
+83. **Wave forty-one: E, unchanged, on eight markets (2026-12-03).**
+    E is the one rule of wave twenty-four's fifteen that passed on NQ,
+    on ES and on RTY, three markets that move together. Wave
+    twenty-eight left it out because it holds overnight. Frozen in the
+    same commit (fb68443) before its tool was written,
+    `MROF_YT_WAVE41_EELSEWHERE_REGISTRATION.md` takes E as wave
+    twenty-four coded it to crude oil, natural gas, gold, silver,
+    copper, the euro, the yen and bitcoin, each on its own day session
+    under wave twenty-eight's costs.
+
+    **The verdicts have wave twenty-eight's shape.** One number a
+    trade, over being long anyway and over s. E holds outside stock
+    indices when the pooled weekly t is 2.5 or more and each half is
+    above 0. Four class tests under Benjamini and Hochberg at 10 %
+    say what goes on when it does not. What goes on is tracked
+    forward under a later file; sessions from 2026-07-01 of these
+    markets stay unread. When nothing goes on, E stays a rule for the
+    index futures and its forward record is untouched.
+
+    `mrofyt_e41.py` runs wave twenty-four's own functions inside wave
+    twenty-eight's set-up; `tests_mrofyt_e41.py` (12) checks them on a
+    hand-built chain and on synthetic exports. Expected beforehand: E
+    holds here about one time in six; most likely it does not, and no
+    class passes. No bar has been read by this wave. The files are not
+    in V60; the package that carries both waves is recorded when it is
+    built. Nothing frozen changed (06ce854a…, and RVMR's e348f035…).

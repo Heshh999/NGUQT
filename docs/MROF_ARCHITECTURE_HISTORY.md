@@ -83,7 +83,7 @@ twenty-nine a registration is committed before its tool is written.
   rules, the tools, the tests and the verdicts in words.
 - **No order is authorized by any verdict.**
 
-**What it has produced so far** (verdicts; manifest Amendments 52 to 80)
+**What it has produced so far** (verdicts; manifest Amendments 52 to 83)
 
 | Question | Verdict |
 | --- | --- |
@@ -95,7 +95,9 @@ twenty-nine a registration is committed before its tool is written.
 | The forecast of the day's range (waves 34 and 36) | held: five of eight additions kept, and its odds came true as often as they said; the options index's level alone added nothing |
 | The next forecast on months no range tool has read (wave 38) | frozen, tool built, not yet read |
 | The forward record (wave 39): E on three markets; B on NQ and ES as a new, narrower claim | frozen, tool built; four read dates through 2027-11-12 |
-| Eight other markets: outside research and the project's own sketches | written down with their odds; nothing registered, nothing tested |
+| Eight other markets: outside research and the project's own sketches | written down with their odds; a first batch is registered (the two rows below) |
+| Thirteen fixed-hour lines on six of those markets, eleven from published studies and two of the project's own (wave 40) | frozen, tool built, not yet read |
+| E, unchanged, on the eight markets (wave 41) | frozen, tool built, not yet read |
 
 ## 2. Why it changed
 
