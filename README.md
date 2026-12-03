@@ -39,16 +39,16 @@ Recalculated from Git-tracked files at the current commit:
 
 | Dimension | Measured |
 |---|---|
-| Tracked files | **985** |
-| Python / C# / Markdown files | 324 / 52 / 236 |
-| Python / C# lines | 120,538 / 28,863 (**149,401** combined) |
+| Tracked files | **988** |
+| Python / C# / Markdown files | 326 / 52 / 238 |
+| Python / C# lines | 123,403 / 28,863 (**152,266** combined) |
 | Analysis module directories | **39** |
-| Dedicated test files | **85** (77 Python suites, 8 C# suites) |
+| Dedicated test files | **86** (78 Python suites, 8 C# suites) |
 | Findings reports | **52** |
-| Protocol, preregistration, registration and freeze documents | **95** |
+| Protocol, preregistration, registration and freeze documents | **96** |
 | Data and provenance audits | 17 |
 | Registered hypotheses / distinct mechanism classes (the registry) | **99 / 30** |
-| Registered waves on the Level II and minute-bar tracks | **41** |
+| Registered waves on the Level II and minute-bar tracks | **42** |
 | Canonical 1-minute records | **2,503,622** |
 | Exchange trading days covered | **2,218** (2019-07-04 → 2026-08-17 ET) |
 | Markets exported as one-minute bars for the wave tools | 11 (the exports are never committed) |
@@ -119,10 +119,10 @@ What defines it:
 - **Results stay out of this repository.** It holds the rules, the tools, the tests and
   the verdicts in words; the reports stay with the operator.
 
-| Tool | Asks | Where it stands (verdicts; manifest Amendments 52 to 86) |
+| Tool | Asks | Where it stands (verdicts; manifest Amendments 52 to 87) |
 |---|---|---|
 | The forecast | how far will the market move today | held on markets it had not seen; on months no range tool had read, the longer version was not better than the plain one (the three past ranges), so the describing tool starts from the plain one |
-| The rules | which way | of fifteen screened, one (weakness at the close) is tracked forward with no orders; the noise-area rule continues only as a narrower claim under the same forward test; the opening-range rule is dropped |
+| The rules | which way | of fifteen screened, one (weakness at the close) is tracked forward with no orders; the noise-area rule continues only as a narrower claim under the same forward test; the opening-range rule is dropped; twenty-five new rules of the project's own for NQ are fixed exactly and built (wave forty-two), not yet read |
 | Other markets | do the rules travel | the two intraday rules do not hold outside stock indices; ten published ideas and ten of the project's own sketches a market are written down, and a first batch of them is frozen and built (waves forty and forty-one) and every market of it has been read once; the two decisions are still to be made |
 
 ### Earlier architectures, and how each ended
@@ -368,7 +368,7 @@ validation blind enforced in its backend (see the architecture above).
 ```
 analysis/   39 research modules — features, protocols, findings, registries, tests
   mrofyt/   Level II order flow and the minute-bar waves: capture audit, recovery, outcome-blind
-            runner, pilot, waves two to forty-one, the range forecast
+            runner, pilot, waves two to forty-two, the range forecast
   godseye/  God's Eye View: read-only research dashboard (stdlib Python + vanilla JavaScript)
 docs/       105 protocol, preregistration, findings, audit, research and runbook documents
 src/        35 C# files — NT8 strategies, research hosts, capture recorders, the bar export
@@ -413,16 +413,16 @@ The Level II order-flow package and the dashboard run on the standard library al
 from a fresh clone:
 
 ```bash
-cd analysis/mrofyt  && for f in tests_*.py; do python3 "$f" | tail -1; done   # 66 suites, 1140 checks
+cd analysis/mrofyt  && for f in tests_*.py; do python3 "$f" | tail -1; done   # 67 suites, 1175 checks
 cd analysis/godseye && python3 tests_godseye.py                               # 46 checks
 ```
 
-At the current commit those 1186 checks all pass, both from the repository and from inside
-the unzipped review package
+At the current commit those 1221 checks all pass from the repository. The review package
 ([`REVIEW_PACKAGE_MANIFEST_v01_6_7.md`](analysis/mrofyt/REVIEW_PACKAGE_MANIFEST_v01_6_7.md)
-pins every file by SHA-256). Four historical suites (MGSD, MOFAD, MTF, VTBS) need the
-canonical 1-minute dataset, which is never committed, so they stop at their first
-real-data check in a fresh clone. Every other Python suite runs, and all pass except one
+pins every file by SHA-256) is V61, built before the newest suite: its 1186 checks
+pass from inside it, and the next package carries the rest. Four historical suites
+(MGSD, MOFAD, MTF, VTBS) need the canonical 1-minute dataset, which is never committed,
+so they stop at their first real-data check in a fresh clone. Every other Python suite runs, and all pass except one
 known, deliberate check in `tests_nmae_precondition.py` (18/19). That check compares an
 immutable 78-row historical ontology snapshot with the current 99-row registry; it
 correctly reports the difference and exits nonzero. The last full run with the dataset
@@ -477,7 +477,7 @@ capture installation and operation.
   inputs uncomputed, so it cannot fire on real data. A4 runs with one of its two
   alternative residual inputs uncomputed.
 - Twenty-three registered waves sit on the runner through observation hooks (see
-  `analysis/mrofyt/REVIEW_PACKAGE_MANIFEST_v01_6_7.md`, Amendments 18–86). On DEV, wave
+  `analysis/mrofyt/REVIEW_PACKAGE_MANIFEST_v01_6_7.md`, Amendments 18–87). On DEV, wave
   six's L2 (fade the failed break of a daily range level when the order flow turns) is
   the one idea with support: 57 trades, +6.15 points a trade net of costs, most of it from
   one session. Wave fourteen fixes the first L2 signal at each level per session as the
@@ -575,7 +575,12 @@ capture installation and operation.
   than the three past ranges), so the describing tool starts from the three past
   ranges; B on ES's later months is WEAK and not COLLAPSED, so wave thirty-nine's
   claim stands and nothing is proved; every market of waves forty and forty-one was
-  read once, and the decision of each is still to be made (Amendment 86).
+  read once, and the decision of each is still to be made (Amendment 86). Wave
+  forty-two fixes the first twenty-five of the fifty strategies exactly and runs them
+  unchanged on NQ, ES and RTY: twenty-five judged together, each half, costs doubled,
+  each market alone, every trade over holding it anyway at the same risk; the facts
+  written from memory were taken from their sources first (Amendment 87). It has read
+  no bar.
   `mrofyt_checkpoint.py` (V40, extended through V47) runs every recordings test on one
   read, each wave's report byte-identical to its own command; `--nq-only` reads NQ
   alone, about half the work. Package V61: 1140/1140 research checks and 46/46

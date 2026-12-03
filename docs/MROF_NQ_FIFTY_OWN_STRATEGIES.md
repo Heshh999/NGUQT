@@ -7,6 +7,14 @@ for this file. Every line is untested**, and the odds beside it were
 written before any test. **THIS PROJECT DOES NOT AUTHORIZE LIVE
 TRADING.**
 
+**Added later the same day.** Batch one (lines 1 to 25) was then fixed
+exactly and frozen, before any bar was read for it, as wave forty-two:
+`analysis/mrofyt/MROF_YT_WAVE42_FIFTY1_REGISTRATION.md`. Where that
+file differs from a line below, that file governs: the after-hours
+lines use 16:35, line 19 starts in 2017, line 9 runs on NQ and RTY
+against ES, and the odds there are for the exact test. The lines
+below are left as they were written. Batch two is still a sketch.
+
 ---
 
 ## 0. Read this first

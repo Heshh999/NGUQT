@@ -488,3 +488,65 @@ chance in five.
   a line through at most about one time in ten.
 - **Of what passes,** about three in four would be real. The second
   look and the forward record are there for the fourth.
+
+## Implementation record — 2026-12-03
+
+`mrofyt_fifty42.py`, `tests_mrofyt_fifty42.py` (35 tests), written
+against this file after it was frozen (commit 13e1d20) and before any
+of its lines was computed on a bar of any market; verified on
+hand-built days, fabricated series and synthetic exports, never on
+market evidence. Nothing above this line was changed.
+
+| registered | implemented as | precision |
+| --- | --- | --- |
+| §1 the costs | wave twenty-five's `market_costs` | unchanged; the round trip is in points and is divided by the first price of the piece it falls on |
+| §2 days, the chain, the contract | wave twenty-four's `build`; for the five other markets inside wave twenty-eight's `setup` | nothing is copied or rewritten. A holiday on which the futures traded 100 minutes or more of the cash hours is a trading day of the chain, as in every earlier wave |
+| §2 a full day | `Ctx.full` | P(16:00) exists by the five-minute rule |
+| §2 P(T) | wave forty's `Prices.at` | its own function; no line asks for 18:00 itself, so its rule for the reopening is never used |
+| §2 the contract of a price | `Ctx.P`, `Ctx.Q`, `Ctx.ret` | a piece that begins on the day before takes that day's price on the contract of the day it ends. A daily piece is the chain's return, on the contract the chain takes it from; its first price is C(t) ÷ (1 + r(t)) |
+| §2 s, the normal size | wave twenty-seven's `daily_vol`; `normal_sizes` | the last 20 values that exist, in time order; for an index, in the order of its file |
+| §2 the fifths | `fifth` | strict: a value equal to another counts for neither side |
+| §2 I(t), its change, a high | `iv_before`, `iv_moves`, `iv_highs` | wave thirty-four's `read_iv` reads the three files; a change exists when the value before it is dated no more than 5 calendar days earlier; a high is strictly above each of the 19 before it |
+| §2 R and F | `forecasts`, wave thirty-four's `cash_range` and `ols` | the rows of the fit are the eligible sessions with 22 eligible sessions before them; a year's fit is over the rows dated before it and needs 200; F(t) is that fit on the means of the last 1, 5 and 22 sessions up to and including t |
+| §2 the events | wave thirty-four's `read_events`; `Ctx.events_of` | **an event dated after the last trading day read is not used:** the days around it cannot be seen |
+| §2 the holidays | `easter`, `holidays`, `listed_holidays` | Easter by the Gregorian reckoning; a holiday dated after the last trading day read is not used |
+| §3 line 1 | `line01` | the history of the gap is the days that have both the index and the forecast |
+| §3 lines 2, 7, 13 | `line02`, `line07`, `line13`, `_of_other` | another market's night or weekend counts only when its day before is the traded market's own; its normal size is over its own earlier ones, that condition aside. Line 13's own weekends are the market's Mondays after a Friday on which the quantity exists, full days or not |
+| §3 line 3 | `line03` | RTY's morning of the same date; its normal size over RTY's own 20 earlier mornings |
+| §3 line 8 | `line08` | the weeks are calendar weeks; a leg holds the trading days of the files that fall in it |
+| §3 line 9 | `line09` | **ES's return is used only when ES's day before is the market's own day before.** Otherwise the two returns cover different days and d does not exist that day. The registration writes d(t) with both returns over one day; where a file has a hole they are not, and this says what is done then |
+| §3 line 11 | `line11`, `_stretches` | the spread's history is every date that has both indices; a day's side is that of the latest signal among the five trading days before it; a day whose side differs from the day before opens a new stretch at 09:30 |
+| §3 lines 16 and 22 | `_held`, `_stretches` | the days held are the trading days after each signal, joined; a signal on the last held day keeps the stretch running without a new opening |
+| §3 line 14 | `line14` | L is the last trading day dated before the holiday, whether the futures traded on the holiday or not |
+| §3 line 19 | `line19`, `second_saturday_before` | the Saturday is counted back from the decision day, which gives the Saturday of the policy for a meeting that begins the day before |
+| §3 line 25 | `line25` | the eve is the last trading day dated before the event day, whether the event day is a trading day or not |
+| §4 pieces and trades | `measure`, `_ends` | two pieces join when the first ends at the price the second begins at and the side is the same; a trade none of whose pieces has a return is no trade; a trade's half is that of its first piece, with or without a return |
+| §4 x and b | `measure`, `Ctx.bench` | b is worked out for each market, half and kind of piece over every trading day that has that piece's return and an s; a report keeps six decimals |
+| §4 the statistic | wave twenty-eight's `stats` | unchanged |
+| §5 the gates | `gates`, `holiday_check`, `load_beside`, `load_prices` | the files beside and the prices are looked at first, so that a missing one stops before a bar is read; then gates 1, 2 and 3; then the holidays. A stop records nothing |
+| §6 the verdicts | `decide` | a line's trades in a half are summed over its markets; p is one-sided; a line that is TOO FEW, or has fewer than three weeks, has no p and counts among the twenty-five; "above 0" is strictly above; a market without a piece is not above 0 |
+| §9 once | `main`, `_main_decide`, `run_prices`, `reads`, `record` | a prices read keeps only the day's quantities the lines draw on (the night, the weekend, the morning, the daily return) and computes no line; a market is read only when the ledger holds the prices reads it needs; the report is written, then the read is recorded, then the text is shown; `--decide` alone computes nothing and `--final` decides; after the decision nothing is read |
+
+**Against deliberate breaks, before any bar was read.** The suite was
+run against 109 deliberate breaks of the tool, one at a time, in a
+complete copy of the repository: a wrong clock time, a size or a count
+off by one, a side reversed, a condition of a line or of the verdict
+removed, a gate switched off, a second read allowed. At the first run
+106 were caught and three were not: line 1 taking the bottom fifth of
+its ranking as well as the top; line 18 trading at nine tenths of its
+normal size; and line 16 firing on any one of the three indices, which
+the run first recorded as caught because its harness had reused the
+compiled file of the break before it. Four more were caught only where
+the suite compares a number with this file's. Seven tests of the
+behaviour were added and the harness was corrected. The run of all 109
+against the final suite is recorded in the manifest (Amendment 88).
+Nothing registered changed.
+
+**Dry run, on synthetic data only.** Eight markets were written as
+synthetic exports with two effects planted in them: a push from 15:52
+into the close the way of the two minutes before, and a first hour
+that follows bitcoin's night. The seven prices reads, the three market
+reads and the decision ran end to end through the command. Lines 17
+and 7 passed over the twenty-five, as they must on such a tape. This
+shows that the code does what this file says; it says nothing about
+the market.

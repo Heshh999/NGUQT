@@ -215,6 +215,9 @@ a2a2f753070eaa07832e8f7d4ff6bbe4e9bf706a9da867f4f5d5866132fe6f61  mrofyt_shadow3
 0c9e79814885463cd2d242361fe232be6c78fef87b748541b02c25e532ac853e  MROF_YT_WAVE41_EELSEWHERE_REGISTRATION.md (FROZEN 2026-12-03 before its tool was written and before E was computed on any bar of its markets: E, unchanged, on CL, NG, GC, SI, HG, 6E, 6J and BTC, each on its own day session with wave twenty-eight's costs. One number a trade, over being long anyway and over s; a pooled test (weekly t of 2.5 or more, above 0 in each half) and four class tests under Benjamini and Hochberg at 10 %; what goes on is tracked forward under a later file; sessions from 2026-07-01 stay unread; the implementation record was added with the tool; Amendment 83)
 3dbe5c6c3f08247c7ebd6c1b440d0f9454b1eb00e4d1ce2515cc741632f30004  mrofyt_e41.py (MROF-YT-W41-E-1.0: wave twenty-four's own rule_e, nets and bench inside wave twenty-eight's set-up, its settings put back; a trade's x over s of the day it was bought; the gates; each market read once and recorded before anything is shown; the pooled and class verdicts, once, on at least four markets from two classes; Amendment 83)
 5b8351727b53a7d806e0fbcead9ac7c5914509a53a640cbc89ce68756132480f  tests_mrofyt_e41.py (13 tests: the markets and numbers against the registration; E on a hand-built chain worked out apart; a market from synthetic exports against wave twenty-four's own functions, with a planted bounce and the costs doubled worked out apart; the gates; the reader's refusal; the pooled test and its halves, the class tests with a class without a market counted, and what goes on in each case; the once-only reads and decision through the command; what is printed; Amendments 83 and 84)
+11e4f5b118eacccb6df01a85dd5dd324ba5f80c70226463cc97bff8bf938cc0a  MROF_YT_WAVE42_FIFTY1_REGISTRATION.md (FROZEN 2026-12-03, commit 13e1d20, sha256 e404ef6f… as frozen, before its tool was written and before any of its lines was computed on a bar: the first twenty-five of the fifty strategies written for NQ, each fixed exactly and run unchanged on NQ, ES and RTY, three of them on fewer; a price is wave forty's; a trade is its pieces, each measured after costs, over the day's own s and over holding that same piece on every day at the same risk; the twenty-five judged together by Benjamini and Hochberg at 10 %, above 0 in each half, with every cost doubled and on each market alone; the facts written from memory taken from their sources first; a second look and a forward record for what passes; the implementation record was added with the tool; Amendment 87)
+d66f2f4c81be1bc1edf91177f2702a16c7715d9d90293980eea19bcd21891243  mrofyt_fifty42.py (MROF-YT-W42-FIFTY1-1.0: the calendar of holidays, expiries, quiet periods and quarter windows; the forecast walked forward by year; a market's prices on wave forty's rule, a piece from the day before on the contract of the day it ends; the twenty-five lines; pieces joined into trades, the round trip once a trade, the benchmark by kind of piece and half; the prices of seven markets read once each with no line computed; the gates and the holiday check before a read is used up; each market read once and recorded before anything is shown; the decision once, over twenty-five; Amendment 87)
+2f4854bc19fc573eb30ff7db8b8318c8d09ec5335fb3b5655aa97b821c14f23f  tests_mrofyt_fifty42.py (35 tests: the lines and numbers against the registration; the holidays against six years by hand; sizes, ranks and the index's changes; the forecast against least squares written apart; a piece, its cost and its benchmark by hand; every one of the twenty-five lines on hand-built days, at its thresholds; the decision's four conditions and the twenty-five counted; eight markets from synthetic exports with two planted effects, read through the command; the gates, the files beside, the reader's refusal; the once-only reads and decision; what is printed; Amendment 87)
 ```
 
 Frozen DEV results (Amendment 24; shipped in the package from V26 because `tests_mrofyt_costs_risk.py` reproduces them):
@@ -242,8 +245,8 @@ b2a0122b40e6ef140a1cb6fe7011068bfa3cc52039a75b19da54c9fc1e7ae389  ../../docs/pro
 6ec91e8954abb4efb2448cdb82f4fe01bd2d167eff335546e82217abce412c0c  ../../docs/MROF_RESEARCH_REFERENCE_AND_ROADMAP.md (outside research, the roadmap; supersedes bc34fe3e… — waves thirty-eight and thirty-nine in the roadmap and the reads of 2026-12-02 named, no result of this project, Amendments 75–76; earlier bc34fe3e… supersedes ed58df81… — wave thirty-seven in the roadmap, Amendment 69; earlier ed58df81… supersedes 4c9b8d11… — four studies of the range forecast read in full (Kambouroudis, McMillan and Tsakou; Bollerslev, Hood, Huss and Pedersen; Engle, Sokalska and Chanda; Astreka) and wave thirty-six in the roadmap, no result of this project, Amendment 68; earlier 4c9b8d11… supersedes 764016b0… — two working papers on Nasdaq-100 dealer gamma read in full (Khan; Cha), no result of this project, Amendment 67; earlier outside research on which way, when, for how long and how far, on market makers and on option data and its listed prices, with the roadmap of the describing and forecasting tools; no result of this project; Amendment 66)
 fc567d0e6156a3c9eae78b90dd56a066ce59d40f374fc66c7a7cc3677c4e84a3  ../../docs/MROF_OTHER_MARKETS_RESEARCH_AND_CANDIDATES.md (outside research on crude oil, natural gas, gold, silver, copper, the euro, the yen and bitcoin, and ten sketches a market with their odds given beforehand; nothing registered, no result of this project; supersedes 4b61785c… — the Fed-day paper read in full, Amendment 79; earlier 4b61785c… supersedes 87ff17a5… — five more papers read in full, gold's hours, the month-end fix and bitcoin's trend rule taken from the papers themselves, Amendment 78; first version Amendment 77)
 1c455ee85af75fde8a6319ab3375fe59e17c50705d155f5de331b016fb2ce108  ../../docs/MROF_OWN_SKETCHES_NINE_MARKETS.md (this project's own sketches, untested: ten for NQ and ten for each of the eight other markets, five statistical and five free-form, with their odds given beforehand; nothing registered, no result of this project, Amendment 80)
-6d7c4591d6c2dc326164d0404efa819fa67de7d69a02065d2a06950b8d886aa6  ../../docs/MROF_NQ_FIFTY_OWN_STRATEGIES.md (fifty strategies of this project's own for NQ, untested, in two batches of 25, each with its reason, what would kill it and its odds given beforehand; written without opening a source; nothing registered, no result of this project, Amendment 85)
-ee7b501e64f2aec6aeb3388b22d1b4c04480359158998489bc774f93582473f4  ../../docs/MROF_ARCHITECTURE_HISTORY.md (the architecture as it is now and the five before it, each with what it was, how it ended and what was kept; outcomes as verdicts, quoted from records already in this repository; no number of a later report; supersedes 857626d7… — the rows of waves thirty-eight to forty-one say what Package V61's run gave, in words, Amendment 86; earlier 857626d7… supersedes 163a7397… — the battery's count taken out of the picture, so that it does not go stale, Amendment 84; earlier 163a7397… supersedes c1bf7ab7… — waves forty and forty-one added to what the present architecture has produced, Amendments 82 and 83; first version Amendment 81)
+3211dc31833f492404f3f02813a8c371322fccb40622ddf775942b6ac6014e4d  ../../docs/MROF_NQ_FIFTY_OWN_STRATEGIES.md (fifty strategies of this project's own for NQ, untested, in two batches of 25, each with its reason, what would kill it and its odds given beforehand; written without opening a source; nothing registered, no result of this project, Amendment 85; supersedes 6d7c4591… — a note that batch one was then frozen as wave forty-two and that the registration governs where it differs, the lines themselves left as written, Amendment 87)
+5606baad45fc4fb125285fd1aeda334eccf4f33b0ba6b31b142d28fb62a4ba8c  ../../docs/MROF_ARCHITECTURE_HISTORY.md (the architecture as it is now and the five before it, each with what it was, how it ended and what was kept; outcomes as verdicts, quoted from records already in this repository; no number of a later report; supersedes ee7b501e… — a row for wave forty-two, Amendment 87; earlier ee7b501e… supersedes 857626d7… — the rows of waves thirty-eight to forty-one say what Package V61's run gave, in words, Amendment 86; earlier 857626d7… supersedes 163a7397… — the battery's count taken out of the picture, so that it does not go stale, Amendment 84; earlier 163a7397… supersedes c1bf7ab7… — waves forty and forty-one added to what the present architecture has produced, Amendments 82 and 83; first version Amendment 81)
 ```
 
 Delivered package (267 files, repo layout preserved so every suite runs
@@ -3182,3 +3185,69 @@ detector hash so registering wave two provably changed nothing.
 
     **Not changed.** No rule, threshold, window or cost. Nothing
     frozen changed (06ce854a…, and RVMR's e348f035…).
+
+87. **Wave forty-two: the first twenty-five of the fifty, on NQ, ES and
+    RTY (2026-12-03).** The operator asked for the fifty strategies of
+    Amendment 85 to be tested. Frozen (commit 13e1d20) before its tool
+    was written and before any of its lines was computed on a bar,
+    `MROF_YT_WAVE42_FIFTY1_REGISTRATION.md` takes batch one and fixes
+    each of its twenty-five lines exactly: the clock times, the sizes,
+    the counts of days, the side, the costs and the markets. Where the
+    sketch left a choice open, the choice was made there, before a bar
+    was read for it.
+
+    **How a line is judged.** A trade is its pieces: between two clock
+    times, from close to close, or from the open to the close. Each
+    piece gives one number: its return with the trade's side, less the
+    round trip (once a trade), over the day's own s, less holding that
+    same piece on every day of the half at the same risk. A long trade
+    is not credited with what the market gave anyway. A line's pieces
+    on its markets are pooled by week. The twenty-five are judged
+    together (Benjamini and Hochberg at 10 %, a line with fewer than
+    40 trades in a half counted and not kept). A line passes when it is
+    kept, above 0 in each half, above 0 with every cost doubled, and
+    above 0 on each market it runs on, taken alone. A pass leads to
+    one second look on the sessions from 2026-07-01 to 2026-11-13 and
+    then to a forward record with no orders. A line that does not pass
+    is dropped, and no variant of it is tried on these bars.
+
+    **Settled between the sketch and the registration, none of it
+    from a result.** The forecast of lines 1, 4 and 15 is HAR, by wave
+    thirty-eight's verdict (Amendment 86), walked forward by year.
+    Lines 3 and 9 need a neighbour and run on two of the three
+    markets; line 11 is NQ's alone, and its pass, if it comes, rests
+    on NQ's ten years and is to be read so.
+
+    **Taken from the sources, not from memory.** Eleven facts were
+    looked up before the file was frozen, and the registration lists
+    each with its source and with whether the document was read or
+    only a summary of it. Two changed a line. The index futures did
+    not trade from 16:15 to 16:30 New York time until June 2021, so
+    the after-hours lines measure and enter at 16:35. The Fed's quiet
+    period has begun on the second Saturday before a meeting only
+    since the amendment of January 2017, so line 19 starts with the
+    decision of 2017-03-15. Line 17 keeps one clock for every year
+    although the exchanges moved the time of their closing imbalance
+    twice; the registration says when the clock fits and when it does
+    not.
+
+    `mrofyt_fifty42.py` applies it. Seven markets are read first for
+    their prices only (ES and RTY as neighbours, the yen, gold, copper,
+    crude oil and bitcoin), no line computed; then NQ, ES and RTY, each
+    once; then the decision, once. `tests_mrofyt_fifty42.py` (35) works
+    every line out on hand-built days at its thresholds, checks the
+    forecast against least squares written apart, and runs eight
+    markets from synthetic exports through the command.
+
+    **One precision was added while the tool was written,** before any
+    bar was read: line 9 uses ES's daily return only when ES's day
+    before is the market's own day before. Where a file has a hole the
+    two returns would otherwise cover different days. The
+    implementation record says so.
+
+    The expectations were written into the registration before
+    anything was computed: about one and a half of the twenty-five are
+    expected to pass, and none about one time in five. No bar has been
+    read by the tool. The files are not in V61; the package that
+    carries them is recorded when it is built. Nothing frozen changed
+    (06ce854a…, and RVMR's e348f035…).

@@ -83,7 +83,7 @@ twenty-nine a registration is committed before its tool is written.
   rules, the tools, the tests and the verdicts in words.
 - **No order is authorized by any verdict.**
 
-**What it has produced so far** (verdicts; manifest Amendments 52 to 86)
+**What it has produced so far** (verdicts; manifest Amendments 52 to 87)
 
 | Question | Verdict |
 | --- | --- |
@@ -98,6 +98,7 @@ twenty-nine a registration is committed before its tool is written.
 | Eight other markets: outside research and the project's own sketches | written down with their odds; a first batch is registered (the two rows below) |
 | Thirteen fixed-hour lines on six of those markets, eleven from published studies and two of the project's own (wave 40) | every market read once; the wave's decision is still to be made |
 | E, unchanged, on the eight markets (wave 41) | every market read once; the wave's decision is still to be made |
+| Fifty strategies of the project's own for NQ; the first twenty-five fixed exactly, to run unchanged on NQ, ES and RTY (wave 42) | frozen, tool built, not yet read |
 
 ## 2. Why it changed
 
