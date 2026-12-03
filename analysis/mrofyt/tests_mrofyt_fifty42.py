@@ -277,6 +277,10 @@ hi[19] = (hi[19][0], 20.0)                       # equal: not above
 hi[22] = (hi[22][0], 20.5)
 hi[23] = (hi[23][0], 20.5)                       # equal to the day before
 hi[24] = (hi[24][0], 20.6)
+old = list(flat)
+old[3] = (old[3][0], 25.0)                       # 19 days before old[22]
+old[22] = (old[22][0], 21.0)
+old[23] = (old[23][0], 21.5)                     # 25.0 is 20 days back now
 t('F3a: a normal size is the mean of the 20 earlier sizes that exist; '
   'the top and the bottom fifth of the last 250 need 200; an index\'s '
   'change needs a value no more than 5 days old; a high stands above '
@@ -292,7 +296,8 @@ t('F3a: a normal size is the mean of the 20 earlier sizes that exist; '
                        '20210113': 21.0, '20210114': 18.9} and
   near(mv['20210105'], math.log(1.1)) and '20210112' not in mv and
   K.iv_highs(flat) == set() and
-  K.iv_highs(hi) == {hi[22][0], hi[24][0]})
+  K.iv_highs(hi) == {hi[22][0], hi[24][0]} and
+  K.iv_highs(old) == {old[23][0]})
 
 
 class FakeDay(object):
@@ -350,6 +355,8 @@ F3none, _l = K.forecasts(days3, ord3)
 K.FIT_MIN = 200
 short3 = ord3[:230]                              # one year: no year has 200
 F3short, _l = K.forecasts({s: days3[s] for s in short3}, short3)
+late3 = ord3[130:]                               # 2019 has 109 before it
+F3late, _l = K.forecasts({s: days3[s] for s in late3}, late3)
 t('F3b: the forecast made at a close is least squares on the three past '
   'ranges, fitted on the sessions before its calendar year and applied '
   'to the ranges up to that close; a year without 200 sessions before '
@@ -361,6 +368,8 @@ t('F3b: the forecast made at a close is least squares on the three past '
   near(F3b['20190315'], F3['20190315']) and
   not near(F3b[nxt], F3[nxt], 1e-6) and
   F3none == {} and F3short == {} and
+  sum(1 for s in late3[22:] if s[:4] < '2019') == 109 and
+  min(F3late) == '20200101' and
   set(F3) == {s for s in ord3 if s[:4] >= '2019'})
 
 # ---------------------------------------------------------------------
@@ -508,7 +517,7 @@ s5 = wd(D(2021, 1, 4), 256)
 F5 = {d: 0.0 for d in s5}
 iv5 = [(d, math.exp(0.001 * k)) for k, d in enumerate(s5[:250])]
 iv5 += [(s5[250], math.exp(1.0)), (s5[251], math.exp(1.1)),
-        (s5[253], math.exp(2.0)), (s5[254], math.exp(0.1))]
+        (s5[253], math.exp(2.0)), (s5[254], math.exp(0.01))]
 del F5[s5[253]]                                   # no forecast that day
 c5 = ctx_of('NQ', s5, iv={'VXNCLS': iv5}, F=F5)
 p01 = K.line01(c5)
@@ -638,22 +647,24 @@ t('F7: line 3 goes with the morning when RTY has moved further the same '
 # ---------------------------------------------------------------------
 # F8: the index lines (6, 11, 16, 22)
 # ---------------------------------------------------------------------
-s8 = wd(D(2021, 1, 4), 28)
+s8 = wd(D(2021, 1, 4), 29)
 lv8 = [0.0] + [0.02 * (-1) ** k for k in range(1, 21)] + \
-    [0.03, -0.004, -0.03, -0.03, -0.03, 0.03, 0.0]
+    [0.03, -0.004, -0.03, -0.03, -0.03, 0.03, 0.03, 0.0]
 val8, acc = [], math.log(20.0)
 for x in lv8:
     acc += x
     val8.append(math.exp(acc))
 iv8 = list(zip(s8, val8))
-rets8 = [0.0] * 21 + [0.01, -0.005, -0.002, -0.01, 0.01, 0.01, 0.0]
+rets8 = [0.0] * 21 + [0.01, -0.005, -0.0027, -0.01, 0.01, 0.002, 0.01,
+                        0.0]
 c8 = ctx_of('RTY', s8, rets=rets8, iv={'RVXCLS': iv8},
-            full=[d for i, d in enumerate(s8) if i != 27])
+            full=[d for i, d in enumerate(s8) if i != 28])
 p06 = K.line06(c8)
 t('F8a: line 6 trades the day after the market and its own index moved '
   'the same way, each by a quarter of its normal size or more: short '
   'after both rose, long after both fell',
-  p06 == [(C(K.T_0930, K.T_1600), 22, -1), (C(K.T_0930, K.T_1600), 25, 1)])
+  p06 == [(C(K.T_0930, K.T_1600), 22, -1), (C(K.T_0930, K.T_1600), 24, 1),
+          (C(K.T_0930, K.T_1600), 25, 1)])
 
 d11 = wd(D(2020, 1, 1), 262)
 q11 = [1.0 + 0.0001 * k for k in range(250)] + \
@@ -682,9 +693,9 @@ def series16(jumps):
     return out
 
 
-iv16 = {'VIXCLS': series16({25: 30.0, 27: 30.5, 28: 31.0}),
-        'VXNCLS': series16({25: 30.0, 27: 30.5, 28: 31.0}),
-        'RVXCLS': series16({25: 30.0, 28: 31.0})}
+iv16 = {'VIXCLS': series16({20: 25.0, 25: 30.0, 27: 30.5, 28: 31.0}),
+        'VXNCLS': series16({20: 25.0, 25: 30.0, 27: 30.5, 28: 31.0}),
+        'RVXCLS': series16({25: 30.0, 28: 31.0})}   # not on day 20 or 27
 c16 = ctx_of('ES', d16, iv=iv16)
 p16 = K.line16(c16)
 iv22 = [(d16[0], 20.0), (d16[1], 20.0), (d16[2], 17.9), (d16[3], 17.9),
@@ -804,7 +815,7 @@ t('F10: line 8 is long from the Monday of the week of the third Friday '
 # ---------------------------------------------------------------------
 s12 = wd(D(2021, 1, 4), 23)
 a12 = [0.001] * 20 + [0.0031, -0.0029, -0.004]
-c18v = [0.001] * 20 + [0.002, -0.0005, -0.003]
+c18v = [0.001] * 20 + [0.002, -0.00102, -0.003]
 r12 = Rd()
 for i, d in enumerate(s12):
     r12.at(d, K.T_1550, 1000.0).at(d, K.T_1600, 1000.0 * (1 + c18v[i]))
@@ -910,11 +921,11 @@ for sd_ in range(1, 300):
     r_ = fab({}, default=(-0.2, -0.2, 0.0, 500))
     for rep_ in r_:
         if 'L11' in rep_['series']:
-            rep_['series']['L11'] = fab_series(0.03, 0.03, sd_)
+            rep_['series']['L11'] = fab_series(0.04, 0.04, sd_)
             rep_['series_costs_doubled']['L11'] = rep_['series']['L11']
     o_ = K.decide(r_)
     p_ = next(x for x in o_['lines'] if x['line'] == 'L11')
-    if 0.006 < p_['p'] < 0.06 and all(
+    if 0.0045 < p_['p'] < 0.0075 and all(
             x['p'] > 0.3 for x in o_['lines'] if x['line'] != 'L11'):
         one12 = [o_, p_]
         break
