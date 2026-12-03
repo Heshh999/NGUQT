@@ -234,7 +234,7 @@ Archived source directives:
 55d598a3c2e5453b9c47675f76932455dca8689084fddfd4535e5b4907def942  ../../docs/prompts/MROF_ONE_COMPLETE_CLAUDE_PROMPT_1.md
 b2a0122b40e6ef140a1cb6fe7011068bfa3cc52039a75b19da54c9fc1e7ae389  ../../docs/prompts/MROF_GODS_EYE_VIEW_CLAUDE_PROMPT_PINOKIO.md (the dashboard directive, Amendment 12; archived from the upload as it was read — 166 lines — so the hash is of this archived copy)
 6ec91e8954abb4efb2448cdb82f4fe01bd2d167eff335546e82217abce412c0c  ../../docs/MROF_RESEARCH_REFERENCE_AND_ROADMAP.md (outside research, the roadmap; supersedes bc34fe3e… — waves thirty-eight and thirty-nine in the roadmap and the reads of 2026-12-02 named, no result of this project, Amendments 75–76; earlier bc34fe3e… supersedes ed58df81… — wave thirty-seven in the roadmap, Amendment 69; earlier ed58df81… supersedes 4c9b8d11… — four studies of the range forecast read in full (Kambouroudis, McMillan and Tsakou; Bollerslev, Hood, Huss and Pedersen; Engle, Sokalska and Chanda; Astreka) and wave thirty-six in the roadmap, no result of this project, Amendment 68; earlier 4c9b8d11… supersedes 764016b0… — two working papers on Nasdaq-100 dealer gamma read in full (Khan; Cha), no result of this project, Amendment 67; earlier outside research on which way, when, for how long and how far, on market makers and on option data and its listed prices, with the roadmap of the describing and forecasting tools; no result of this project; Amendment 66)
-87ff17a5c23087840ea7204b29e054dfb7a8e8253927a1e60ecfd5189e90dbb0  ../../docs/MROF_OTHER_MARKETS_RESEARCH_AND_CANDIDATES.md (outside research on crude oil, natural gas, gold, silver, copper, the euro, the yen and bitcoin, and ten sketches a market with their odds given beforehand; nothing registered, no result of this project, Amendment 77)
+4b61785cf17d06f9b4692a11750ab1ad0cb3d37cf3883079c67d7934cc8da740  ../../docs/MROF_OTHER_MARKETS_RESEARCH_AND_CANDIDATES.md (outside research on crude oil, natural gas, gold, silver, copper, the euro, the yen and bitcoin, and ten sketches a market with their odds given beforehand; nothing registered, no result of this project; supersedes 87ff17a5… — five more papers read in full, gold's hours, the month-end fix and bitcoin's trend rule taken from the papers themselves, Amendment 78; first version Amendment 77)
 ```
 
 Delivered package (261 files, repo layout preserved so every suite runs
@@ -2899,3 +2899,29 @@ detector hash so registering wave two provably changed nothing.
     are not trend, about eight pass a first frozen test, and about
     half of those are real; the eight range forecasts are the
     likeliest to hold.
+
+78. **The other-markets reference after five more papers were read in
+    full (2026-12-03).** The operator asked whether the papers
+    themselves had been read. Seven had, with two articles; the rest
+    in summaries. Five more were then read in their own text: the gold
+    study behind the first gold sketch, the month-end fix paper, the
+    bitcoin trend paper, the paper on the returns of cryptocurrencies
+    and the one on bitcoin's last half hour. Twelve papers and two
+    articles are now read in full; the file marks every other source
+    as a summary.
+
+    **What changed in the file.** Gold's first sketch takes its hours
+    from the study (long from 11:00 to 02:00 New York time, flat from
+    02:00 to 11:00) in place of the day session's close and open,
+    which came from a summary; the study chose those hours after
+    seeing its sample and says so. The sketch at the London fixings is
+    marked as found from 2007 to 2011 only. The month-end fix is
+    smaller than its summary suggested and mostly reverses; its odds
+    are lowered on the euro and on the yen. Bitcoin's trend sketch and
+    its last-half-hour sketch are written as their papers define them.
+    No odds were raised.
+
+    **Not changed.** Nothing is registered, no tool was written, no
+    bar was read. Two papers stay unread behind addresses this session
+    could not open (the Fed-day paper on currencies and the crude oil
+    report-day paper); their sketches stay marked as summaries.

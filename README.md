@@ -348,7 +348,7 @@ capture installation and operation.
   inputs uncomputed, so it cannot fire on real data. A4 runs with one of its two
   alternative residual inputs uncomputed.
 - Twenty-three registered waves sit on the runner through observation hooks (see
-  `analysis/mrofyt/REVIEW_PACKAGE_MANIFEST_v01_6_7.md`, Amendments 18–77). On DEV, wave
+  `analysis/mrofyt/REVIEW_PACKAGE_MANIFEST_v01_6_7.md`, Amendments 18–78). On DEV, wave
   six's L2 (fade the failed break of a daily range level when the order flow turns) is
   the one idea with support: 57 trades, +6.15 points a trade net of costs, most of it from
   one session. Wave fourteen fixes the first L2 signal at each level per session as the
@@ -424,7 +424,8 @@ capture installation and operation.
   are in `docs/MROF_RESEARCH_REFERENCE_AND_ROADMAP.md`, without any result of ours.
   The outside research on crude oil, natural gas, gold, silver, copper, the euro, the
   yen and bitcoin, with ten sketches a market, their odds given beforehand and nothing
-  registered, is in `docs/MROF_OTHER_MARKETS_RESEARCH_AND_CANDIDATES.md` (Amendment 77).
+  registered, is in `docs/MROF_OTHER_MARKETS_RESEARCH_AND_CANDIDATES.md` (Amendments 77
+  and 78: twelve of its papers were read in full, the rest in summaries and marked so).
   `mrofyt_checkpoint.py` (V40, extended through V47) runs every recordings test on one
   read, each wave's report byte-identical to its own command; `--nq-only` reads NQ
   alone, about half the work. Package V60: 1106/1106 research checks and 46/46

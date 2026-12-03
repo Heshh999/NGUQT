@@ -1,12 +1,14 @@
 # MROF research reference — the other markets: crude oil, natural gas, gold, silver, copper, the euro, the yen and bitcoin
 
-Written 2026-12-03. This file holds **outside research and a plan
-only**. It holds none of this project's results; where a wave of this
-project is named, only its verdict is given, in the words of the
-manifest. Nothing here is registered or frozen: every rule below is a
-sketch, and a sketch becomes a rule only in a registration that is
-committed before its data is read. **THIS PROJECT DOES NOT AUTHORIZE
-LIVE TRADING.** Nothing was bought and no provider was contacted.
+Written 2026-12-03; five more papers were read in full the same day
+and the gold, month-end and bitcoin lines were corrected from them.
+This file holds **outside research and a plan only**. It holds none
+of this project's results; where a wave of this project is named, only
+its verdict is given, in the words of the manifest. Nothing here is
+registered or frozen: every rule below is a sketch, and a sketch
+becomes a rule only in a registration that is committed before its
+data is read. **THIS PROJECT DOES NOT AUTHORIZE LIVE TRADING.**
+Nothing was bought and no provider was contacted.
 
 How the sources were read. *(full)*: the paper itself was read, at
 least its tables and the sections used here. *(summary)*: an abstract or
@@ -33,12 +35,13 @@ arithmetic.
   trader keeps any of it after costs. The rule "the last half hour
   follows the day" is strong in natural gas and silver, present in
   gold, and absent in crude oil, copper and the euro; its paper counts
-  no costs.
-- **What looks best, market by market:** gold held outside New York
-  hours; the euro sold in the European morning and bought in the
-  American afternoon; silver's and natural gas's last half hour;
-  bitcoin's two evening hours and a plain trend rule; and, on every
-  market, a forecast of how far the day will go.
+  no costs. Gold's study gives exact hours, eighteen years of them:
+  up from 11:00 to 02:00 New York time, down from 02:00 to 11:00.
+- **What looks best, market by market:** gold held from 11:00 through
+  the Asian day to 02:00; the euro sold in the European morning and
+  bought in the American afternoon; silver's and natural gas's last
+  half hour; bitcoin's two evening hours and a plain trend rule; and,
+  on every market, a forecast of how far the day will go.
 - **The honest count.** By the odds given below, of the 64 lines that
   choose a direction and are not trend, about eight should pass a
   first frozen test, and perhaps half of those would be real. Most of
@@ -123,6 +126,17 @@ What the large systematic firms run at their core.
 - **The Turtles** *(summary of secondary pages)*: buy a 20-day or
   55-day high, sell a 20-day or 55-day low, leave on a 10-day or
   20-day break the other way.
+- **Bitcoin.** **Zarattini, Pagani, Barbon, "Catching crypto trends"**
+  (2025) *(full)*: long only; buy when the daily close is the highest
+  close of the last n days; leave on the first close under a stop that
+  follows the midline of that n-day channel and is never lowered; n
+  from 5 to 360 days, all run together; size set to a 25 % yearly
+  volatility. Bitcoin, January 2015 to March 2025, no costs: 30 % a
+  year, Sharpe 1.58, worst fall 19 % against more than 80 % for
+  holding. The short windows (5 to 30 days) did best, and are the
+  ones costs hurt most. **Liu and Tsyvinski (2018)** *(full)*: 2011 to
+  2018, a strong day or week in bitcoin was followed by higher returns
+  for up to six days and four weeks.
 
 What it means here: the best-evidenced edge on these sectors, and the
 least provable on our data. A single market with a Sharpe of 0.3 shows
@@ -171,6 +185,11 @@ accounting for transaction costs". A slope of 3 means a day that has
 moved 2 % adds about 6 basis points in the last half hour: above
 silver's cost, about level with natural gas's.
 
+Bitcoin, which that paper does not cover: **Shen, Urquhart, Wang
+(2022)** *(full)*. Five exchanges from 2013, the day cut at 16:00 New
+York time. The first half hour after the cut predicts the last half
+hour before the next one (R² 1.4 %). No costs.
+
 ### 3.4 The clock (the same hours do the same thing every day)
 
 - **Krohn, Mueller, Whelan, "Foreign exchange fixings and returns
@@ -215,13 +234,27 @@ silver's cost, about level with natural gas's.
   five after earned 1.8 basis points on average, "slightly above the
   transaction cost", and more on the 5th, 10th, 15th, 20th, 25th and
   30th of the month and at month end.
-- **Gold.** **Blose and Gondhalekar (2014)** and **Blose,
-  Gondhalekar, Kort (2018)** *(summary)*: on COMEX gold 1985 to 2012,
-  overnight returns were positive and day-session returns negative,
-  both significant; weaker over the years, still there. A master's
-  thesis (Donati and Jung) *(summary)* finds gold rising in Asian
-  hours and falling otherwise. Press in July 2026 *(press)* reports
-  the same split, strongly, for the first half of 2026.
+- **Gold.** **Donati and Jung, "Gold price dynamics around the
+  clock"** (a master's thesis, Copenhagen 2019, supervised by one of
+  the authors of the fix paper) *(full)*. COMEX gold futures,
+  five-minute quotes, 2001 to 2018. Gold rose 18.6 % a year between
+  11:00 and 02:00 New York time and fell 10.0 % a year between 02:00
+  and 11:00. By six-year period the rising leg earned 23.7, 23.1 and
+  8.9 % a year and was positive in every year to 2017; the falling
+  leg, held short, 9.5, 7.1 and 13.5 %. The two last years were the
+  weakest (2018: both legs slightly negative). The authors chose the
+  two hours after seeing the whole sample, and say so. Paying their
+  full quoted spread (0.25 % of the price before 2007, 0.03 % from
+  2013), both legs lost heavily in the early years and kept 1.7 % and
+  6.2 % a year from 2013 to 2018; §2's cost for the future is between
+  a tenth and a sixth of that later spread. The half hours before the
+  two London fixings fell sharply from 2007 to 2011 only, the years of
+  the alleged manipulation. **Blose and Gondhalekar (2014)** and
+  **Blose, Gondhalekar, Kort (2018)** *(summary)*: on COMEX gold 1985
+  to 2012, overnight returns positive and day-session returns
+  negative, both significant; weaker over the years, still there.
+  Press in July 2026 *(press)* reports the same split, strongly, for
+  the first half of 2026.
 - **Bitcoin.** **Quantpedia (Padyšák, Vojtko), two articles** *(full)*:
   one exchange's hourly prices, October 2015 to June 2023. The hours
   ending 22:00 and 23:00 UTC stand out. Buying at 21:00 and selling at
@@ -261,11 +294,14 @@ silver's cost, about level with natural gas's.
   (IMF 2022).
 - **Currencies.** **Mueller, Tahbaz-Salehi, Vedolin (2017)**
   *(summary)*: being short the dollar earns its return on the days of
-  scheduled Fed announcements. **Melvin and Prins (2015)** *(summary)*:
-  a month of rising share prices predicts a falling currency before
-  the month-end London fix, as hedges are adjusted; which currency,
-  and over which hours, has to be read from the paper. The London fix
-  window was widened from one minute to five on 2015-02-15 *(summary)*.
+  scheduled Fed announcements. **Melvin and Prins (2015)** *(full: the
+  2013 version)*: ten currencies, 2004 to 2012. A country whose shares
+  rose more than the others' over the month sees its currency fall in
+  the hour before the month-end London fix (10:00 to 11:00 New York),
+  as hedges are adjusted. The size is small: 14 basis points for a
+  gap of 10 % in share returns (R² 0.03), and about 72 % of that
+  hour's move is reversed by noon the next day. The London fix window
+  was widened from one minute to five on 2015-02-15 *(summary)*.
 - **Metals** *(summary)*: gold, silver and copper futures react fast to
   the 08:30 releases, payrolls most (Elder, Miao, Ramchander 2012). No
   study found of a drift afterwards.
@@ -361,12 +397,12 @@ the minute exports alone unless a need is named.
 
 | # | Sketch | The rule in one line | From | Evidence | What would kill it | Odds |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | Outside New York hours | long from the day session's close to its next open, flat inside it | Blose and Gondhalekar; the thesis; 2026 press | fair, and the cheapest market to trade | faded, as its authors already saw weakening | 1 in 3 |
+| 1 | Through the Asian day | long from 11:00 to 02:00, flat from 02:00 to 11:00 | Donati and Jung *(full)*; Blose and Gondhalekar; 2026 press | fair: positive every year 2001–2017 before costs, and the cheapest market to trade; the hours were chosen after the fact | its two last years (2017, 2018) were its weakest; the same study's short leg (02:00 to 11:00) depends on gold not rising | 1 in 3 |
 | 2 | Range forecast | HAR, plus the gold index's week and month and the Fed, CPI and payroll days | §3.6; needs GVZCLS | strong | as crude | 2 in 3 |
 | 3 | Trend | as crude | §3.1 | strong, slow | as crude | 1 in 3 |
 | 4 | Last half hour | 13:00–13:30 the way the day has gone | Baltussen and co-authors | fair, small: about one basis point on a 1 % day | too small against even gold's cost | 1 in 6 |
 | 5 | E | as crude | this project | untested here | as crude | 1 in 6 |
-| 6 | The London afternoon auction | the move into 10:00 continues, or reverses, in the next half hour | Caminschi and Heaney on the old fix | thin; the fix was replaced in 2015 | nothing left after the auction replaced the fix | 1 in 10 |
+| 6 | Before the London auctions | short from 05:05 to 05:35 and from 09:35 to 10:05 | Donati and Jung *(full)*; Caminschi and Heaney on the old fix | strong from 2007 to 2011 only; the fix was replaced in 2015 | the study itself finds little of it after 2012 | 1 in 12 |
 | 7 | Autumn | long in September and November only | Baur | thin; ten autumns in our history cannot judge it | a later replication is unclear | 1 in 10 |
 | 8 | After the 08:30 release | follow the first five minutes for the next hour | Elder and co-authors (reaction only) | thin | the reaction is complete in minutes | 1 in 10 |
 | 9 | Real yields and the dollar | yesterday's change in the ten-year real yield or the dollar index decides today's side | free FRED series | thin | they move together, not one after the other | 1 in 10 |
@@ -379,7 +415,7 @@ the minute exports alone unless a need is named.
 | 1 | Last half hour | 12:55–13:25 the way the day has gone | Baltussen and co-authors | fair: the second strongest slope, no costs counted | faded since 2020; the real spread at that hour | 1 in 4 |
 | 2 | Range forecast | HAR, plus the gold index as a stand-in and the news days | §3.6 | strong | as crude | 2 in 3 |
 | 3 | Trend | as crude | §3.1 | strong, slow | as crude | 1 in 3 |
-| 4 | Outside New York hours | as gold's line 1 | by analogy with gold; no silver study found | thin | silver need not follow gold's clock | 1 in 6 |
+| 4 | Through the Asian day | as gold's line 1 | by analogy with gold; no silver study found | thin | silver need not follow gold's clock | 1 in 6 |
 | 5 | E | as crude | this project | untested here | as crude | 1 in 6 |
 | 6 | Gold first | silver follows gold's last half hour, or its morning | no study found | lore | no lag at the minute scale | 1 in 10 |
 | 7 | After the 08:30 release | as gold's line 8 | Elder and co-authors | thin | as gold | 1 in 10 |
@@ -413,7 +449,7 @@ found with a test behind it.
 | 2 | The American afternoon | long from 11:00 to 17:00 | the same two | strong to 2014, weaker since (t 1.6 for 2014–19) | as line 1 | 1 in 5 |
 | 3 | Range forecast | HAR, plus ECB, Fed, CPI and payroll days | §3.6 (no index left for the euro) | strong | as crude | 2 in 3 |
 | 4 | Trend | as crude | §3.1: currencies 0.57 as a sector | fair; poor in the 2010s | one pair is not a sector | 1 in 4 |
-| 5 | Month-end fix | on the last business day, into 11:00, by which share market rose more that month | Melvin and Prins *(summary; the direction is read from the paper first)* | fair; twelve a year; needs the month's index returns | the wider fix window since 2015 | 1 in 6 |
+| 5 | Month-end fix | on the last business day, 10:00–11:00: long the euro if American shares beat euro-area shares over the month, short if the reverse | Melvin and Prins *(full)* | fair but small (14 basis points for a 10 % gap), twelve a year; needs a euro-area share index | the wider fix window since 2015; most of the move reverses by the next noon | 1 in 8 |
 | 6 | Fed days | long on the days of scheduled Fed announcements | Mueller and co-authors | fair; eight a year | weakest when rate gaps are small | 1 in 6 |
 | 7 | The Tokyo legs | short from 17:00 to the Tokyo fix, long from it to 02:00 | Krohn and co-authors | strong to 2013; first losing year 2018 | two more trades a day for a faded effect | 1 in 8 |
 | 8 | E | as crude | this project | untested here | as crude | 1 in 8 |
@@ -432,7 +468,7 @@ gate left this market out; a daily rule here starts behind.
 | 3 | Carry | short the yen while the interest gap is wide | §3.2; BIS | fair: small gains, sudden large losses | August 2024 again; unfit for an account with a trailing limit | 1 in 5 |
 | 4 | The Tokyo fix, on wild days only | short from 17:00 to the fix, long from it to 02:00, only when the range forecast is high | Krohn and co-authors: far larger when volatility is high | fair | the condition is this file's own; cost | 1 in 6 |
 | 5 | The 5th and 10th days | the same, only on the 5th, 10th, 15th, 20th, 25th, 30th and at month end | Ito and Yamada | fair | 1.8 basis points against a cost of the same size | 1 in 8 |
-| 6 | Month-end fix | as the euro's line 5 | Melvin and Prins | fair | as the euro | 1 in 8 |
+| 6 | Month-end fix | as the euro's line 5, with Japan's shares | Melvin and Prins *(full)* | fair but small | as the euro; and this market's cost | 1 in 10 |
 | 7 | E | as crude | this project | untested here | as crude | 1 in 8 |
 | 8 | The Tokyo fix, every day | line 4 without the condition | Krohn and co-authors; Ito and Yamada | strong to 2013, flat after costs since | cost: two round trips a day | 1 in 10 |
 | 9 | After a fall in shares | long the yen the session after a large fall in the index futures | Ranaldo and Söderlind (same-time relation only) | thin | it happens at the same time, not after | 1 in 10 |
@@ -446,12 +482,12 @@ uses.
 
 | # | Sketch | The rule in one line | From | Evidence | What would kill it | Odds |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | Trend, long only | long when the daily close is the highest of the last n days, for several n together; out on a trailing low | Zarattini, Pagani, Barbon 2025 *(summary)*; Rozario and co-authors *(full)* | fair: optimised windows, short history, one long bull market | a bitcoin that stops trending; one study finds nothing out of sample for bitcoin itself | 1 in 3 |
+| 1 | Trend, long only | long when the daily close is the highest close of the last n days, for n from 5 to 360 together; out on a close under a stop at the channel's midline, never lowered; sized by volatility | Zarattini, Pagani, Barbon 2025 *(full)*; Liu and Tsyvinski *(full)*; Rozario and co-authors *(full)* | fair: ten years of spot prices, Sharpe 1.58 before costs, in one long bull market | a bitcoin that stops trending; one study finds nothing out of sample for bitcoin itself | 1 in 3 |
 | 2 | Range forecast | HAR, plus CPI days | §3.5, §3.6 | strong | as crude | 2 in 3 |
 | 3 | The two evening hours | long from 21:00 to 23:00 UTC (16:00–18:00 New York in winter, 17:00–19:00 in summer) | Quantpedia *(full)* | fair: seven years of one exchange, no fees counted | fees; it straddled CME's old daily break; rough since 2022 | 1 in 5 |
 | 4 | Outside American stock hours | long from 16:00 to 09:30, flat inside | Quantpedia; press | thin; called faded by July 2022 | regime: since the spot funds, American hours lead | 1 in 6 |
 | 5 | The futures premium as a warning | take no trend longs while the next contract is far above the near | Schmeling, Schrimpf, Todorov | fair, measured offshore | CME's premium is small | 1 in 6 |
-| 6 | Last half hour | 15:30–16:00 the way the day has gone | Shen, Urquhart, Wang 2022 *(summary)* | thin | no close in a market that never closes | 1 in 8 |
+| 6 | Last half hour | 15:30–16:00 the way 16:00–16:30 of the day before went | Shen, Urquhart, Wang 2022 *(full)* | fair: five exchanges from 2013, no costs counted | no close in a market that never closes; cost | 1 in 8 |
 | 7 | E | as crude | this project | untested here | a rule of this kind in a market that trends hard | 1 in 8 |
 | 8 | The share indices first | bitcoin follows NQ's first hour | press on the years since the spot funds | lore | no lag | 1 in 10 |
 | 9 | CPI days | follow the first reaction for the rest of the session | New York Fed (reaction only) | thin; twelve a year | priced in minutes | 1 in 12 |
@@ -480,12 +516,12 @@ uses.
 1. **One clock test for all eight markets.** Cut every market's day
    at the same few fixed times (the three fixes, the day session's
    open and close, its last half hour, 21:00 and 23:00 UTC), and judge
-   only the signs a paper predicted: gold up outside New York hours;
-   the euro down in the European morning and up in the American
-   afternoon; the yen down into the Tokyo fix and up after; silver's,
-   natural gas's and gold's last half hour with the day; bitcoin up in
-   its two hours. About ten signs, one read. Everything else the cut
-   shows is reported and judged by nothing.
+   only the signs a paper predicted: gold up from 11:00 to 02:00 and
+   down from 02:00 to 11:00; the euro down in the European morning and
+   up in the American afternoon; the yen down into the Tokyo fix and
+   up after; silver's, natural gas's and gold's last half hour with
+   the day; bitcoin up in its two hours. About ten signs, one read.
+   Everything else the cut shows is reported and judged by nothing.
 2. **The replication decade.** Take each rule from its paper as
    written. A good part of our history is later than the papers'
    samples, so on those years the test is out of sample without
@@ -568,6 +604,11 @@ Read in full or in their tables:
 - Quantpedia, Are there seasonal intraday or overnight anomalies in Bitcoin?: https://quantpedia.com/are-there-seasonal-intraday-or-overnight-anomalies-in-bitcoin/
 - Quantpedia, The seasonality of Bitcoin: https://quantpedia.com/the-seasonality-of-bitcoin/
 - Rozario, Holt, West, Ng, A decade of evidence of trend following investing in cryptocurrencies: https://arxiv.org/abs/2009.12155
+- Donati, Jung, Gold price dynamics around the clock (thesis): https://research-api.cbs.dk/ws/portalfiles/portal/59803241/651553_Thesis_Contract_13383.pdf
+- Melvin, Prins, Equity hedging and exchange rates at the London 4pm fix (2013 version): https://www.ecb.europa.eu/events/pdf/conferences/131216/Third_FX_Workshop_MELVIN_PRINS_Equity%20hedging%20and%20exchange%20rates%20Nov%202013.pdf
+- Zarattini, Pagani, Barbon, Catching crypto trends: https://concretumgroup.com/wp-content/uploads/2026/02/Catching-Crypto-Trends.pdf
+- Liu, Tsyvinski, Risks and returns of cryptocurrency: https://www.nber.org/papers/w24877
+- Shen, Urquhart, Wang, Bitcoin intraday time-series momentum: https://centaur.reading.ac.uk/100181/
 - FRED, the oil and gold volatility indices: https://fred.stlouisfed.org/series/OVXCLS and https://fred.stlouisfed.org/series/GVZCLS
 
 In abstract or summary only:
@@ -581,7 +622,6 @@ In abstract or summary only:
 - Peterson, Contango and backwardation as predictors of commodity price direction: https://ageconsearch.umn.edu/record/285844/
 - Blose, Gondhalekar, Overnight gold returns: https://ideas.repec.org/a/taf/apeclt/v21y2014i18p1269-1272.html
 - Blose, Gondhalekar, Kort, Overnight versus day returns in gold and gold related assets: https://ideas.repec.org/a/spr/jecfin/v42y2018i3d10.1007_s12197-017-9403-0.html
-- Donati, Jung, Gold price dynamics around the clock (thesis): https://research.cbs.dk/en/studentProjects/gold-price-dynamics-around-the-clock/
 - Caminschi, Heaney, Fixing a leaky fixing: https://ideas.repec.org/a/wly/jfutmk/v34y2014i11p1003-1039.html
 - Baur, The autumn effect of gold, Research in International Business and Finance 27 (2013)
 - Elder, Miao, Ramchander, Impact of macroeconomic news on metal futures: https://ideas.repec.org/a/eee/jbfina/v36y2012i1p51-65.html
@@ -594,15 +634,11 @@ In abstract or summary only:
 - Demirer, Kutan, The behavior of crude oil spot and futures prices around OPEC and SPR announcements: https://ideas.repec.org/a/eee/eneeco/v32y2010i6p1467-1476.html
 - Holmberg, Lönnbark, Lundström, Assessing the profitability of intraday opening range breakout strategies: https://ideas.repec.org/a/eee/finlet/v10y2013i1p27-33.html
 - Mou, Limits to arbitrage and commodity index investment: https://papers.ssrn.com/abstract=1716841
-- Melvin, Prins, Equity hedging and exchange rates at the London 4 p.m. fix: https://ideas.repec.org/a/eee/finmar/v22y2015icp50-72.html
 - Mueller, Tahbaz-Salehi, Vedolin, Exchange rates and monetary policy uncertainty: https://researchonline.lse.ac.uk/id/eprint/77256
 - Evans, O'Neill, Rime, Saakvitne, Fixing the fix?: https://www.fca.org.uk/publications/occasional-papers/occasional-paper-no-46-fixing-fix-assessing-effectiveness-4pm-fix
 - Ranaldo, Söderlind, Safe haven currencies: https://econpapers.repec.org/RePEc:oup:revfin:v:14:y:2010:i:3:p:385-407
 - BIS, The market turbulence and carry trade unwind of August 2024: https://www.bis.org/publ/bisbull90.htm
 - Schmeling, Schrimpf, Todorov, Crypto carry: https://www.bis.org/publ/work1087.htm
-- Zarattini, Pagani, Barbon, Catching crypto trends: https://ideas.repec.org/p/chf/rpseri/rp2580.html
-- Liu, Tsyvinski, Risks and returns of cryptocurrency: https://www.nber.org/papers/w24877
-- Shen, Urquhart, Wang, Bitcoin intraday time series momentum: https://centaur.reading.ac.uk/100181
 - New York Fed staff report 1052, The Bitcoin–macro disconnect: https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr1052.pdf
 - Caporale, Plastun, The day of the week effect in the cryptocurrency market: https://cesifo.org/DocDL/cesifo1_wp6716.pdf
 - Aharon, Qadan, Bitcoin and the day-of-the-week effect: https://ideas.repec.org/a/eee/finlet/v31y2019ics1544612317307894.html
