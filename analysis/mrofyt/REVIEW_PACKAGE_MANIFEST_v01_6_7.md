@@ -242,6 +242,7 @@ b2a0122b40e6ef140a1cb6fe7011068bfa3cc52039a75b19da54c9fc1e7ae389  ../../docs/pro
 6ec91e8954abb4efb2448cdb82f4fe01bd2d167eff335546e82217abce412c0c  ../../docs/MROF_RESEARCH_REFERENCE_AND_ROADMAP.md (outside research, the roadmap; supersedes bc34fe3e… — waves thirty-eight and thirty-nine in the roadmap and the reads of 2026-12-02 named, no result of this project, Amendments 75–76; earlier bc34fe3e… supersedes ed58df81… — wave thirty-seven in the roadmap, Amendment 69; earlier ed58df81… supersedes 4c9b8d11… — four studies of the range forecast read in full (Kambouroudis, McMillan and Tsakou; Bollerslev, Hood, Huss and Pedersen; Engle, Sokalska and Chanda; Astreka) and wave thirty-six in the roadmap, no result of this project, Amendment 68; earlier 4c9b8d11… supersedes 764016b0… — two working papers on Nasdaq-100 dealer gamma read in full (Khan; Cha), no result of this project, Amendment 67; earlier outside research on which way, when, for how long and how far, on market makers and on option data and its listed prices, with the roadmap of the describing and forecasting tools; no result of this project; Amendment 66)
 fc567d0e6156a3c9eae78b90dd56a066ce59d40f374fc66c7a7cc3677c4e84a3  ../../docs/MROF_OTHER_MARKETS_RESEARCH_AND_CANDIDATES.md (outside research on crude oil, natural gas, gold, silver, copper, the euro, the yen and bitcoin, and ten sketches a market with their odds given beforehand; nothing registered, no result of this project; supersedes 4b61785c… — the Fed-day paper read in full, Amendment 79; earlier 4b61785c… supersedes 87ff17a5… — five more papers read in full, gold's hours, the month-end fix and bitcoin's trend rule taken from the papers themselves, Amendment 78; first version Amendment 77)
 1c455ee85af75fde8a6319ab3375fe59e17c50705d155f5de331b016fb2ce108  ../../docs/MROF_OWN_SKETCHES_NINE_MARKETS.md (this project's own sketches, untested: ten for NQ and ten for each of the eight other markets, five statistical and five free-form, with their odds given beforehand; nothing registered, no result of this project, Amendment 80)
+6d7c4591d6c2dc326164d0404efa819fa67de7d69a02065d2a06950b8d886aa6  ../../docs/MROF_NQ_FIFTY_OWN_STRATEGIES.md (fifty strategies of this project's own for NQ, untested, in two batches of 25, each with its reason, what would kill it and its odds given beforehand; written without opening a source; nothing registered, no result of this project, Amendment 85)
 857626d7dc562a2b2724680e8a856a02eabb930a25daed2c43c1c49a4007133b  ../../docs/MROF_ARCHITECTURE_HISTORY.md (the architecture as it is now and the five before it, each with what it was, how it ended and what was kept; outcomes as verdicts, quoted from records already in this repository; no number of a later report; supersedes 163a7397… — the battery's count taken out of the picture, so that it does not go stale, Amendment 84; earlier 163a7397… supersedes c1bf7ab7… — waves forty and forty-one added to what the present architecture has produced, Amendments 82 and 83; first version Amendment 81)
 ```
 
@@ -3108,3 +3109,27 @@ detector hash so registering wave two provably changed nothing.
     (06ce854a…, and RVMR's e348f035…). Battery: 1140/1140 + 46/46
     (`tests_mles_v12.py` and `tests_mrof_barexport.py` need the Mono
     compiler, `mcs`).
+
+85. **Fifty strategies of this project's own for NQ (2026-12-03).** At
+    the operator's request, `docs/MROF_NQ_FIFTY_OWN_STRATEGIES.md` sets
+    down fifty rules that trade NQ, written from this project's own
+    reasoning with no source opened. Each has its rule in one line, the
+    reason it might be true, what would kill it, a guess at how often
+    it would trade and the odds given it beforehand.
+
+    The spent-hypothesis registry, wave twenty-four's fifteen and
+    waves two to forty-one were read first; none of the fifty repeats
+    a tested idea, a line kin to a dead one says so, and nine ideas
+    left out for being too near are listed with the reason. By kind of
+    reason: ten from forced trading at known times, fourteen from
+    other markets moving first, eleven from risk somebody is paid to
+    hold, ten from news with a timetable, five from the clock and the
+    chart. Batch one is the best 25 by the odds among the rules that
+    need nothing new; batch two holds the rest, six of which need a
+    small free file. Expected beforehand: about two of batch one and
+    about one of batch two pass.
+
+    Nothing is registered, no tool was written and no bar was read.
+    The times and calendar facts written from memory are named in the
+    file and are taken from their official sources before anything is
+    frozen. Nothing frozen changed (06ce854a…, and RVMR's e348f035…).

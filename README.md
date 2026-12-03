@@ -39,7 +39,7 @@ Recalculated from Git-tracked files at the current commit:
 
 | Dimension | Measured |
 |---|---|
-| Tracked files | **984** |
+| Tracked files | **985** |
 | Python / C# / Markdown files | 324 / 52 / 236 |
 | Python / C# lines | 120,538 / 28,863 (**149,401** combined) |
 | Analysis module directories | **39** |
@@ -477,7 +477,7 @@ capture installation and operation.
   inputs uncomputed, so it cannot fire on real data. A4 runs with one of its two
   alternative residual inputs uncomputed.
 - Twenty-three registered waves sit on the runner through observation hooks (see
-  `analysis/mrofyt/REVIEW_PACKAGE_MANIFEST_v01_6_7.md`, Amendments 18–84). On DEV, wave
+  `analysis/mrofyt/REVIEW_PACKAGE_MANIFEST_v01_6_7.md`, Amendments 18–85). On DEV, wave
   six's L2 (fade the failed break of a daily range level when the order flow turns) is
   the one idea with support: 57 trades, +6.15 points a trade net of costs, most of it from
   one session. Wave fourteen fixes the first L2 signal at each level per session as the
@@ -558,6 +558,9 @@ capture installation and operation.
   to 79: thirteen of its papers were read in full, the rest in summaries and marked so).
   Ninety untested sketches of this project's own, ten for NQ and ten for each of those
   eight markets, are in `docs/MROF_OWN_SKETCHES_NINE_MARKETS.md` (Amendment 80).
+  Fifty untested strategies of this project's own for NQ, in two batches of 25 with
+  their odds given beforehand, are in `docs/MROF_NQ_FIFTY_OWN_STRATEGIES.md`
+  (Amendment 85).
   The architecture as it is now, and the five before it with how each ended, are in
   `docs/MROF_ARCHITECTURE_HISTORY.md` (Amendment 81). Wave forty fixes thirteen
   fixed-hour lines on gold, silver, natural gas, the euro, the yen and bitcoin, eleven
