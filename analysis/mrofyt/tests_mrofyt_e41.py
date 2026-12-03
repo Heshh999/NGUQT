@@ -59,6 +59,11 @@ def ymd(d):
     return d.strftime('%Y%m%d')
 
 
+def jload(path):
+    with open(path) as fh:
+        return json.load(fh)
+
+
 def state():
     return tuple(getattr(CX, k) for k in W28._CX_NAMES) + \
         tuple(getattr(S, k) for k in W28._S_NAMES)
@@ -443,7 +448,7 @@ rc_l, out_l = run('--decide', o['GC'], o['SI'], o['CL'], o['6E'], '--final',
 rc_m, out_m = run('--decide', o['GC'], o['SI'], o['CL'], o['6E'], '--final')
 rc_n, out_n = run(f['GC'], '--market', 'HG', '--out',
                   os.path.join(WORK, 'w41_hg.json'))
-led = json.load(open(LEDGER))['reads']
+led = jload(LEDGER)['reads']
 t('X7a: a market is read once and recorded before anything is shown; a '
   'second read is refused; a read needs --market and --out; a stop uses '
   'nothing up',
@@ -465,14 +470,14 @@ t('X7b: the decision needs four markets from two classes and every '
   'left out for good: NG, HG, 6J, BTC' in out_k and n_k == 4 and
   rc_l == 0 and 'THE DECISION' in out_l and
   'decision recorded (5 entries' in out_l and
-  json.load(open(o_dec))['part'] == 'decide' and
+  jload(o_dec)['part'] == 'decide' and
   rc_m == 2 and 'decision has been made' in out_m and
   rc_n == 2 and 'no market is read after it' in out_n and
   [x['part'] for x in led] == ['market'] * 4 + ['decide'] and
   led[4]['markets'] == ['6E', 'CL', 'GC', 'SI'] and
   led[4]['version'] == M.W41_VERSION and
-  led[4]['holds'] == json.load(open(o_dec))['holds'] and
-  led[4]['goes_on'] == json.load(open(o_dec))['goes_on_markets'])
+  led[4]['holds'] == jload(o_dec)['holds'] and
+  led[4]['goes_on'] == jload(o_dec)['goes_on_markets'])
 
 # ---------------------------------------------------------------------
 # X8: what is printed, and nothing left behind

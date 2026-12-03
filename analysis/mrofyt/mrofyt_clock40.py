@@ -430,7 +430,7 @@ def run_market(path, market, gaps_ok=False):
                                             for r in rows]
         rep['n_days'] += len(rows)
         kept[lid] = rows
-    if 'E1' in kept and 'E2' in kept:           # beside: as the study adds them
+    if 'E1' in kept and 'E2' in kept:        # beside: as the study adds them
         two = {r[0]: x_of(r) for r in kept['E2']}
         both = [(r[0], x_of(r) + two[r[0]]) for r in kept['E1']
                 if r[0] in two]

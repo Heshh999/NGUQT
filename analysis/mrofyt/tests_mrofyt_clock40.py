@@ -13,7 +13,6 @@ import io
 import json
 import os
 import random
-import re
 import shutil
 import sys
 import tempfile
@@ -60,6 +59,11 @@ def said_by(fn):
 
 def ymd(d):
     return d.strftime('%Y%m%d')
+
+
+def jload(path):
+    with open(path) as fh:
+        return json.load(fh)
 
 
 # ---------------------------------------------------------------------
@@ -173,7 +177,7 @@ by_hand = all(
     (et(K.frankfurt_fix(d)), et(K.london_fix(d)), et(K.tokyo_fix(d))) ==
     (f, l, k) for d, f, l, k in known)
 db_ok, db_days = True, 0
-try:                                     # the IANA database, where there is one
+try:                                  # the IANA database, where there is one
     from zoneinfo import ZoneInfo
     Z = {k: ZoneInfo(v) for k, v in (
         ('F', 'Europe/Berlin'), ('L', 'Europe/London'), ('T', 'Asia/Tokyo'),
@@ -842,12 +846,13 @@ rc_h, out_h = run('--decide', o_gc)                 # SI was read: not given
 rc_i, out_i = run('--decide', o_gc, o_si)           # shows, decides nothing
 n_shown = len(K.reads(LEDGER))
 o_6e = os.path.join(WORK, 'w40_6e.json')
-json.dump(rep_6e, open(o_6e, 'w'))
+with open(o_6e, 'w') as fh_:
+    json.dump(rep_6e, fh_)
 rc_j, out_j = run('--decide', o_gc, o_si, o_6e, '--final')  # 6E: no read
 rc_k, out_k = run('--decide', o_gc, o_si, '--final', '--out', o_dec)
 rc_l, out_l = run('--decide', o_gc, o_si, '--final')
 rc_m, out_m = run(f_6e, '--market', '6E', '--out', o_6e)
-led = json.load(open(LEDGER))['reads']
+led = jload(LEDGER)['reads']
 t('C14a: a market is read once and recorded before anything is shown; a '
   'second read is refused; a read needs --market and --out; a stop uses '
   'nothing up',
@@ -859,7 +864,7 @@ t('C14a: a market is read once and recorded before anything is shown; a '
   not os.path.exists(o_si.replace('w40_si', 'nothing')) and
   rc_f == 2 and 'cannot be written' in out_f and n_before_si == 1 and
   rc_g == 0 and 'read recorded (2 entries' in out_g and
-  json.load(open(o_gc))['market'] == 'GC')
+  jload(o_gc)['market'] == 'GC')
 t('C14b: the decision is shown first and made once with --final, on '
   'every market read and on no report without a read; after it nothing '
   'is read; the ledger holds the reads, the decision and what passed',
@@ -871,13 +876,13 @@ t('C14b: the decision is shown first and made once with --final, on '
   rc_j == 2 and 'the ledger has no read of 6E' in out_j and
   rc_k == 0 and 'THE DECISION' in out_k and
   'decision recorded (3 entries' in out_k and
-  json.load(open(o_dec))['part'] == 'decide' and
+  jload(o_dec)['part'] == 'decide' and
   rc_l == 2 and 'decision has been made' in out_l and
   rc_m == 2 and 'no market is read after it' in out_m and
   [x['part'] for x in led] == ['market', 'market', 'decide'] and
   led[0]['market'] == 'GC' and led[0]['version'] == K.W40_VERSION and
   led[2]['markets'] == ['GC', 'SI'] and
-  led[2]['passed'] == json.load(open(o_dec))['passed'] and
+  led[2]['passed'] == jload(o_dec)['passed'] and
   'G1' in led[2]['passed'] and 'S1' in led[2]['passed'])
 
 # ---------------------------------------------------------------------
