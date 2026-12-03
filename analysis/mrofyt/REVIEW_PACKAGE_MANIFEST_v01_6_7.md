@@ -235,6 +235,7 @@ Archived source directives:
 b2a0122b40e6ef140a1cb6fe7011068bfa3cc52039a75b19da54c9fc1e7ae389  ../../docs/prompts/MROF_GODS_EYE_VIEW_CLAUDE_PROMPT_PINOKIO.md (the dashboard directive, Amendment 12; archived from the upload as it was read — 166 lines — so the hash is of this archived copy)
 6ec91e8954abb4efb2448cdb82f4fe01bd2d167eff335546e82217abce412c0c  ../../docs/MROF_RESEARCH_REFERENCE_AND_ROADMAP.md (outside research, the roadmap; supersedes bc34fe3e… — waves thirty-eight and thirty-nine in the roadmap and the reads of 2026-12-02 named, no result of this project, Amendments 75–76; earlier bc34fe3e… supersedes ed58df81… — wave thirty-seven in the roadmap, Amendment 69; earlier ed58df81… supersedes 4c9b8d11… — four studies of the range forecast read in full (Kambouroudis, McMillan and Tsakou; Bollerslev, Hood, Huss and Pedersen; Engle, Sokalska and Chanda; Astreka) and wave thirty-six in the roadmap, no result of this project, Amendment 68; earlier 4c9b8d11… supersedes 764016b0… — two working papers on Nasdaq-100 dealer gamma read in full (Khan; Cha), no result of this project, Amendment 67; earlier outside research on which way, when, for how long and how far, on market makers and on option data and its listed prices, with the roadmap of the describing and forecasting tools; no result of this project; Amendment 66)
 fc567d0e6156a3c9eae78b90dd56a066ce59d40f374fc66c7a7cc3677c4e84a3  ../../docs/MROF_OTHER_MARKETS_RESEARCH_AND_CANDIDATES.md (outside research on crude oil, natural gas, gold, silver, copper, the euro, the yen and bitcoin, and ten sketches a market with their odds given beforehand; nothing registered, no result of this project; supersedes 4b61785c… — the Fed-day paper read in full, Amendment 79; earlier 4b61785c… supersedes 87ff17a5… — five more papers read in full, gold's hours, the month-end fix and bitcoin's trend rule taken from the papers themselves, Amendment 78; first version Amendment 77)
+1c455ee85af75fde8a6319ab3375fe59e17c50705d155f5de331b016fb2ce108  ../../docs/MROF_OWN_SKETCHES_NINE_MARKETS.md (this project's own sketches, untested: ten for NQ and ten for each of the eight other markets, five statistical and five free-form, with their odds given beforehand; nothing registered, no result of this project, Amendment 80)
 ```
 
 Delivered package (261 files, repo layout preserved so every suite runs
@@ -2937,3 +2938,28 @@ detector hash so registering wave two provably changed nothing.
     unread; that sketch stays marked as a summary. Thirteen papers and
     two articles are now read in full. Nothing is registered, no tool
     was written and no bar was read.
+
+80. **Ninety sketches of this project's own (2026-12-03).** At the
+    operator's request, `docs/MROF_OWN_SKETCHES_NINE_MARKETS.md` sets
+    down ten sketches for NQ and ten for each of crude oil, natural
+    gas, gold, silver, copper, the euro, the yen and bitcoin: five
+    statistical and five free-form for each market. None comes from a
+    paper and none has been tested; each is a guess reasoned from how
+    its market is built, with the odds given it beforehand.
+
+    **NQ.** The registrations of this repository were read first. NQ's
+    own bars have been tested from many sides, so each of NQ's ten
+    brings information from outside NQ's chart (other markets, the
+    options index, other institutions' calendars), and none repeats a
+    wave or a study here as far as their registrations show.
+
+    **Nothing is registered by it.** No tool was written, no bar was
+    read and no package was built. What the file says of how a market
+    works (an auction's hour, a fixing window, a report's timetable) is
+    from memory and is checked against the official source before any
+    rule is frozen.
+
+    **Expected beforehand (written 2026-12-03):** about ten of the
+    ninety would pass a first frozen test; four or five more would
+    pass by luck if all ninety were tried; fewer than half of the
+    passes would be real. The file names the few it would test first.
