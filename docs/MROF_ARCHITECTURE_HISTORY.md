@@ -34,7 +34,7 @@ twenty-nine a registration is committed before its tool is written.
                      hand-built and synthetic data, never on the market
                             |
  4. PACKAGE          hash-pinned zip; the whole battery passes from
-                     inside it (1106 research checks + 46 dashboard)
+                     inside it before it is sent
                             |
  ------------------- the operator's PC -----------------------------
  5. ONE READ         NinjaTrader's own one-minute exports, every
@@ -83,7 +83,7 @@ twenty-nine a registration is committed before its tool is written.
   rules, the tools, the tests and the verdicts in words.
 - **No order is authorized by any verdict.**
 
-**What it has produced so far** (verdicts; manifest Amendments 52 to 83)
+**What it has produced so far** (verdicts; manifest Amendments 52 to 84)
 
 | Question | Verdict |
 | --- | --- |
