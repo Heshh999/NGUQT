@@ -180,3 +180,22 @@ trade before and after b.
   cost its forward record nothing.
 - **Bitcoin** may be left out by its history; it is alone in its
   class, so its class test is one market's.
+
+## Implementation record — 2026-12-03
+
+`mrofyt_e41.py`, `tests_mrofyt_e41.py` (12 tests), written against
+this file after it was frozen (commit fb68443) and before E was
+computed on any bar of its markets; verified on a hand-built chain,
+fabricated series and synthetic exports, never on market evidence.
+Nothing above this line was changed.
+
+| registered | implemented as | precision |
+| --- | --- | --- |
+| §1 the rule | `e_trades` calls `rule_e`, `nets` and `session_returns` of `mrofyt_screen15.py` inside wave twenty-eight's `setup` | nothing is copied or rewritten: wave twenty-four's own functions run under the market's day session and costs, and its settings are put back. As there, a trade with a day in between that has no return (no contract holds both closes) is dropped and counted, and a position still open at the end is no trade |
+| §2 the costs | wave twenty-eight's `market_costs`, `observed_tick` | unchanged |
+| §3 the gates | wave forty's `break_share`, `run_market` | in the order 1, 2, 3, then the tick; nothing is recorded when one stops the read |
+| §4 x | `series_e` | wave twenty-four's net in basis points (after the cost and the bench), as a share, over s of the day it was bought; a trade belongs to the half and the week of that day |
+| §4 the series, the statistic | `_pairs`, wave twenty-eight's `stats` | the trades' x are summed by ISO week, the weeks without a trade being absent; a report keeps six decimals |
+| §5 the verdicts | `decide` | p is one-sided; q is Benjamini and Hochberg's over the four classes, a class without a market counted; a class is kept at q of 0.10 or less; "above 0" is strictly above; what goes on is the markets read of the classes that go on |
+| §5, §7 once | `main`, `_main_decide`, `reads`, `record` | as in wave forty: the report, then the record, then the text; `--decide` alone computes nothing, `--final` decides; a market that was read cannot be left out; after the decision no market is read |
+| §6 beside | `run_market`, `_bar` | wave twenty-four's `judge` on the market's own nets, and again with both costs doubled |

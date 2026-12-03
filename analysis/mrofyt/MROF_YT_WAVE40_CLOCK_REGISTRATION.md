@@ -310,3 +310,28 @@ chance in three. Most likely one passes, gold's or silver's.
   by its history.
 - **Luck.** With nothing real in any of the thirteen, the rule lets a
   line through at most about one time in ten.
+
+## Implementation record — 2026-12-03
+
+`mrofyt_clock40.py`, `tests_mrofyt_clock40.py` (21 tests), written
+against this file after it was frozen (commit fb68443) and before any
+bar of its markets was read by them; verified on hand-built days,
+fabricated series and synthetic exports, never on market evidence.
+Nothing above this line was changed.
+
+| registered | implemented as | precision |
+| --- | --- | --- |
+| §1 the costs | wave twenty-eight's `market_costs`, `observed_tick` | unchanged; a round trip is in the market's price and is divided by the entry price of the leg it belongs to |
+| §2 the trading day, the chain, the front contract, s | `run_market`: wave twenty-eight's `setup` and `read`, wave twenty-four's `build`, wave twenty-seven's `daily_vol` | unchanged. On a day when no contract has a complete day session, `build` takes the contract with the most volume in that day's own day session, as it did in wave twenty-eight |
+| §2 P(T) | `Prices.at`, `Prices._bar` | a bar belongs to the minute it starts in; "the five minutes before" are the five bars that start one to five minutes before T, the latest first; at 18:00 ET the bars that start at 18:00, 18:01, 18:02, 18:03 and 18:04 are tried after them, the earliest first |
+| §2 clock times | `tokyo_fix`, `frankfurt_fix`, `london_fix`, `utc_hour`, `eu_summer`, `locate` | an instant is placed in a session and a minute exactly as the reader places a bar that starts at it; the suite checks the three fixes against the IANA database for every weekday of 2015 to 2028 where the machine has one, and against nine days worked out by hand everywhere |
+| §3 the lines | `LINES`, `held_day`, `rows_of` | B3's two instants are 21:00 and 23:00 UTC of D's own date; E7 and J8 take their 17:00 on D's front contract in the previous trading day's session; "previous" and "next" are the chain's |
+| §3 N3 | `rows_of` (`last_big`) | "larger than s" is strictly larger; a flat day is not a big day |
+| §3 S6, N6 | `rows_of` (`after`) | the 20 earlier half hours are those of earlier trading days, each on its own day's front contract, whether or not that day has s; "larger" is strictly larger |
+| §4 x, b | `x_of`, `held_day` | b's mean daily return is wave twenty-four's `session_returns`: the mean of the chain's daily returns in D's half; the hours are those between the clock times of that day's legs |
+| §4 the statistic | wave twenty-eight's `stats` | unchanged: the ISO week of D; a report keeps six decimals of x, and the decision is worked out from the reports |
+| §5 the gates | `break_share`, `run_market`, `line_report` | in the order 1, 2, 3, then the tick; gate 4 marks a line left out and the market's read stands |
+| §6 the verdicts | `decide` | q is Benjamini and Hochberg's over thirteen entries, an entry without a p counted; a line is kept at q of 0.10 or less; "above 0" is strictly above |
+| §6, §9 once | `main`, `_main_decide`, `reads`, `record` | a market's report is written, the read recorded, and only then anything shown; `--decide` alone lists the markets and computes nothing, `--final` decides; it stops when a market that was read has no report among those given, or a report has no read; after the decision no market is read; the lines that passed are written on the ledger |
+| §7 the second look | not in this tool | a later file, written against §7 when a line has passed |
+| §8 beside | `_beside`, `run_market` | per line, by half and by calendar year; E1 and E2 together on the days that have both |
