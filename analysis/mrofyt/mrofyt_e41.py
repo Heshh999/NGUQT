@@ -137,7 +137,9 @@ def run_market(path, market, gaps_ok=False):
                                            for t in trades]), 3)
         if trades else None,
         over_long_anyway_bp=round(S.mean([x for _s, x in pairs]), 3)
-        if pairs else None)
+        if pairs else None,
+        costs_doubled_bp=round(S.mean([x for _s, x in pairs2]), 3)
+        if pairs2 else None)
     return dict(
         wave41=W41_VERSION, registration=REGISTRATION, part='market',
         market=market, cls=m.cls,
@@ -255,8 +257,9 @@ def text(rep):
             _h(e['mean']).strip(), _n(e['t']), _h(e['halves']['H1']).strip(),
             _h(e['halves']['H2']).strip()),
         '  wave 24\'s bar on this market alone: %s%s (with costs doubled: '
-        '%s)' % (e['bar']['status'], ' strong' if e['bar']['strong']
-                 else '', e['bar_costs_doubled']),
+        '%s, and %s basis points a trade over being long anyway)' % (
+            e['bar']['status'], ' strong' if e['bar']['strong'] else '',
+            e['bar_costs_doubled'], _n(e['costs_doubled_bp'], '%+.1f')),
         'Minute bars, costs charged; not P&L. No order was placed.']
     return '\n'.join(L)
 

@@ -255,6 +255,10 @@ x3 = (tk['gross'] - 0.15 / next(r['close'] for r in chain3
       - sess3[S.half_of(tk['session'])] * tk['units']) / vol3[tk['session']]
 ser3 = dict((s, x) for s, x in rep_gc['series'])
 e3 = rep_gc['e']
+close3 = {r['session']: r['close'] for r in chain3}
+cost_bp3 = 1e4 * sum(0.15 / close3[x['session']] for x in tr3) / len(tr3)
+with W28.setup('GC', None, 2.0):
+    bar3x = S.judge(S.nets('E', S.rule_e(chain3)[0], sess3))
 st3 = W28.stats([tuple(x) for x in rep_gc['series']])
 t('X3a: gold from its exports: the trades are wave twenty-four\'s own '
   'under gold\'s day session and costs; a trade\'s x is its closes '
@@ -270,6 +274,9 @@ t('X3a: gold from its exports: the trades are wave twenty-four\'s own '
   e3['bar']['n'] == bar3['both']['n'] and
   near(rep_gc['round_trip'], 0.15) and rep_gc['gaps'] == [] and
   rep_gc['break_share'] == 0.0 and
+  e3['bar_costs_doubled'] == bar3x['status'] and cost_bp3 > 0.5 and
+  near(e3['costs_doubled_bp'], e3['over_long_anyway_bp'] - cost_bp3, 2e-3)
+  and
   near(e3['days_held'], sum(x['units'] for x in tr3) / len(tr3), 1e-3))
 t('X3b: the planted bounce after a weak close shows: E\'s mean x is '
   'above zero in both halves with a weekly t above 2.5; the report\'s '
@@ -399,6 +406,18 @@ t('X6b: when it does not hold, only a class that passes its own test '
   ct2['metals']['passes'] and not ct2['energy']['passes'] and
   not ct2['currencies']['passes'] and dec2['goes_on'] == ['metals'] and
   dec2['goes_on_markets'] == ['GC', 'SI', 'HG'])
+lop = [fab('CL', -0.15, 0.9, 1), fab('NG', -0.15, 0.9, 2),
+       fab('GC', -0.15, 0.9, 3), fab('6E', -0.15, 0.9, 5)]
+dec3 = M.decide(lop)
+t('X6d: a pooled t of 2.5 or more is not enough: with one half at or '
+  'below zero E does not hold, and a class with one half below does not '
+  'pass either, so nothing goes on',
+  dec3['decided'] and dec3['pooled']['t'] >= 2.5 and
+  dec3['pooled']['halves']['H1'] < 0 < dec3['pooled']['halves']['H2'] and
+  not dec3['pooled']['positive_halves'] and not dec3['holds'] and
+  all(c['kept'] and not c['passes'] for c in dec3['class_tests']
+      if c['markets']) and
+  dec3['goes_on'] == [] and dec3['goes_on_markets'] == [])
 three = M.decide(good[:3])
 one_class = M.decide([fab('GC', 0, 0, 1), fab('SI', 0, 0, 2),
                       fab('HG', 0, 0, 3), dict(fab('GC', 0, 0, 4),

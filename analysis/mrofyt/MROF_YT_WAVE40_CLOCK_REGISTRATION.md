@@ -335,3 +335,9 @@ Nothing above this line was changed.
 | §6, §9 once | `main`, `_main_decide`, `reads`, `record` | a market's report is written, the read recorded, and only then anything shown; `--decide` alone lists the markets and computes nothing, `--final` decides; it stops when a market that was read has no report among those given, or a report has no read; after the decision no market is read; the lines that passed are written on the ledger |
 | §7 the second look | not in this tool | a later file, written against §7 when a line has passed |
 | §8 beside | `_beside`, `run_market` | per line, by half and by calendar year; E1 and E2 together on the days that have both |
+
+**Added the same day, before any bar was read.** The suite was run
+against 26 deliberate breaks of the tool, one at a time (a wrong
+tolerance, a side or a leg reversed, a fix an hour off, a condition of
+the pass removed, a second read allowed, and others). It caught each of
+them. Nothing changed.

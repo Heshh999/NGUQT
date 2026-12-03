@@ -199,3 +199,12 @@ Nothing above this line was changed.
 | §5 the verdicts | `decide` | p is one-sided; q is Benjamini and Hochberg's over the four classes, a class without a market counted; a class is kept at q of 0.10 or less; "above 0" is strictly above; what goes on is the markets read of the classes that go on |
 | §5, §7 once | `main`, `_main_decide`, `reads`, `record` | as in wave forty: the report, then the record, then the text; `--decide` alone computes nothing, `--final` decides; a market that was read cannot be left out; after the decision no market is read |
 | §6 beside | `run_market`, `_bar` | wave twenty-four's `judge` on the market's own nets, and again with both costs doubled |
+
+**Added the same day, before any bar was read.** The suite was run
+against 14 deliberate breaks of the tool, one at a time. It caught 12.
+The two it missed were the halves condition of the pooled test and the
+doubling of the costs beside. One test was added for the first (13
+tests now). For the second the report gained one number beside, the
+mean over being long anyway with costs doubled, which the suite works
+out apart. Both breaks, and two more, are caught now. Nothing
+registered changed.
