@@ -1,14 +1,16 @@
 #!/usr/bin/env python3
 # MROF-YT-W44-MILLION-1.0 suite. The menu and its numbers against the
-# registration; the menu's structure and what a condition may be used
-# with; the states against a quantity's last 250; every one of the 67
-# quantities on a hand-built world, worked out apart; that no quantity
-# changes when anything at or after the time it is known is changed; a
-# trade's x in 256ths; the bit planes against plain sums; the rotations
-# and the level a rule needs, alone and shared among processes; worlds
-# with nothing real in them; a rule's years, halves and costs; the
-# decision's conditions; then nine markets from synthetic NinjaTrader-
-# format exports with one planted effect, read through the command.
+# registration; the menu's structure, what a condition may be used with
+# and a rule's name; the states against a quantity's last 250; every one
+# of the 67 quantities on every day of a hand-built world, worked out
+# apart; that no quantity changes when anything at or after the time it
+# is known is changed; the calendar; a trade's x in 256ths; the bit
+# planes against plain sums; the rotations and the level a rule needs,
+# in one process and shared among several; worlds with nothing real in
+# them; a rule's years, halves and costs; the decision's conditions;
+# then nine markets from synthetic NinjaTrader-format exports with one
+# planted effect, read through the command, the planted rule worked out
+# apart on each market's own bars.
 # Synthetic data verifies CODE BEHAVIOR only, never market evidence. No
 # order, fill or P&L exists.
 import array
@@ -532,7 +534,7 @@ t('F4b: on the first day only what needs no day before exists; a return '
 rd_es, ctx_es = ctx_from(bars0, rets0, s0, sig0, market='ES', rt=0.35)
 Qes = K.quantities(ctx_es, rd_es, iv0, yl0)
 IV_NAMES = ('iv', 'div', 'ivt', 'ivr', 'ivx')
-t('F4d: the index of a market is its own: on ES the same world gives '
+t('F4c: the index of a market is its own: on ES the same world gives '
   'every quantity of the index from VIX, as worked out apart, and every '
   'other quantity as before',
   all(near(Qes[nm][i], expect(nm, i, 'VIXCLS'), 1e-9)
@@ -541,7 +543,7 @@ t('F4d: the index of a market is its own: on ES the same world gives '
   all(Qes[nm] == Q0[nm] for nm in names if nm not in IV_NAMES))
 
 # ---------------------------------------------------------------------
-# F4c: the calendar, and a condition of two states
+# F4d: the calendar, and a condition of two states
 # ---------------------------------------------------------------------
 ctx0.events = {'FOMC': {WS[10]}, 'CPI': {WS[11], '20991231'},
                'NFP': {WS[12]}, 'GDP': {WS[13]}}
@@ -564,7 +566,7 @@ bm.st = {'r1': {'A': 0b1001111, 'B': 0b110000, 'NL': 0b011110,
          'night': {'A': 0b010101, 'B': 0b101010, 'NL': 0b110111,
                    'NH': 0b011011}}
 bm.cal = {'notMon': 0b101111, 'firstHalf': 0b000111}
-t('F4c: the calendar: each weekday\'s "not", the days of a Fed decision, '
+t('F4d: the calendar: each weekday\'s "not", the days of a Fed decision, '
   'CPI or payrolls and of nothing else, the 1st to the 15th and the 16th '
   'on; a condition holds on the days all its states hold, and on no day '
   'beyond the market\'s own',
