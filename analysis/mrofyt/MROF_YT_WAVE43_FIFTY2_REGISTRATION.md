@@ -384,3 +384,66 @@ in three.
   hundred or two of their cases a market.
 - **Luck.** With nothing real in any of the nineteen, the rule lets a
   line through at most about one time in ten.
+
+## Implementation record — 2026-12-04
+
+`mrofyt_fifty43.py`, `tests_mrofyt_fifty43.py` (39 tests), written
+against this file after it was frozen (commit e5a5b63) and before any
+of its lines was computed on a bar of any market; verified on
+hand-built days, fabricated series and synthetic exports, never on
+market evidence. Nothing above this line was changed.
+
+| registered | implemented as | precision |
+| --- | --- | --- |
+| §1, §2, §4 the words of wave forty-two | `mrofyt_fifty42.py`, imported unchanged: `Ctx`, `measure`, `_stretches`, `_daily`, `normal_sizes`, `fifth`, `listed_holidays`, `third_friday`, `gates`, `holiday_check` | nothing is copied or rewritten; wave forty-two's implementation record holds for them |
+| §2 P(T) at this wave's clock times | `Ctx` | wave forty-two's prices at its own times, and this wave's computed the same way, by wave forty's `Prices.at` |
+| §2 the top tenth, the top quarter | `top_of` | strict: a value equal to another is not below it |
+| §2 a level, a 5-day return | `levels`, `returns_n` | over the market's own records in date order; a record without a return keeps the level; a 5-day return needs five of the market's own days before it |
+| §2 summer time, E(t) | `us_summer`, `uk_summer`, `london_close` | by date: a day from the Sunday that starts summer time to the Saturday before the Sunday that ends it |
+| §2 the yield's change | `read_yield`, `yield_changes` | the file's dated values in date order, a day without a value left out; a change needs the value before it dated no more than 5 calendar days earlier |
+| §3 line 27 | `line27`, `held` | the history of the changes is every change in the file, on a trading day or not |
+| §3 lines 31 and 32 | `line31`, `line32`, `_on_market` | the history is every date that is a trading day of both other markets; a flag acts only on the traded market's trading day of that date. A normal 5-day size is over the currency's own 20 earlier 5-day returns |
+| §3 line 33 | `line33` | b's twenty days are bitcoin's own trading days |
+| §3 line 37 | `line37` | each five-minute price is P(T) of that time; the yen's normal night is over its own 20 earlier nights, the day-before condition aside |
+| §3 line 39 | `line39`, `week_range` | the week is the calendar week Monday to Friday; the minutes are the one-minute closes of the bars on f's front contract; the history is the W of earlier Fridays on which W exists |
+| §3 line 43 | `line43` | b of each of the two pieces (from 11:30 and from 12:30 to 13:00) is over every trading day of the half on which that same piece has a return, as §4 says, whatever that day's E(t) |
+| §3 line 45 | `line45`, `quarter_end` | the quarter before's last close is NQ's trading day before the quarter's first trading day in the files; ES's and RTY's returns need both those dates as their own trading days |
+| §3 line 46 | `line46` | RTY's 19 days are its own trading days, the market's 20 its own |
+| §3 line 47 | `line47` | a holiday dated before the files' first trading day or after their last is not used |
+| §3 line 49 | `line49`, `day_volume` | V and A from the bars' own volumes; a day whose bars in those minutes carry no volume has no V and does not enter the history |
+| §3 line 50 | `line50`, `_night_day` | n(t) takes P(16:00) of t−1 on t's contract |
+| §5 gate 5 | `load_beside`, `load_prices`, `run_market` | the events file must hold CPI and payroll days from 2026-06 on, the only kinds these lines use; the yield's file is checked for its last value before a bar is read and for its first once the market's first trading day is known |
+| §6 the verdicts | `decide` | as wave forty-two's, over nineteen |
+| §9 once | `main`, `_main_decide`, `run_prices`, `reads`, `record` | a prices read keeps the night and the daily return and computes no line; this wave's entries carry its own version and are told apart from wave forty-two's |
+
+**Against deliberate breaks, before any bar was read.** The suite was
+run against 135 deliberate breaks of the tool, one at a time, in a
+complete copy of the repository: a wrong clock time, a size, a count
+or a threshold changed, a side reversed, a condition of a line or of
+the verdict removed, a gate switched off, a second read allowed. At
+the first run 122 were caught and 13 were not, and nine more were
+caught only where the suite compares a number with the registration's.
+Two of these breaks change nothing the tool does, and no case of
+behaviour can catch them: the five-minute search beginning at 10:00
+itself, which can never find a price above 10:00's, and line 50's full
+day asked for twice. For each of the other twenty the suite now holds
+a case of the behaviour itself. All 135 were then run against the
+suite as it stands: 134 were caught, 130 by a check that fails and
+four because the suite itself stops with an error under the break; the
+one not caught is line 50's full day asked for twice. Of the 134, only
+the five-minute search beginning at 10:00 is caught by the comparison
+of a number alone; every other is caught by a case of the behaviour or
+by the stop. The run is recorded in the manifest (Amendment 90).
+Nothing registered changed.
+
+**Dry run, on synthetic data only.** Eight markets were written as
+synthetic exports with one effect planted in them: from London's close
+to 13:00 the price is pulled back toward its 09:30 level. The seven
+prices reads, the three market reads and the decision ran end to end
+through the command. The ten read lines of the steps were pasted as
+written and then pasted again: every line of the second paste was
+refused and the reports of the first were kept. The decision was
+shown, made once and refused a second time, and a read after it was
+refused. The one effect planted in the tape, a turn at London's close,
+passed as line 43, and no other line did. This shows that the code
+does what this file says; it says nothing about the market.

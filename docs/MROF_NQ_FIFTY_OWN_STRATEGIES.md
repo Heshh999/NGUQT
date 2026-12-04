@@ -15,6 +15,14 @@ lines use 16:35, line 19 starts in 2017, line 9 runs on NQ and RTY
 against ES, and the odds there are for the exact test. The lines
 below are left as they were written. Batch two is still a sketch.
 
+**Added on 2026-12-04.** Batch two (lines 26 to 50) was then fixed
+exactly and frozen, before any bar was read for it, as wave
+forty-three: `analysis/mrofyt/MROF_YT_WAVE43_FIFTY2_REGISTRATION.md`.
+Six of its lines are left out there because their data cannot be had
+(26, 28, 29, 34, 35 and 36). For the other nineteen that file governs,
+and its odds are about half of those below, after batch one passed
+none.
+
 ---
 
 ## 0. Read this first
