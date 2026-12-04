@@ -119,10 +119,10 @@ What defines it:
 - **Results stay out of this repository.** It holds the rules, the tools, the tests and
   the verdicts in words; the reports stay with the operator.
 
-| Tool | Asks | Where it stands (verdicts; manifest Amendments 52 to 91) |
+| Tool | Asks | Where it stands (verdicts; manifest Amendments 52 to 92) |
 |---|---|---|
 | The forecast | how far will the market move today | held on markets it had not seen; on months no range tool had read, the longer version was not better than the plain one (the three past ranges), so the describing tool starts from the plain one |
-| The rules | which way | of fifteen screened, one (weakness at the close) is tracked forward with no orders; the noise-area rule continues only as a narrower claim under the same forward test; the opening-range rule is dropped; twenty-five new rules of the project's own for NQ are fixed exactly and built (wave forty-two), and every market of it has been read once; its decision is still to be made; nineteen more (batch two, wave forty-three) are fixed exactly and built, not yet read |
+| The rules | which way | of fifteen screened, one (weakness at the close) is tracked forward with no orders; the noise-area rule continues only as a narrower claim under the same forward test; the opening-range rule is dropped; twenty-five new rules of the project's own for NQ are fixed exactly and judged (wave forty-two): none passes, and all are dropped; nineteen more (batch two, wave forty-three) are fixed exactly and built, not yet read |
 | Other markets | do the rules travel | the two intraday rules do not hold outside stock indices; ten published ideas and ten of the project's own sketches a market are written down, and a first batch of them is frozen and built (waves forty and forty-one) and judged: no fixed-hour line passes, and E does not hold outside stock indices |
 
 ### Earlier architectures, and how each ended
@@ -477,7 +477,7 @@ capture installation and operation.
   inputs uncomputed, so it cannot fire on real data. A4 runs with one of its two
   alternative residual inputs uncomputed.
 - Twenty-three registered waves sit on the runner through observation hooks (see
-  `analysis/mrofyt/REVIEW_PACKAGE_MANIFEST_v01_6_7.md`, Amendments 18–91). On DEV, wave
+  `analysis/mrofyt/REVIEW_PACKAGE_MANIFEST_v01_6_7.md`, Amendments 18–92). On DEV, wave
   six's L2 (fade the failed break of a daily range level when the order flow turns) is
   the one idea with support: 57 trades, +6.15 points a trade net of costs, most of it from
   one session. Wave fourteen fixes the first L2 signal at each level per session as the
@@ -588,7 +588,8 @@ capture installation and operation.
   nineteen lines of batch two the same way, six left out before anything was computed
   because their data cannot be had, and reads FRED's ten-year yield beside the events
   file; its suite was run against deliberate breaks of the tool and the whole was
-  rehearsed on made-up exports (Amendment 90). It has read no bar.
+  rehearsed on made-up exports (Amendment 90). It has read no bar. The operator then
+  made wave forty-two's decision: none of the twenty-five passes (Amendment 92).
   `mrofyt_checkpoint.py` (V40, extended through V47) runs every recordings test on one
   read, each wave's report byte-identical to its own command; `--nq-only` reads NQ
   alone, about half the work. Package V63: 1214/1214 research checks and 46/46
