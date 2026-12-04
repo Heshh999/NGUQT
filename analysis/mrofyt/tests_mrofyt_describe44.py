@@ -14,6 +14,7 @@
 # order, fill or P&L exists.
 import array
 import datetime as _dt
+import html
 import io
 import json
 import math
@@ -205,6 +206,8 @@ t('G2b: over all: the size of a win and of a loss, the profit factor, '
   DS.overall([('20200102', 4.0), ('20200103', 1.0)])['deepest_fall'] == 0
   and DS.overall([('20200102', -2.0), ('20200103', -1.0), ('20200106', 4.0),
                   ('20200107', -3.5)])['deepest_fall'] == 3.5 and
+  DS.overall([('20200102', 5.0), ('20200103', -8.0), ('20200106', 10.0)])[
+      'deepest_fall'] == 8.0 and
   DS.overall([('20200102', -2.0)])['average_win'] is None and
   DS.overall([])['worst_trade'] is None)
 
@@ -592,6 +595,26 @@ t('G5c: the description is recorded on the ledger under its own name '
   (open(HOME_LEDGER, 'rb').read() if os.path.exists(HOME_LEDGER) else None)
   == home_before)
 
+few = dict(nq, beats=nq['beats'][:5])            # five above luck only
+rep_few = DS.run(FOLD['NQ'], few, FRED, EVF, YF, OUT)
+txt_few = DS.text(rep_few)
+named_few = [d['rule'] for d in few['beats']] + [
+    d['rule'] for d in nq['top']
+    if d['rule'] not in {x['rule'] for x in few['beats']}]
+t('G5d: where only some of the named rules stood above luck, those are '
+  'said to and the others are said not to, in the numbers, the text and '
+  'the page',
+  [r['rule'] for r in rep_few['rules']] == named_few and
+  len(named_few) > 5 and
+  [r['above_luck'] for r in rep_few['rules']] ==
+  [True] * 5 + [False] * (len(named_few) - 5) and
+  txt_few.count('   above luck') == 5 and
+  txt_few.count('not above luck: dropped') == len(named_few) - 5 and
+  '5 of these stood above luck' in ' '.join(txt_few.split()) and
+  DS.page(rep_few).count('NQ: above luck.') == 5 and
+  DS.page(rep_few).count('NQ: not above luck, dropped.') ==
+  len(named_few) - 5)
+
 # ---------------------------------------------------------------------
 # G6: what is printed, and the page
 # ---------------------------------------------------------------------
@@ -599,6 +622,7 @@ txt = DS.text(rep)
 pg = open(D_PAGE, encoding='utf-8').read()
 plain = ' '.join(re.sub(r'<[^>]+>', ' ', pg).split())
 pl = by[PLANT]
+apo = next(r for r in rep['rules'] if "'" in r['words'])
 line20 = '    2020  %6d   %5.1f       %+9.2f  %+9.1f     %5d   %5.1f     ' \
     '%+9.2f' % (
         pl['years']['2020']['trades'],
@@ -618,6 +642,9 @@ t('G6a: the text names each rule with its words, says whether it stood '
   ('not above luck: dropped' in txt) == (len(named) > len(nq['beats']))
   and all(w_ in txt for w_ in DS.describe(PLANT).split()) and
   'Described, not judged' in txt and 'No order was placed.' in txt and
+  'Described, not judged: no verdict follows from this. Points are NQ '
+  'points after the round trip of 0.5; a win is a trade above zero after '
+  'it.' in ' '.join(txt.split()) and
   '%d of these stood above luck' % len(nq['beats']) in ' '.join(
       txt.split()) and
   'None of these stood above luck: each is dropped.' in ' '.join(DS.text(
@@ -641,7 +668,12 @@ t('G6b: the page holds the same rules, words and numbers, opens with '
   '%+.2f' % pl['all']['points'] in plain and
   '%.1f' % (100 * pl['all']['win_rate']) in plain and
   'Described, not judged' in plain and 'No order was placed.' in plain and
-  'href="http' not in pg and 'src=' not in pg)
+  'href="http' not in pg and 'src=' not in pg and
+  pg.count(html.escape(apo['words'])) == 2 and apo['words'] not in pg and
+  pl['all']['points'] > 0 > pl['every_day']['points'] and
+  '<td class="up">%+.2f</td><td class="down">%+.2f</td><td>%d</td></tr>'
+  % (pl['all']['points'], pl['every_day']['points'], pl['years_up'])
+  in pg)
 
 shutil.rmtree(WORK, ignore_errors=True)
 n_ok = sum(1 for _n, ok in OK if ok)
