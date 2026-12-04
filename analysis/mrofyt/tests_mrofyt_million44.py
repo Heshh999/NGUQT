@@ -980,6 +980,24 @@ t('F8d: a rule must stand above the level, not at it: one that trades '
   near(f_all['top'][0]['t'], f_all['luck']['level'], 1e-5) and
   len(set(f_all['luck']['bests'])) == 1 and
   near(f_all['best_t'], f_all['luck']['level'], 1e-5))
+xb = [None if i % 9 == 0 else -30 + (i * 37) % 23 for i in range(320)]
+half8 = sum(1 << i for i in range(320) if i % 2)
+f_bad = K.find(FakeBoard(SES8, {C8d: half8}, {
+    ((570, 600), 1, 1): xb, ((570, 600), 1, 2): xb,
+    ((570, 600), -1, 1): [None if x is None else -x - 100 for x in xb],
+    ((570, 600), -1, 2): [None if x is None else -x - 100 for x in xb]}))
+t8b = [K.t_of(*naive8) for naive8 in (
+    (len(v_), sum(v_), sum(x * x for x in v_)) for v_ in (
+        [xb[i] for i in range(320) if i % 2 and xb[i] is not None],
+        [-xb[i] - 100 for i in range(320) if i % 2 and xb[i] is not None]))]
+t('F8e: when every rule loses, luck\'s best and the best on NQ are still '
+  'the largest t there is, a number below zero',
+  max(t8b) < 0 and near(f_bad['best_t'], max(t8b), 1e-5) and
+  near(f_bad['top'][0]['t'], max(t8b)) and
+  [d['t'] < 0 for d in f_bad['top']] == [True, True] and
+  all(-1000 < b < 0 for b in f_bad['luck']['bests']) and
+  f_bad['luck']['level'] < 0 and
+  [c['rules'] for c in f_bad['census']] == [0] * len(K.CENSUS))
 (K.conditions, K.STRETCHES, K.MIN_TRADES, K.N_ROT, K.BEAT, K.YEARS,
  K.YEARS_UP) = save8
 

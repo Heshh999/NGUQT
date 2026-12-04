@@ -562,8 +562,8 @@ def sweep(masks, elig, planes, level=None):
                     s += w * (m & p).bit_count()
                 for w, p in neg:
                     s -= w * (m & p).bit_count()
-                if s <= 0 and level is None:
-                    continue              # never luck's best, never counted
+                if s <= 0 < best and level is None:
+                    continue              # not the best and never counted
                 q = 0
                 for w, p in sq:
                     q += w * (m & p).bit_count()
