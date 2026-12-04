@@ -1271,6 +1271,14 @@ EVF = write_events(os.path.join(FRED, 'events.csv'))
 OUT = os.path.join(WORK, 'out')
 os.makedirs(OUT)
 LEDGER = os.path.join(WORK, 'ledger.json')
+OTHER_WAVES = [                                  # already on the ledger
+    dict(version=K43.W43_VERSION, part='prices', market='GC', at='-'),
+    dict(version=K43.W43_VERSION, part='market', market='NQ', at='-'),
+    dict(version=K43.W43_VERSION, part='decide', at='-',
+         markets=['ES', 'NQ', 'RTY'], passed=[]),
+    dict(version=K42.W42_VERSION, part='market', market='ES', at='-')]
+with open(LEDGER, 'w') as fh_:
+    json.dump(dict(reads=OTHER_WAVES), fh_)
 
 
 def run(*argv):
@@ -1327,7 +1335,8 @@ def bar_close(rd, contract, session, minute):
 ij = 60
 dj, pvj, cj = chj[ij]['session'], chj[ij - 1]['session'], chj[ij]['contract']
 recj = next(r for r in pj['days'] if r['d'] == dj)
-t('F11: the six other markets\' prices are read once each and recorded: '
+t('F11: the six other markets\' prices are read once each and recorded '
+  'on a ledger that holds other waves\' reads and a decision of theirs: '
   'a night from 16:00 of the day before to 09:25 and a daily return, from '
   'the bars themselves; no rule is computed; a market read before them '
   'reads nothing; a stock index is no prices read here; nothing is read '
@@ -1342,7 +1351,7 @@ t('F11: the six other markets\' prices are read once each and recorded: '
   not os.path.exists(os.path.join(WORK, 'no')) and
   rc_no == 2 and 'give --out' in out_no and n_none == 0 and
   all(rc_p[mk_] == 0 for mk_ in K.OTHERS) and
-  'read recorded (6 entries' in out_p['BTC'] and
+  'read recorded (10 entries' in out_p['BTC'] and
   'no rule was computed' in out_p['BTC'] and
   rc_p2 == 2 and 'REFUSED: this wave has read the prices of GC' in out_p2
   and rc_p3 == 2 and '--prices is one of 6E, 6J, GC, HG, CL, BTC' in out_p3
@@ -1353,7 +1362,8 @@ t('F11: the six other markets\' prices are read once each and recorded: '
        bar_close(rdj, cj, pvj, 959) - 1.0) and
   near(recj['ret'], chj[ij]['ret']) and 'rules' not in pj and
   [r['part'] for r in K.reads(LEDGER)] == ['prices'] * 6 and
-  K43.reads(LEDGER) == [] and K42.reads(LEDGER) == [])
+  len(K43.reads(LEDGER)) == 3 and len(K42.reads(LEDGER)) == 1 and
+  jload(LEDGER)['reads'][:4] == OTHER_WAVES)
 
 # ---------------------------------------------------------------------
 # F12: NQ, where the rules are found
@@ -1410,7 +1420,7 @@ t('F12a: NQ is read once, after the prices, and recorded; a confirming '
   rc_c0 == 2 and 'NQ is read first' in out_c0 and
   rc_w0 == 2 and rc_wx == 2 and '--workers is a whole number' in out_w0 and
   '--workers is a whole number' in out_wx and
-  rc_n == 0 and 'read recorded (7 entries' in out_n and
+  rc_n == 0 and 'read recorded (11 entries' in out_n and
   rc_n2 == 2 and 'REFUSED: this wave has read NQ' in out_n2 and
   nq['market'] == 'NQ' and nq['index'] == 'VXNCLS' and
   nq['menu']['quantities'] == 67 and nq['menu']['conditions'] == 9924 and
@@ -1494,7 +1504,7 @@ t('F13: ES and RTY are each read once with NQ\'s report and compute only '
   rty['rules'][PLANT]['trades'] == ap_r[1] and
   near(rty['rules'][PLANT]['mean'], ap_r[2], 1e-9) and
   near(rty['rules'][PLANT]['t'], ap_r[3], 1e-9) and
-  rc_e == 0 and rc_r == 0 and 'read recorded (9 entries' in out_r and
+  rc_e == 0 and rc_r == 0 and 'read recorded (13 entries' in out_r and
   list(es['rules']) == want_rules == list(rty['rules']) and
   len(want_rules) == len(set(want_rules)) >= len(nq['beats']) and
   es['index'] == 'VIXCLS' and rty['index'] == 'RVXCLS' and
@@ -1626,6 +1636,7 @@ o_dec = os.path.join(OUT, 'w44.json')
 rc_a, out_a = run('--decide', m_out('NQ'), m_out('ES'))
 rc_a2, out_a2 = run('--decide', m_out('NQ'), m_out('ES'), m_out('RTY'),
                     m_out('RTY'), '--final')
+rc_a3, out_a3 = run('--decide', m_out('NQ'), m_out('ES'), m_out('ES'))
 rc_b, out_b = run('--decide', m_out('NQ'), m_out('ES'), m_out('RTY'))
 n_shown = len(K.reads(LEDGER))
 stray = os.path.join(WORK, 'stray.json')
@@ -1640,7 +1651,7 @@ rc_f, out_f = run(FOLD['GC'], '--prices', 'GC', '--out',
                   os.path.join(WORK, 'again.json'))
 rc_g, out_g = run(FOLD['NQ'], '--market', 'NQ', '--out',
                   os.path.join(WORK, 'no', 'such', 'w.json'))
-led = jload(LEDGER)['reads']
+led = K.reads(LEDGER)
 decided = jload(o_dec)
 db = {d['rule']: d for d in decided['beats']}
 t('F15a: the decision is shown first and made once with --final, on the '
@@ -1650,17 +1661,19 @@ t('F15a: the decision is shown first and made once with --final, on the '
   rc_a == 2 and 'needs the three market reports' in out_a and
   'RTY is not given' in out_a and
   rc_a2 == 2 and 'one of them is given twice' in out_a2 and
+  rc_a3 == 2 and 'RTY is not given' in out_a3 and
   rc_b == 0 and 'would be made on: NQ, ES, RTY.' in out_b and
   n_shown == 9 and
   rc_c == 2 and 'the ledger has no read of YM' in out_c and
   rc_d == 0 and 'THE DECISION' in out_d and
-  'decision recorded (10 entries' in out_d and
+  'decision recorded (14 entries' in out_d and
   rc_e2 == 2 and 'decision has been made' in out_e2 and
   rc_f == 2 and 'no market is read after it' in out_f and
   rc_g == 2 and 'cannot be written' in out_g and
   [x['part'] for x in led] == ['prices'] * 6 + ['market'] * 3 + ['decide']
   and [x['market'] for x in led[:9]] == list(K.OTHERS) + ['NQ', 'ES',
                                                           'RTY'] and
+  jload(LEDGER)['reads'] == OTHER_WAVES + led and
   all(x['version'] == K.W44_VERSION for x in led) and
   led[6]['n'] == 1074712 and led[9]['passed'] == decided['passed'])
 t('F15b: the decision made from the three reports: the planted rule '
@@ -1680,6 +1693,8 @@ t('F15b: the decision made from the three reports: the planted rule '
 # ---------------------------------------------------------------------
 txt = K.text(nq)
 txt_dec = K.text(decided)
+lines_dec = txt_dec.split('\n')
+lines10 = K.text(dec).split('\n')               # one passes, six do not
 home_after = open(HOME_LEDGER, 'rb').read() \
     if os.path.exists(HOME_LEDGER) else None
 t('F16: the texts say what the numbers are and that nothing was traded; '
@@ -1690,7 +1705,13 @@ t('F16: the texts say what the numbers are and that nothing was traded; '
   'No order was placed.' in txt and
   'THE DECISION' in txt_dec and 'ABOVE LUCK' in txt_dec and
   'PASSED: ' in txt_dec and decided['passed'][0] in txt_dec and
-  '   PASSED' in txt_dec and
+  all(any(ln.endswith('   %s   PASSED' % d['rule']) for ln in lines_dec)
+      == d['passes'] for d in decided['beats'][:30]) and
+  sum(1 for ln in lines_dec if ln.endswith('   PASSED')) ==
+  sum(1 for d in decided['beats'][:30] if d['passes']) > 0 and
+  [any(ln.endswith('   %s   PASSED' % r) for ln in lines10)
+   for r in R10[:7]] == [True] + [False] * 6 and
+  sum(1 for ln in lines10 if ln.endswith(R10[1])) == 1 and
   'No order was placed.' in txt_dec and
   'The rules NQ\'s report names, on ES\'s own bars' in K.text(es) and
   'Prices only: no rule was computed' in K.text(pj) and
