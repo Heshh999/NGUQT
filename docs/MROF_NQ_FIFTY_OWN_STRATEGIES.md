@@ -23,6 +23,11 @@ Six of its lines are left out there because their data cannot be had
 and its odds are about half of those below, after batch one passed
 none.
 
+**Added on 2026-12-04, after both decisions.** Both batches have been
+judged, each once: none of the forty-four lines that could be tested
+passes, and all are dropped. The six left out stay untested. The lines
+below are left as they were written.
+
 ---
 
 ## 0. Read this first
