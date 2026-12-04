@@ -254,7 +254,9 @@ t('F2c: a rule\'s name gives the rule back; a name that is no rule of '
                 'night.NH+r1.NL@0930-1000:L', 'firstHalf+r1.NL@0930-1000:L',
                 'r1.NL+notMon@0930-1000:L', 'r1.A.B@0930-1000:L',
                 'r1.NL+r5.NL+r20.NL@0930-1000:L', 'r1.A@930-1000:L',
-                ' r1.A@0930-1000:L', 'r1.A@0930-1000:L ')))
+                ' r1.A@0930-1000:L', 'r1.A@0930-1000:L ',
+                'r1.NL+r5.A@0930-1000:L', 'notMon+r1.A@0930-1000:L',
+                'r1.A+r5.NL@0930-1000:L', 'notMon+notTue@0930-1000:L')))
 
 # ---------------------------------------------------------------------
 # F3: the states
@@ -312,19 +314,24 @@ WS = wd(D(2021, 1, 4), ND)
 PRE = wd(D(2020, 11, 2), 45)[:40]                # file dates before the bars
 FILE_DAYS = PRE + WS
 I0 = 66
+FLAT = 30                                        # a day without a range
 
 
 def world(cut=None):
-    """(bars, rets, s, iv, yl, sig). bars[i][minute] = (close, volume).
+    """(bars, rets, s, iv, yl, sig). bars[i][minute] = (close, volume),
+    every minute from 18:00 of the evening before to 16:09.
     cut: a clock minute of day I0; everything not yet known then is
     changed."""
     rng = random.Random(11)
     bars, px = [], 5000.0
     for i in range(ND):
         day = {}
-        for mm in range(-360, 960):
+        for mm in range(-360, 970):
             px = max(100.0, px + rng.gauss(0, 2.0))
             day[mm] = (round(px, 2), rng.randrange(50, 900))
+        if i == FLAT:
+            for mm in range(570, 960):
+                day[mm] = (day[569][0], day[mm][1])
         bars.append(day)
     rets = [None] + [rng.gauss(0.0005, 0.01) for _ in range(ND - 1)]
     s = [0.008 + 0.004 * rng.random() for _ in range(ND)]
@@ -375,6 +382,10 @@ W0 = world()
 bars0, rets0, s0, iv0, yl0, sig0 = W0
 rd0, ctx0 = ctx_from(bars0, rets0, s0, sig0)
 Q0 = K.quantities(ctx0, rd0, iv0, yl0)
+LV = [1.0]
+for k_ in range(1, ND):
+    LV.append(LV[-1] * (1.0 + rets0[k_]))
+_scan = {}
 
 
 def Pe(i, T):
@@ -382,77 +393,30 @@ def Pe(i, T):
     return bars0[i][T - 1][0]
 
 
-def lv(i):
-    x = 1.0
-    for k in range(1, i + 1):
-        x *= 1.0 + rets0[k]
-    return x
-
-
 def scan_e(i, T):
-    v = [bars0[i][mm] for mm in range(570, T)]
-    return (max(c for c, _v in v), min(c for c, _v in v),
-            float(sum(w for _c, w in v)))
+    """(H, Lo, V) to T: the bars that start from 09:30 to T - 1."""
+    if (i, T) not in _scan:
+        v = [bars0[i][mm] for mm in range(570, T)]
+        _scan[(i, T)] = (max(c for c, _v in v), min(c for c, _v in v),
+                         float(sum(w for _c, w in v)))
+    return _scan[(i, T)]
 
 
 def mean20_before(seq, k):
-    return sum(seq[k - 20:k]) / 20.0
+    return sum(seq[k - 20:k]) / 20.0 if k >= 20 else None
+
+
+def days_apart(a, b):
+    return (_dt.datetime.strptime(b, '%Y%m%d') -
+            _dt.datetime.strptime(a, '%Y%m%d')).days
 
 
 def expect(nm, i):
-    j = i - 1
-    d1 = WS[j]
-    fk = FILE_DAYS.index(d1)
-    own = [v for _d, v in iv0['VXNCLS']]
-    yv = [v for _d, v in yl0]
-    if nm == 'r1':
-        return rets0[j]
-    if nm in ('r5', 'r20', 'r60'):
-        k = int(nm[1:])
-        return lv(j) / lv(j - k) - 1.0 if j - k >= 0 else None
-    if nm == 'dd':
-        return lv(j) / max(lv(u) for u in range(j - 19, j + 1)) - 1.0
-    if nm == 'absr':
-        return abs(rets0[j]) / s0[j]
+    """Quantity nm on day i from the registration's words, or None
+    where it does not exist."""
+    j, T = i - 1, K.KNOWN[nm]
     if nm == 's':
         return s0[i]
-    if nm == 'day1':
-        return Pe(j, 960) / Pe(j, 570) - 1.0
-    if nm == 'first1':
-        return Pe(j, 630) / Pe(j, 570) - 1.0
-    if nm == 'last1':
-        return Pe(j, 960) / Pe(j, 900) - 1.0
-    if nm == 'rng1':
-        hi, lo, _v = scan_e(j, 960)
-        return (hi - lo) / Pe(j, 570)
-    if nm == 'loc1':
-        hi, lo, _v = scan_e(j, 960)
-        return (Pe(j, 960) - lo) / (hi - lo)
-    if nm == 'vol1':
-        vs = [scan_e(u, 960)[2] for u in range(ND)]
-        return vs[j] / mean20_before(vs, j)
-    if nm == 'night1':
-        return Pe(j, 565) / Pe(j - 1, 960) - 1.0
-    if nm == 'mtd':
-        k = max(u for u in range(j) if WS[u][:6] < WS[j][:6])
-        return lv(j) / lv(k) - 1.0
-    if nm == 'iv':
-        return own[fk]
-    if nm == 'div':
-        return math.log(own[fk] / own[fk - 1])
-    if nm == 'ivt':
-        return own[fk] / mean20_before(own, fk)
-    if nm == 'ivr':
-        return own[fk] / s0[i]
-    if nm == 'ivx':
-        return own[fk] / ((iv0['VXNCLS'][fk][1] + iv0['VIXCLS'][fk][1] +
-                           iv0['RVXCLS'][fk][1]) / 3.0)
-    if nm[0] == 'o' and nm[1:] in K.OTHERS:
-        return sig0[nm[1:]][j]['ret']
-    if nm == 'after':
-        return Pe(i, EVE) / Pe(j, 960) - 1.0
-    if nm == 'night':
-        return Pe(i, 565) / Pe(j, 960) - 1.0
     if nm == 'part1':
         return Pe(i, 180) / Pe(i, EVE) - 1.0
     if nm == 'part2':
@@ -462,37 +426,91 @@ def expect(nm, i):
     if nm == 'nrng':
         v = [bars0[i][mm][0] for mm in range(-360, 565)]
         return (max(v) - min(v)) / Pe(i, 565)
-    if nm[0] == 'n' and nm[1:] in K.OTHERS:
+    if T >= 570 and nm[0] == 'm':
+        return Pe(i, T) / Pe(i, 570) - 1.0
+    if T >= 570 and nm[0] == 'h':
+        return Pe(i, T) / Pe(i, T - 60) - 1.0
+    if T >= 570 and nm[0] in 'gkw':
+        hi, lo, v = scan_e(i, T)
+        if nm[0] == 'g':
+            return (hi - lo) / Pe(i, 570)
+        if nm[0] == 'k':
+            return (Pe(i, T) - lo) / (hi - lo) if hi > lo else None
+        mean = mean20_before([scan_e(u, T)[2] for u in range(ND)], i)
+        return v / mean if mean else None
+    if j < 0:
+        return None                   # everything below needs t-1
+    if T >= 570:                      # c: against the close before
+        return Pe(i, T) / Pe(j, 960) - 1.0
+    d1 = WS[j]
+    fk = FILE_DAYS.index(d1)
+    fresh = days_apart(FILE_DAYS[fk - 1], d1) <= 5
+    own = [v for _d, v in iv0['VXNCLS']]
+    yv = [v for _d, v in yl0]
+    if nm == 'r1':
+        return rets0[j]
+    if nm in ('r5', 'r20', 'r60'):
+        k = int(nm[1:])
+        return LV[j] / LV[j - k] - 1.0 if j - k >= 0 else None
+    if nm == 'dd':
+        return LV[j] / max(LV[j - 19:j + 1]) - 1.0 if j >= 19 else None
+    if nm == 'absr':
+        return abs(rets0[j]) / s0[j] if rets0[j] is not None else None
+    if nm == 'day1':
+        return Pe(j, 960) / Pe(j, 570) - 1.0
+    if nm == 'first1':
+        return Pe(j, 630) / Pe(j, 570) - 1.0
+    if nm == 'last1':
+        return Pe(j, 960) / Pe(j, 900) - 1.0
+    if nm in ('rng1', 'loc1'):
+        hi, lo, _v = scan_e(j, 960)
+        if nm == 'rng1':
+            return (hi - lo) / Pe(j, 570)
+        return (Pe(j, 960) - lo) / (hi - lo) if hi > lo else None
+    if nm == 'vol1':
+        mean = mean20_before([scan_e(u, 960)[2] for u in range(ND)], j)
+        return scan_e(j, 960)[2] / mean if mean else None
+    if nm == 'night1':
+        return Pe(j, 565) / Pe(j - 1, 960) - 1.0 if j >= 1 else None
+    if nm == 'mtd':
+        before = [u for u in range(j) if WS[u][:6] < WS[j][:6]]
+        return LV[j] / LV[before[-1]] - 1.0 if before else None
+    if nm == 'iv':
+        return own[fk]
+    if nm == 'div':
+        return math.log(own[fk] / own[fk - 1]) if fresh else None
+    if nm == 'ivt':
+        return own[fk] / mean20_before(own, fk)
+    if nm == 'ivr':
+        return own[fk] / s0[i]
+    if nm == 'ivx':
+        return own[fk] / ((iv0['VXNCLS'][fk][1] + iv0['VIXCLS'][fk][1] +
+                           iv0['RVXCLS'][fk][1]) / 3.0)
+    if nm[0] == 'o':
+        return sig0[nm[1:]][j]['ret']
+    if nm == 'after':
+        return Pe(i, EVE) / Pe(j, 960) - 1.0
+    if nm == 'night':
+        return Pe(i, 565) / Pe(j, 960) - 1.0
+    if nm[0] == 'n':
         return sig0[nm[1:]][i]['night']
     if nm == 'dy1':
-        return yv[fk] - yv[fk - 1]
-    if nm == 'ytr':
-        return yv[fk] - mean20_before(yv, fk)
-    T = K.KNOWN[nm]
-    if nm[0] == 'm':
-        return Pe(i, T) / Pe(i, 570) - 1.0
-    if nm[0] == 'h':
-        return Pe(i, T) / Pe(i, T - 60) - 1.0
-    if nm[0] == 'c':
-        return Pe(i, T) / Pe(j, 960) - 1.0
-    hi, lo, v = scan_e(i, T)
-    if nm[0] == 'g':
-        return (hi - lo) / Pe(i, 570)
-    if nm[0] == 'k':
-        return (Pe(i, T) - lo) / (hi - lo)
-    ws = [scan_e(u, T)[2] for u in range(ND)]
-    return v / mean20_before(ws, i)
+        return yv[fk] - yv[fk - 1] if fresh else None
+    assert nm == 'ytr', nm
+    return yv[fk] - mean20_before(yv, fk)
 
 
-bad4 = [(nm, i) for nm in names for i in (I0, ND - 1, 62)
+bad4 = [(nm, i) for nm in names for i in range(ND)
         if not near(Q0[nm][i], expect(nm, i), 1e-9)]
 t('F4a: each of the 67 quantities is what the registration says, worked '
-  'out apart on a hand-built world, on three days',
-  not bad4 and all(Q0[nm][I0] is not None for nm in names))
+  'out apart on a hand-built world, on every one of its 70 days',
+  not bad4 and all(Q0[nm][I0] is not None for nm in names) and
+  sum(1 for nm in names for v in Q0[nm] if v is not None) > 4000)
 day0 = [nm for nm in names if Q0[nm][0] is not None]
 t('F4b: on the first day only what needs no day before exists; a return '
-  'over more days than the files hold, a mean of fewer than twenty and a '
-  'month before the first one do not exist',
+  'over more days than the files hold, a mean of fewer than twenty, a '
+  'month before the first one and a change from a value more than five '
+  'days old do not exist; a day without a range has no place in it',
   set(day0) == {'s', 'part1', 'part2', 'pre', 'nrng'} |
   {nm for nm in names if nm[0] in 'mhgk' and K.KNOWN[nm] >= 570} and
   Q0['r5'][5] is None and Q0['r5'][6] is not None and
@@ -502,7 +520,57 @@ t('F4b: on the first day only what needs no day before exists; a return '
   Q0['w1200'][19] is None and Q0['w1200'][20] is not None and
   Q0['mtd'][WS.index('20210201')] is None and
   Q0['mtd'][WS.index('20210202')] is not None and
-  Q0['c1000'][0] is None and Q0['night'][0] is None)
+  Q0['c1000'][0] is None and Q0['night'][0] is None and
+  Q0['r1'][1] is None and Q0['absr'][1] is None and
+  Q0['div'][1] is None and Q0['dy1'][1] is None and
+  Q0['div'][2] is not None and Q0['dy1'][2] is not None and
+  Q0['iv'][1] is not None and Q0['ytr'][1] is not None and
+  all(Q0[nm][FLAT] is None for nm in ('k1030', 'k1200', 'k1400')) and
+  Q0['loc1'][FLAT + 1] is None and Q0['rng1'][FLAT + 1] == 0.0 and
+  Q0['g1400'][FLAT] == 0.0 and Q0['m1500'][FLAT] == 0.0)
+
+# ---------------------------------------------------------------------
+# F4c: the calendar, and a condition of two states
+# ---------------------------------------------------------------------
+ctx0.events = {'FOMC': {WS[10]}, 'CPI': {WS[11], '20991231'},
+               'NFP': {WS[12]}, 'GDP': {WS[13]}}
+cal0 = K.calendar(ctx0)
+ctx0.events = {}
+
+
+def days_of(m):
+    return [WS[i] for i in range(ND) if m >> i & 1]
+
+
+def weekday_of(d):
+    return _dt.datetime.strptime(d, '%Y%m%d').weekday()
+
+
+bm = K.Board.__new__(K.Board)
+bm.n = 6
+bm.st = {'r1': {'A': 0b1001111, 'B': 0b110000, 'NL': 0b011110,
+                'NH': 0b111001},
+         'night': {'A': 0b010101, 'B': 0b101010, 'NL': 0b110111,
+                   'NH': 0b011011}}
+bm.cal = {'notMon': 0b101111, 'firstHalf': 0b000111}
+t('F4c: the calendar: each weekday\'s "not", the days of a Fed decision, '
+  'CPI or payrolls and of nothing else, the 1st to the 15th and the 16th '
+  'on; a condition holds on the days all its states hold, and on no day '
+  'beyond the market\'s own',
+  set(cal0) == set(K.CAL) and
+  all(days_of(cal0[K.CAL[k]]) == [d for d in WS if weekday_of(d) != k]
+      for k in range(5)) and
+  days_of(cal0['notEvent']) == [d for d in WS if d not in WS[10:13]] and
+  days_of(cal0['firstHalf']) == [d for d in WS if int(d[6:]) <= 15] and
+  days_of(cal0['secondHalf']) == [d for d in WS if int(d[6:]) >= 16] and
+  '20210115' in WS and '20210216' in WS and
+  all(m >> ND == 0 for m in cal0.values()) and
+  bm.mask((('r1', 'A'),)) == 0b001111 and
+  bm.mask((('notMon', ''),)) == 0b101111 and
+  bm.mask((('r1', 'NL'), ('night', 'NH'))) == 0b011010 and
+  bm.mask((('r1', 'NH'), ('night', 'NL'))) == 0b110001 and
+  bm.mask((('notMon', ''), ('night', 'NL'))) == 0b100111 and
+  bm.mask((('firstHalf', ''),)) == 0b000111)
 
 # ---------------------------------------------------------------------
 # F5: nothing is used before it is known
@@ -541,7 +609,7 @@ def board_on(ctx):
 
 s6 = wd(D(2020, 12, 28), 6)                      # two halves
 r6 = Rd()
-px6 = {0: (100.0, 101.0), 1: (200.0, 198.0), 2: (100.0, 100.5),
+px6 = {0: (100.0, 101.0), 1: (200.0, 198.0), 2: (100.0, 101.5),
        3: (100.0, 99.0), 4: (400.0, 404.0), 5: (100.0, 100.0)}
 for i_, (a_, b_) in px6.items():
     r6.put(s6[i_], 599, a_).put(s6[i_], 659, b_)
@@ -567,12 +635,18 @@ t('F6a: x is the stretch\'s return with the side, less the round trip '
   xl6[1] == K.keep((g6[1] - 0.5 / 200.0) / 0.02 - bh1) and
   xs6[1] == K.keep((-g6[1] - 0.5 / 200.0) / 0.02 + bh1) and
   xl6[4] == K.keep((g6[4] - 0.5 / 400.0) / 0.02 - bh2) and
+  xs6[4] == K.keep((-g6[4] - 0.5 / 400.0) / 0.02 + bh2) and
   xd6[0] == K.keep((g6[0] - 2 * 0.5 / 100.0) / 0.01 - bh1) and
-  xl6[0] > 0 > xs6[0] and xl6[0] != -xs6[0])
+  b6.outcome(st6, -1, 2)[4] ==
+  K.keep((-g6[4] - 2 * 0.5 / 400.0) / 0.02 + bh2) and
+  near(bh1, 0.25) and near(bh2, 0.5) and
+  (xl6[0], xs6[0], xl6[4], xs6[4]) == (64, -320, -16, -16) and
+  xl6 is b6.outcome(st6, 1) and xd6 is not xl6)
 t('F6b: x is kept in 256ths, the nearest with a half going up, and held '
   'within 4,095 of them',
   K.keep(0.0) == 0 and K.keep(1.0) == 256 and K.keep(-1.0) == -256 and
   K.keep(1.5 / 256) == 2 and K.keep(-1.5 / 256) == -1 and
+  K.keep(2.5 / 256) == 3 and K.keep(-2.5 / 256) == -2 and
   K.keep(2.49 / 256) == 2 and K.keep(-2.51 / 256) == -3 and
   K.keep(100.0) == 4095 and K.keep(-100.0) == -4095 and
   K.keep(4095.4 / 256) == 4095)
@@ -697,11 +771,22 @@ def world():
     return masks, [list(range(12)) for _ in planes], planes, n
 
 
+def gives_up(k):
+    if k > 150:
+        raise RuntimeError('a worker gave up')
+    return K._pool_rot(k)
+
+
 if __name__ == '__main__':
     K.N_ROT = 24
     if sys.argv[3] == 'broken':
         K._pool_rot = lambda k: None      # cannot be sent to a worker
-    print(json.dumps(K.luck_bests(*world(), workers=int(sys.argv[2]))))
+    if sys.argv[3] == 'half':
+        K._pool_rot = gives_up            # the first rotations only
+    seen = []
+    out = K.luck_bests(*world(), progress=seen.append,
+                       workers=int(sys.argv[2]))
+    print(json.dumps([out, seen]))
 ''')
 
 
@@ -717,13 +802,17 @@ def driver(workers, mode='whole'):
 alone7, err1 = driver(1)
 shared7, err3 = driver(3)
 broken7, errb = driver(2, 'broken')
+half7, errh = driver(2, 'half')
 t('F7e: shared among three processes the rotations give what one process '
-  'gives, in the same order; when the workers cannot be used the rest is '
-  'done in one process and says so; by default half the processors '
-  'work, eight at most',
-  alone7 is not None and len(alone7) == 24 and alone7 == shared7 == broken7
-  and len({b for b, _c in alone7}) > 12 and
+  'gives, in the same order; when the workers cannot be used, or stop '
+  'half way, the rest is done in one process and says so, each rotation '
+  'once; by default half the processors work, eight at most',
+  alone7 is not None and len(alone7[0]) == 24 and
+  alone7 == shared7 == broken7 == half7 and
+  alone7[1] == list(range(24)) and
+  len({b for b, _c in alone7[0]}) > 12 and
   err1 == '' and err3 == '' and 'going on in one process' in errb and
+  'a worker gave up' in errh and 'going on in one process' in errh and
   [K.default_workers(c) for c in (None, 1, 2, 3, 4, 8, 12, 16, 64)] ==
   [1, 1, 1, 1, 2, 4, 6, 8, 8])
 
@@ -755,9 +844,8 @@ rng8 = random.Random(8)
 C8 = [((nm, 'A'),) for nm in ('r1', 'r5', 'night', 'm1200', 'h1400')] + \
      [(('notMon', ''),)]
 ST8 = ((570, 600), (720, 750), (840, 900), (EVE, 570))
-M8 = {c: sum(1 << i for i in range(320)
-             if rng8.random() < (0.3 if c[0][0] == 'r5' else 0.6))
-      for c in C8}                               # r5.A: too few trades
+M8 = {c: sum(1 << i for i in range(320) if rng8.random() < 0.6)
+      for c in C8}
 O8 = {}
 for st_ in ST8:
     xl = [None if rng8.random() < 0.05 else int(rng8.gauss(0, 200))
@@ -770,7 +858,9 @@ for st_ in ST8:
     O8[(st_, -1, 1)] = [None if x is None else -x - 4 for x in xl]
     O8[(st_, 1, 2)] = [None if x is None else x - 2 for x in xl]
     O8[(st_, -1, 2)] = [None if x is None else -x - 6 for x in xl]
-fb8 = FakeBoard(SES8, M8, O8)
+M8[C8[1]] = sum(1 << i for i in [                # r5.A: exactly 150 trades
+    i for i in range(320) if O8[((570, 600), 1, 1)][i] is not None][:150])
+fb8 = FakeBoard(SES8, M8, O8)                    # from 09:30, fewer after
 save8 = (K.conditions, K.STRETCHES, K.MIN_TRADES, K.N_ROT, K.BEAT, K.YEARS,
          K.YEARS_UP)
 K.conditions = lambda: list(C8)
@@ -797,6 +887,9 @@ bests8 = [max(t8(c, st_, sd, K.offset(j, 320)) for c, st_ in elig8
 lvl8 = sorted(bests8, reverse=True)[2]
 obs8 = sorted(((t8(c, st_, sd), K.rule_id(c, st_, sd)) for c, st_ in elig8
                for sd in (1, -1)), reverse=True)
+luck8 = [[sum(1 for c, st_ in elig8 for sd in (1, -1)
+              if t8(c, st_, sd, K.offset(j, 320)) > thr)
+          for thr in K.CENSUS] for j in range(40)]
 t('F8a: finding counts the rules a condition may be used for and the '
   'eligible among them, makes every rotation over the eligible rules '
   'only, and sets the level at the 3rd best of luck when fewer than 3 '
@@ -804,6 +897,8 @@ t('F8a: finding counts the rules a condition may be used for and the '
   f8['menu'] == dict(quantities=67, conditions=6, rules=2 * len(allow8),
                      eligible=2 * len(elig8)) and
   len(allow8) == 6 + 4 + 5 + 3 and 0 < len(elig8) < len(allow8) and
+  (C8[1], (570, 600)) in elig8 and
+  [st_ for c, st_ in elig8 if c == C8[1]] == [(570, 600)] and
   seen8 == list(range(40)) and f8['luck']['rotations'] == 40 and
   f8['luck']['offsets'] == [K.offset(j, 320) for j in range(40)] and
   all(near(a, b, 1e-5) for a, b in zip(f8['luck']['bests'], bests8)) and
@@ -820,8 +915,11 @@ t('F8b: the rules above the level are named, the planted one first, and '
   [c['t'] for c in f8['census']] == list(K.CENSUS) and
   [c['rules'] for c in f8['census']] ==
   [sum(1 for tt, _r in obs8 if tt > thr) for thr in K.CENSUS] and
-  f8['census'][0]['luck_max'] >= f8['census'][0]['luck_mean'] >= 0 and
-  f8['census'][0]['rules'] >= 1)
+  [c['luck_max'] for c in f8['census']] ==
+  [max(row[z] for row in luck8) for z in range(len(K.CENSUS))] and
+  all(near(c['luck_mean'], sum(row[z] for row in luck8) / 40.0, 1e-3)
+      for z, c in enumerate(f8['census'])) and
+  f8['census'][0]['luck_max'] > 0 and f8['census'][0]['rules'] >= 1)
 
 
 def runs_mask(rng, n, flip=0.1):
@@ -866,6 +964,22 @@ t('F8c: in 150 made-up worlds with nothing real in them, where the '
   looked_good > 100 and 2 <= through <= 24)
 print('       (nothing real: a t above 2 in %d of %d worlds; a rule above '
       'luck in %d)' % (looked_good, TRIALS, through))
+C8d = (('notMon', ''),)
+K.conditions = lambda: [C8d]
+K.STRETCHES, K.BEAT = ((570, 600),), 1
+xa = [None if i % 9 == 0 else 29 + (i * 37) % 23 for i in range(320)]
+f_all = K.find(FakeBoard(SES8, {C8d: (1 << 320) - 1}, {
+    ((570, 600), 1, 1): xa, ((570, 600), 1, 2): xa,
+    ((570, 600), -1, 1): [None if x is None else -x for x in xa],
+    ((570, 600), -1, 2): [None if x is None else -x for x in xa]}))
+t('F8d: a rule must stand above the level, not at it: one that trades '
+  'every day shows the same under every rotation, so it is luck\'s best '
+  'each time and never above luck',
+  f_all['beats'] == [] and f_all['top'][0]['rule'] == 'notMon@0930-1000:L'
+  and f_all['top'][0]['t'] > 20 and
+  near(f_all['top'][0]['t'], f_all['luck']['level'], 1e-5) and
+  len(set(f_all['luck']['bests'])) == 1 and
+  near(f_all['best_t'], f_all['luck']['level'], 1e-5))
 (K.conditions, K.STRETCHES, K.MIN_TRADES, K.N_ROT, K.BEAT, K.YEARS,
  K.YEARS_UP) = save8
 
@@ -878,12 +992,15 @@ ST9 = (570, 600)
 C9 = (('r1', 'A'),)
 
 
-def board9(year_x, n_trades=None, cost=1):
-    """x for each year (in 256ths), the same on every trade of it."""
+def board9(year_x, n_trades=None, cost=1, skip=None):
+    """x for each year (in 256ths), the same on every trade of it;
+    `skip`: a year without a trade."""
     xs = [year_x.get(d[:4], 3) for d in SES9]
     m = (1 << N9) - 1
     if n_trades is not None:
         m = (1 << n_trades) - 1
+    if skip:
+        m = sum(1 << i for i, d in enumerate(SES9) if d[:4] != skip)
     return FakeBoard(SES9, {C9: m}, {
         (ST9, 1, 1): xs, (ST9, 1, 2): [x - cost for x in xs]})
 
@@ -893,13 +1010,18 @@ d9b = K.detail(board9({'2018': -2, '2023': -1}), C9, ST9, 1)
 d9c = K.detail(board9({'2016': -9, '2026': -9, '2017': -1}), C9, ST9, 1)
 d9h = K.detail(board9({y: -1 for y in ('2016', '2017', '2018', '2019',
                                        '2020')}), C9, ST9, 1)
+d9z = K.detail(board9({y: 0 for y in ('2016', '2017', '2018', '2019',
+                                      '2020')}), C9, ST9, 1)
+d9n = K.detail(board9({}, skip='2019'), C9, ST9, 1)
+d9n2 = K.detail(board9({'2018': -2}, skip='2019'), C9, ST9, 1)
 d9k = K.detail(board9({}, cost=3), C9, ST9, 1)
 d9k4 = K.detail(board9({}, cost=2), C9, ST9, 1)
 n17 = sum(1 for d in SES9 if d[:4] == '2017')
 t('F9: a rule\'s years are the sums of its x by calendar year, eight of '
-  'the nine from 2017 to 2025 needed above zero and 2016 and 2026 not '
-  'counted; its halves are means to 2020 and from 2021; its mean with '
-  'costs doubled; 1,000 trades make it eligible',
+  'the nine from 2017 to 2025 needed above zero, 2016 and 2026 not '
+  'counted and a year without a trade not above zero; its halves are '
+  'means to 2020 and from 2021, each needed above zero and not at it; '
+  'its mean with costs doubled; 1,000 trades make it eligible',
   d9['trades'] == N9 and d9['years_up'] == 8 and d9['years_ok'] and
   d9b['years_up'] == 7 and not d9b['years_ok'] and
   d9c['years_up'] == 8 and d9c['years_ok'] and
@@ -907,6 +1029,10 @@ t('F9: a rule\'s years are the sums of its x by calendar year, eight of '
   list(d9['years']) == [str(y) for y in range(2016, 2027)] and
   d9['halves_ok'] and near(d9['halves']['H2'], 3 / 256.0) and
   not d9h['halves_ok'] and d9h['halves']['H1'] < 0 < d9h['halves']['H2']
+  and not d9z['halves_ok'] and d9z['halves']['H1'] == 0.0 and
+  d9z['years_up'] == 5 and
+  d9n['years_up'] == 8 and d9n['years_ok'] and '2019' not in d9n['years']
+  and d9n2['years_up'] == 7 and not d9n2['years_ok']
   and d9['doubled_ok'] and near(d9['mean_costs_doubled'], d9['mean'] -
                                1 / 256.0) and
   not d9k['doubled_ok'] and d9k4['doubled_ok'] and
@@ -1138,6 +1264,15 @@ def market_args(mk, *more, **kw):
 # F11: the prices of the other markets
 # ---------------------------------------------------------------------
 rc_early, out_early = run(*market_args('NQ'))
+rc_lw, out_lw = said_by(lambda: K.main(
+    [FOLD['GC'], '--prices', 'GC', '--out', os.path.join(WORK, 'lw.json')],
+    ledger=os.path.join(WORK, 'no', 'such', 'ledger.json')))
+bad_ledger = os.path.join(WORK, 'bad_ledger.json')
+with open(bad_ledger, 'w') as fh_:
+    fh_.write('not a ledger')
+rc_lb, out_lb = said_by(lambda: K.main(
+    [FOLD['GC'], '--prices', 'GC', '--out', os.path.join(WORK, 'lb.json')],
+    ledger=bad_ledger))
 rc_p, out_p = {}, {}
 for mk_ in K.OTHERS:
     rc_p[mk_], out_p[mk_] = run(FOLD[mk_], '--prices', mk_, '--out',
@@ -1162,9 +1297,16 @@ recj = next(r for r in pj['days'] if r['d'] == dj)
 t('F11: the six other markets\' prices are read once each and recorded: '
   'a night from 16:00 of the day before to 09:25 and a daily return, from '
   'the bars themselves; no rule is computed; a market read before them '
-  'reads nothing; a stock index is no prices read here',
+  'reads nothing; a stock index is no prices read here; nothing is read '
+  'when the ledger cannot be written or cannot be read',
   rc_early == 2 and 'no read of the prices of 6E, 6J, GC, HG, CL, BTC' in
-  out_early and all(rc_p[mk_] == 0 for mk_ in K.OTHERS) and
+  out_early and
+  rc_lw == 2 and 'cannot be written: a read must be on record' in out_lw
+  and rc_lb == 2 and 'cannot be read' in out_lb and
+  not os.path.exists(os.path.join(WORK, 'lw.json')) and
+  not os.path.exists(os.path.join(WORK, 'lb.json')) and
+  not os.path.exists(os.path.join(WORK, 'no')) and
+  all(rc_p[mk_] == 0 for mk_ in K.OTHERS) and
   'read recorded (6 entries' in out_p['BTC'] and
   'no rule was computed' in out_p['BTC'] and
   rc_p2 == 2 and 'REFUSED: this wave has read the prices of GC' in out_p2
@@ -1187,42 +1329,46 @@ rc_wx, out_wx = run(*market_args('NQ', workers='many'))
 rc_n, out_n = run(*market_args('NQ'))
 rc_n2, out_n2 = run(*market_args('NQ'))
 nq = jload(m_out('NQ'))
-rdn, _chk = W25.read(FOLD['NQ'], 'NQ')
-dn, on, chn = S.build(rdn)
-voln = L27.daily_vol(chn)
-pxn = K40.Prices(rdn)
-cn = chn[0]['contract']
-sesn = [r['session'] for r in chn]
 
 
-def Pn(session, T):
-    return pxn.at(cn, session, T)
+def apart(folder, mk, rt):
+    """The planted rule on a market's own bars, worked out apart: long
+    from 13:00 to 14:00 on the full days whose morning is above the
+    median of its last 40. -> (trading days, trades, mean x, t)."""
+    rd, _chk = W25.read(folder, mk)
+    _d, _o, ch = S.build(rd)
+    vol = L27.daily_vol(ch)
+    px = K40.Prices(rd)
+    con = ch[0]['contract']
+    ses = [r['session'] for r in ch]
+
+    def P(d, T):
+        return px.at(con, d, T)
+    days, hist = [], []
+    for d in ses:
+        if not (P(d, 780) and P(d, 570)):
+            continue
+        v = P(d, 780) / P(d, 570) - 1.0
+        if len(hist) >= 40 and sum(1 for u in hist[-40:] if v > u) >= 21 \
+                and P(d, 960) and vol.get(d):
+            days.append(d)
+        hist.append(v)
+    bench = {}
+    for h in ('H1', 'H2'):
+        vv = [(P(d, 840) / P(d, 780) - 1.0) / vol[d] for d in ses
+              if S.half_of(d) == h and vol.get(d) and P(d, 780) and
+              P(d, 840)]
+        bench[h] = sum(vv) / len(vv)
+    xs = [K.keep((P(d, 840) / P(d, 780) - 1.0 - rt / P(d, 780)) / vol[d] -
+                 bench[S.half_of(d)]) for d in days]
+    return (len(ch), len(xs), sum(xs) / 256.0 / len(xs),
+            K.t_of(len(xs), sum(xs), sum(x * x for x in xs)))
 
 
 PLANT = 'm1300.A@1300-1400:L'
 beats_n = {d['rule']: d for d in nq['beats']}
 pl = beats_n.get(PLANT, {})
-m13 = [Pn(d, 780) / Pn(d, 570) - 1.0 if Pn(d, 780) and Pn(d, 570) else None
-       for d in sesn]
-full_n = [bool(Pn(d, 960)) for d in sesn]
-trade_days, hist_ = [], []
-for i_, d_ in enumerate(sesn):
-    v_ = m13[i_]
-    if v_ is None:
-        continue
-    if len(hist_) >= 40 and sum(1 for u in hist_[-40:] if v_ > u) >= 21 \
-            and full_n[i_] and voln.get(d_):
-        trade_days.append(i_)
-    hist_.append(v_)
-bench_n = {}
-for h_ in ('H1', 'H2'):
-    vv_ = [(Pn(d, 840) / Pn(d, 780) - 1.0) / voln[d] for d in sesn
-           if S.half_of(d) == h_ and voln.get(d) and Pn(d, 780) and
-           Pn(d, 840)]
-    bench_n[h_] = sum(vv_) / len(vv_)
-xs_n = [K.keep((Pn(sesn[i], 840) / Pn(sesn[i], 780) - 1.0 -
-                0.5 / Pn(sesn[i], 780)) / voln[sesn[i]] -
-               bench_n[S.half_of(sesn[i])]) for i in trade_days]
+ap_n = apart(FOLD['NQ'], 'NQ', 0.5)
 t('F12a: NQ is read once, after the prices, and recorded; a confirming '
   'market is not read before it; its report gives the menu, the eligible '
   'rules, every rotation\'s best, the level, the census and the fifty best',
@@ -1237,11 +1383,11 @@ t('F12a: NQ is read once, after the prices, and recorded; a confirming '
   0 < nq['menu']['eligible'] < 1074712 and
   nq['luck']['rotations'] == 6 and len(nq['luck']['bests']) == 6 and
   near(nq['luck']['level'], max(nq['luck']['bests'])) and
-  nq['luck']['offsets'] == [K.offset(j, len(chn)) for j in range(6)] and
+  nq['luck']['offsets'] == [K.offset(j, ap_n[0]) for j in range(6)] and
   len(nq['top']) == 50 and nq['top'][0]['t'] == nq['beats'][0]['t'] and
   near(nq['best_t'], nq['top'][0]['t'], 1e-5) and
   [c['t'] for c in nq['census']] == list(K.CENSUS) and
-  nq['trading_days'] == len(chn) and
+  nq['trading_days'] == ap_n[0] and
   nq['holidays']['unlisted_closed'] == ['20201014'] and
   near(nq['round_trip'], 0.5) and
   all(nq['with_state'][nm] > 60 for nm in ('r1', 'night', 'm1300', 'w1400',
@@ -1251,10 +1397,9 @@ t('F12b: the planted rule stands above luck, and its trades, its mean and '
   'its t are the bars\' own closes worked out apart: long from 13:00 to '
   '14:00 on the full days whose morning is above the median of its last '
   '40',
-  PLANT in beats_n and pl['trades'] == len(trade_days) > 40 and
-  near(pl['mean'], sum(xs_n) / 256.0 / len(xs_n), 1e-9) and
-  near(pl['t'], K.t_of(len(xs_n), sum(xs_n), sum(x * x for x in xs_n)),
-       1e-9) and pl['t'] > nq['luck']['level'] and
+  PLANT in beats_n and pl['trades'] == ap_n[1] > 40 and
+  near(pl['mean'], ap_n[2], 1e-9) and near(pl['t'], ap_n[3], 1e-9) and
+  pl['t'] > nq['luck']['level'] and
   pl['eligible'] and pl['halves_ok'] and pl['doubled_ok'] and
   pl['years_ok'] and 'm1300.B@1300-1400:S' in beats_n and
   all(d['t'] > nq['luck']['level'] - 1e-6 for d in nq['beats']) and
@@ -1265,6 +1410,12 @@ t('F12b: the planted rule stands above luck, and its trades, its mean and '
   all(st_[0] < 840 and st_[1] > 780 for st_ in (
       K.parse_rule(d['rule'])[1] for d in nq['top'][:10])))
 
+print('       (made-up NQ: %d of the rules eligible; luck\'s bests %s; %d '
+      'rules above the level; the planted rule\'s t %.2f)' % (
+          nq['menu']['eligible'],
+          ' '.join('%.2f' % b for b in nq['luck']['bests']),
+          len(nq['beats']), pl.get('t') or 0.0))
+
 # ---------------------------------------------------------------------
 # F13: ES and RTY, the rules NQ's report names
 # ---------------------------------------------------------------------
@@ -1273,15 +1424,41 @@ bad_rules = os.path.join(WORK, 'bad_rules.json')
 with open(bad_rules, 'w') as fh_:
     json.dump(dict(nq, market='ES'), fh_)
 rc_e1, out_e1 = run(*market_args('ES', '--rules', bad_rules))
+with open(bad_rules, 'w') as fh_:
+    json.dump(dict(nq, wave44=K43.W43_VERSION), fh_)
+rc_e3, out_e3 = run(*market_args('ES', '--rules', bad_rules))
 rc_e, out_e = run(*market_args('ES', '--rules', m_out('NQ')))
 rc_r, out_r = run(*market_args('RTY', '--rules', m_out('NQ')))
 es, rty = jload(m_out('ES')), jload(m_out('RTY'))
-want_rules = K.named_rules(nq)
+want_rules = [d['rule'] for d in nq['beats']] + [
+    d['rule'] for d in nq['top'] if d['rule'] not in beats_n]
+ap_e = apart(FOLD['ES'], 'ES', 0.35)
+ap_r = apart(FOLD['RTY'], 'RTY', 0.20)
+EVE_RULE = 'notMon+after.NH@eve-0930:S'
+two13 = K.run_confirm(FOLD['ES'], 'ES', dict(
+    nq, beats=[], top=[dict(rule=EVE_RULE), dict(rule=PLANT)]),
+    FRED, EVF, YF, OUT)
 t('F13: ES and RTY are each read once with NQ\'s report and compute only '
-  'the rules it names, each on the market\'s own bars and index; the '
-  'planted rule is above zero on both',
+  'the rules it names (those above luck, then the rest of the fifty '
+  'best), each on the market\'s own bars, index and costs, as worked out '
+  'apart; the planted rule is above zero on both',
   rc_e0 == 2 and 'give --rules' in out_e0 and
   rc_e1 == 2 and '--rules must be the NQ report' in out_e1 and
+  rc_e3 == 2 and '--rules must be the NQ report' in out_e3 and
+  len(want_rules) >= len(nq['beats']) > 0 and
+  K.named_rules(dict(beats=[dict(rule='a'), dict(rule='b')],
+                     top=[dict(rule='b'), dict(rule='c')])) ==
+  ['a', 'b', 'c'] and
+  list(two13['rules']) == [EVE_RULE, PLANT] and two13['n_rules'] == 2 and
+  two13['rules'][PLANT] == es['rules'][PLANT] and
+  two13['rules'][EVE_RULE]['trades'] > 30 and
+  es['trading_days'] == ap_e[0] and
+  es['rules'][PLANT]['trades'] == ap_e[1] and
+  near(es['rules'][PLANT]['mean'], ap_e[2], 1e-9) and
+  near(es['rules'][PLANT]['t'], ap_e[3], 1e-9) and
+  rty['rules'][PLANT]['trades'] == ap_r[1] and
+  near(rty['rules'][PLANT]['mean'], ap_r[2], 1e-9) and
+  near(rty['rules'][PLANT]['t'], ap_r[3], 1e-9) and
   rc_e == 0 and rc_r == 0 and 'read recorded (9 entries' in out_r and
   list(es['rules']) == want_rules == list(rty['rules']) and
   len(want_rules) == len(set(want_rules)) >= len(nq['beats']) and
@@ -1316,6 +1493,17 @@ with open(os.path.join(w43_p, K.PRICES_FILE % 'btc'), 'w') as fh_:
                    wave43=K43.W43_VERSION), fh_)
 
 
+swap_p = os.path.join(WORK, 'swap_p')
+shutil.copytree(OUT, swap_p)
+shutil.copy(p_out('GC'), os.path.join(swap_p, K.PRICES_FILE % 'hg'))
+with open(os.path.join(swap_p, K.PRICES_FILE % 'cl'), 'w') as fh_:
+    json.dump(dict(jload(p_out('CL')), part='market'), fh_)
+y_edge = write_series(os.path.join(WORK, 'y_edge.csv'), 'DGS10', 7, 2.0,
+                      0.04, last=D(2026, 6, 1), mult=False)
+y_same = write_series(os.path.join(WORK, 'y_same.csv'), 'DGS10', 7, 2.0,
+                      0.04, first=D(2020, 9, 1), mult=False)
+
+
 def es_board(folder=None, iv=FRED, ev=EVF, y=YF, prices=OUT):
     return stopped_with(lambda: K.board_of(folder or FOLD['ES'], 'ES', iv,
                                            ev, y, prices))
@@ -1327,8 +1515,9 @@ K42.MIN_DAYS = 60
 t('F14: the gates are wave forty-two\'s and the files beside are checked '
   'first: a hole unless --gaps-ok, too few days, a listed holiday that is '
   'a full day, a missing index, events or yield file, one that ends '
-  'before 2026-06 or starts after the first trading day, or the prices of '
-  'a market missing or another wave\'s, each stop the read',
+  'before 2026-06-01 or holds nothing before the first trading day, or '
+  'the prices of a market missing, another market\'s, another wave\'s or '
+  'no prices report, each stop the read',
   'no day session between 20201030 and 20201116' in (stopped_with(
       lambda: K.run_prices(f_hole, 'GC')) or '') and
   K.run_prices(f_hole, 'GC', gaps_ok=True)['gaps'] ==
@@ -1341,8 +1530,13 @@ t('F14: the gates are wave forty-two\'s and the files beside are checked '
   'day from 2026-06 on' in (es_board(ev=ev_short) or '') and
   'give --yield' in (es_board(y=None) or '') and
   'does not reach 2026-06' in (es_board(y=y_short) or '') and
-  'starts on 20210104, after the first ES trading day' in (
-      es_board(y=y_late) or '') and
+  K.load_beside(FRED, EVF, y_edge)[2][-1][0] == '20260601' and
+  'starts on 20210104: it holds no value before the first ES trading day '
+  '(20200901)' in (es_board(y=y_late) or '') and
+  'starts on 20200901: it holds no value before the first ES trading day '
+  '(20200901)' in (es_board(y=y_same) or '') and
+  'the prices of HG, CL are needed first' in (
+      es_board(prices=swap_p) or '') and
   'the prices of 6E, 6J, HG, CL, BTC are needed first' in
   (es_board(prices=only_gc) or '') and
   'the prices of BTC are needed first' in (es_board(prices=w43_p) or '') and
@@ -1357,6 +1551,8 @@ t('F14: the gates are wave forty-two\'s and the files beside are checked '
 # ---------------------------------------------------------------------
 o_dec = os.path.join(OUT, 'w44.json')
 rc_a, out_a = run('--decide', m_out('NQ'), m_out('ES'))
+rc_a2, out_a2 = run('--decide', m_out('NQ'), m_out('ES'), m_out('RTY'),
+                    m_out('RTY'), '--final')
 rc_b, out_b = run('--decide', m_out('NQ'), m_out('ES'), m_out('RTY'))
 n_shown = len(K.reads(LEDGER))
 stray = os.path.join(WORK, 'stray.json')
@@ -1379,6 +1575,8 @@ t('F15a: the decision is shown first and made once with --final, on the '
   'read; the ledger holds six prices reads, three market reads, the '
   'decision and what passed',
   rc_a == 2 and 'needs the three market reports' in out_a and
+  'RTY is not given' in out_a and
+  rc_a2 == 2 and 'one of them is given twice' in out_a2 and
   rc_b == 0 and 'would be made on: NQ, ES, RTY.' in out_b and
   n_shown == 9 and
   rc_c == 2 and 'the ledger has no read of YM' in out_c and

@@ -800,9 +800,10 @@ def board_of(path, market, iv_dir, events_path, yield_path, prices_dir,
     share, g = K42.gates(rd, chain, market, gaps_ok)
     if yl[0][0] >= chain[0]['session']:
         raise CX.ContextDataError(
-            'the ten-year yield\'s file starts on %s, after the first %s '
-            'trading day: download it with its whole history (Max). '
-            'Nothing was computed.' % (yl[0][0], market))
+            'the ten-year yield\'s file starts on %s: it holds no value '
+            'before the first %s trading day (%s). Download it with its '
+            'whole history (Max). Nothing was computed.'
+            % (yl[0][0], market, chain[0]['session']))
     rt = W25.market_costs(market)['rt']
     ctx = Ctx(market, chain, L27.daily_vol(chain), K40.Prices(rd), rt,
               events, {mk: rep['days'] for mk, rep in prices.items()})
@@ -1096,8 +1097,9 @@ def _main_decide(argv, ledger, out):
     lack = [mk for mk in MARKETS if mk not in have]
     if lack or len(reps) != len(MARKETS):
         print('STOPPED: the decision needs the three market reports, each '
-              'once; %s is not given. Nothing was decided.'
-              % (', '.join(lack) or 'one of them twice'))
+              'once; %s. Nothing was decided.' % (
+                  '%s is not given' % ', '.join(lack) if lack
+                  else 'one of them is given twice'))
         return 2
     if not final:
         print('The decision would be made on: %s.' % ', '.join(MARKETS))
