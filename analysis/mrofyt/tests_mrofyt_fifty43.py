@@ -240,12 +240,14 @@ y_old = K.read_yield(write_yield(os.path.join(WORK, 'y2.csv'), [
 ych = K.yield_changes(y_ok)
 t('F2b: FRED\'s ten-year file under either first line; a day without a '
   'value is no value; a change is from the value before, dated no more '
-  'than five calendar days earlier; another series or a broken line '
-  'stops the read',
+  'than five calendar days earlier (five is enough, six is not); another '
+  'series or a broken line stops the read',
   y_ok == [('20210104', 0.93), ('20210107', 1.08), ('20210115', 1.10),
            ('20210118', 1.12)] and y_old == [('20210104', 0.93)] and
   [d for d, _c in ych] == ['20210107', '20210118'] and
   near(ych[0][1], 0.15) and near(ych[1][1], 0.02) and
+  [d for d, _c in K.yield_changes([('20210104', 1.0), ('20210109', 1.1),
+                                   ('20210115', 1.3)])] == ['20210109'] and
   'not FRED\'s DGS10' in (stopped_with(lambda: K.read_yield(write_yield(
       os.path.join(WORK, 'y3.csv'), [('2021-01-04', '1')],
       head='observation_date,VIXCLS'))) or '') and
@@ -375,6 +377,19 @@ t('F3: line 27 shorts the two days after a day that fell more than its '
   200 <= sum(1 for c in hist280 if 0.0035 > c) < 225 and
   K.line27(c27) == stretch(-1, 271, 272) + stretch(-1, 301, 303))
 
+s27b = wd(D(2020, 1, 1), 260)
+v27b, y27b = 1.0, []
+for i_, d_ in enumerate(s27b):
+    if 1 <= i_ <= 250:
+        v27b += -1.0 if i_ <= 225 else 1.0     # 225 falls, then 25 rises
+    y27b.append((d_, round(v27b, 6)))
+rets27b = [0.0] * 260
+rets27b[251] = -0.02
+c27b = ctx_of('NQ', s27b, rets=rets27b, yld=y27b, full=[])
+t('F3b: the top tenth is over the last 250 changes: a change greater than '
+  '225 of them is in it, the oldest of the 250 counting',
+  K.line27(c27b) == stretch(-1, 252, 253))
+
 # ---------------------------------------------------------------------
 # F4: line 30, the megacap fortnight
 # ---------------------------------------------------------------------
@@ -463,7 +478,7 @@ s37 = wd(D(2021, 1, 4), 32)
 n37 = [0.001] * len(s37)
 r37 = Rd()
 case37 = {22: 0.0025, 23: 0.0015, 24: -0.003, 25: 0.006, 26: 0.006,
-          27: 0.006, 28: 0.006, 29: 0.006}
+          27: 0.006, 28: 0.006, 29: 0.006, 30: 0.006}
 for i_, x_ in case37.items():
     n37[i_] = x_
     r37.at(s37[i_], 600, 100.0)
@@ -472,16 +487,18 @@ for i_ in (23, 24, 25, 27):
 r37.at(s37[22], 605, 100.0).at(s37[22], 610, 100.1)
 r37.at(s37[26], 905, 100.5)                    # only at 15:05
 r37.at(s37[28], 900, 100.2)                    # first at 15:00
-r37.at(s37[29], 605, 100.3)
+r37.at(s37[29], 605, 100.3).put(s37[29], 700, 100.5)   # and again later
+r37.put(s37[30], 601, 100.4)                   # a rally at 10:01
 sig37 = {'6J': recs(s37, prev={s37[25]: s37[23]}, night=n37)}
 c37 = ctx_of('ES', s37, r37, sig=sig37,
              full=[d for k, d in enumerate(s37) if k != 27])
 t('F8: line 37 shorts from the first five-minute price after 10:00 that '
   'is above 10:00\'s, to 16:00, on a full day after the yen rose by more '
   'than twice its normal night; not after a smaller or a falling night, '
-  'nor when the yen\'s day before is another, nor without such a price',
+  'nor when the yen\'s day before is another, nor without such a price; '
+  'a rally at 10:01 is first seen at 10:05',
   K.line37(c37) == [(C(610, 960), 22, -1), (C(900, 960), 28, -1),
-                    (C(605, 960), 29, -1)])
+                    (C(605, 960), 29, -1), (C(605, 960), 30, -1)])
 
 # ---------------------------------------------------------------------
 # F9: line 38, the volatility echo
@@ -507,11 +524,14 @@ week_of39 = {}
 for w_, fi in enumerate(fri39):
     for i_ in range(max(0, fi - 4), fi + 1):
         week_of39[i_] = w_
+tue65 = fri39[65] - 3                           # no bars on its contract
 for i_, d_ in enumerate(LONG):
+    if i_ == tue65:
+        continue
     r39.put(d_, 569, 100.0)
     wk = _dt.datetime.strptime(d_, '%Y%m%d').weekday()
     if wk == 2:
-        hi = 105.0 if week_of39.get(i_) == 56 else 100.5
+        hi = 105.0 if week_of39.get(i_) in (56, 65) else 100.5
         r39.put(d_, 700, hi).put(d_, 701, 99.5)
     if wk == 4:
         r39.put(d_, 899, 100.0)
@@ -519,14 +539,40 @@ w58, w60, w62 = fri39[58], fri39[60], fri39[62]
 r39.put(LONG[w58], 905, 110.0)                 # Friday after 15:00
 r39.put(LONG[w60 - 1], 959, 106.0)             # Thursday's last bar
 r39.put(LONG[fri39[62] - 2], 569, 80.0)        # Wednesday before 09:30
-c39 = ctx_of('ES', LONG, r39, full=None)
+r39.put(LONG[fri39[63]], 569, 50.0)            # Friday's own 09:30
+r39.put(LONG[fri39[64] - 4], 700, 105.0)       # Monday's high
+c39 = ctx_of('ES', LONG, r39, full=[d for k, d in enumerate(LONG)
+                                   if k != tue65])
 t('F39'.replace('39', '10') + ': line 39 shorts the last hour of a '
   'Friday when the week\'s range to 15:00, over its first 09:30, is in '
   'the top quarter of the last 52; a bar after 15:00 on the Friday or '
-  'before 09:30 is not in the range, the last bar of a day is',
-  len(fri39) > 62 and
+  'before 09:30 is not in the range, the last bar of a day is, and so is '
+  'Monday; the Friday\'s own 09:30 is not the measure; a week with a '
+  'day without bars has no range',
+  len(fri39) > 65 and
+  _dt.datetime.strptime(LONG[tue65], '%Y%m%d').weekday() == 1 and
+  _dt.datetime.strptime(LONG[fri39[64] - 4], '%Y%m%d').weekday() == 0 and
   K.line39(c39) == [(C(900, 960), fri39[56], -1),
-                    (C(900, 960), w60, -1)])
+                    (C(900, 960), w60, -1),
+                    (C(900, 960), fri39[64], -1)])
+
+def quarter_case(n_small):
+    """Fridays 0 to 51 of LONG with W of 0.01 (the first n_small) or
+    0.03; Friday 52 with 0.02."""
+    rq = Rd()
+    for i_, d_ in enumerate(LONG):
+        rq.put(d_, 569, 100.0)
+    for w_, fi in enumerate(fri39[:53]):
+        hi = 101.5 if w_ == 52 else (100.5 if w_ < n_small else 102.5)
+        rq.put(LONG[fi], 700, hi).put(LONG[fi], 701, 99.5)
+        rq.put(LONG[fi], 899, 100.0)
+    return [i for _k, i, _s in K.line39(ctx_of('NQ', LONG, rq, full=None))]
+
+
+q39a, q39b = quarter_case(39), quarter_case(37)
+t('F10b: the top quarter is over the last 52 Fridays: greater than 39 of '
+  'them, the oldest counting, is in it; greater than 37 is not',
+  fri39[52] in q39a and fri39[52] not in q39b)
 
 # ---------------------------------------------------------------------
 # F11: line 40, after the expiry print
@@ -589,6 +635,7 @@ s43 = wd(D(2021, 2, 1), 45, HOL)
 r43 = Rd()
 for i_, d_ in enumerate(s43):
     r43.at(d_, 570, 100.0).at(d_, 690, 100.1).at(d_, 750, 100.1)
+r43.at(s43[21], 690, 100.15)                    # once and a half normal
 r43.at(s43[22], 690, 100.6)                     # a big morning
 r43.at(s43[24], 690, 99.4)                      # a big fall
 i_mar15 = s43.index('20210315')
@@ -599,8 +646,9 @@ c43 = ctx_of('NQ', s43, r43, full=None)
 t('F14: line 43 trades against a morning larger than its normal size, '
   'from London\'s close to 13:00: 11:30, or 12:30 while only the United '
   'States is on summer time',
-  K.line43(c43) == [(C(690, 780), 22, -1), (C(690, 780), 24, 1),
-                    (C(750, 780), i_mar15, -1)] and i_mar29 > i_mar15)
+  K.line43(c43) == [(C(690, 780), 21, -1), (C(690, 780), 22, -1),
+                    (C(690, 780), 24, 1), (C(750, 780), i_mar15, -1)] and
+  i_mar29 > i_mar15 > 24)
 
 # ---------------------------------------------------------------------
 # F15: line 44, the Sunday gap
@@ -635,8 +683,8 @@ rt45b = [0.0] * len(s45)
 rt45b[s45.index('20210106')] = 0.031
 
 
-def c45_with(rty, es_days=s45):
-    return ctx_of('NQ', s45, rets=n45, full=[], sig={
+def c45_with(rty, es_days=s45, days=s45):
+    return ctx_of('NQ', days, rets=n45[:len(days)], full=[], sig={
         'ES': recs(es_days, ret=[es45[s45.index(d)] for d in es_days]),
         'RTY': recs(s45, ret=rty)})
 
@@ -648,7 +696,8 @@ t('F16: line 45 holds NQ over a quarter\'s last three days, from the '
   'a quarter the files do not hold whole',
   K.line45(c45_with(rt45)) == [(DP, i, 1) for i in idx45] and
   K.line45(c45_with(rt45b)) == [] and
-  K.line45(c45_with(rt45, [d for d in s45 if d != '20210326'])) == [])
+  K.line45(c45_with(rt45, [d for d in s45 if d != '20210326'])) == [] and
+  K.line45(c45_with(rt45, days=[d for d in s45 if d <= '20210326'])) == [])
 
 # ---------------------------------------------------------------------
 # F17: line 46, the narrow market
@@ -656,22 +705,32 @@ t('F16: line 45 holds NQ over a quarter\'s last three days, from the '
 s46 = wd(D(2021, 1, 4), 40)
 
 
-def c46(nq_drop, rty_drop):
+def c46(nq_drop, rty_drop, early=None):
     nq = [0.001] * 40
     nq[24] = nq_drop
     rt = [0.001] * 40
     rt[25] = rty_drop
+    if early:
+        rt[5], rt[6] = early, -early / (1.0 + early)
     return ctx_of('NQ', s46, rets=nq, full=[],
                   sig={'RTY': recs(s46, ret=rt)})
 
 
 t('F17: line 46 shorts the five days after RTY closed below each of its '
   '19 days before while the market stood within three in a hundred of '
-  'its 20-day high',
-  K.line46(c46(-0.02, -0.05)) == stretch(-1, 26, 30) and
+  'its 20-day high; a lower close 20 days before does not count, nor '
+  'does a close equal to the lowest; the market\'s 20 days end with t',
+  K.line46(c46(-0.025, -0.05)) == stretch(-1, 26, 30) and
   K.line46(c46(-0.04, -0.05)) == [] and
-  K.line46(c46(-0.02, -0.0005)) == [] and
-  K.line46(c46(-0.02, -0.0025)) == [])
+  K.line46(c46(-0.025, -0.0005)) == [] and
+  K.line46(c46(-0.025, -0.0025)) == [] and
+  K.line46(c46(-0.025, -0.03, early=-0.06)) == stretch(-1, 26, 30) and
+  K.line46(ctx_of('NQ', s46, rets=[0.001] * 40, full=[], sig={
+      'RTY': recs(s46, ret=[0.0] * 40)})) == [] and
+  K.line46(ctx_of('NQ', s46, rets=[0.001] * 5 + [0.10, -0.10 / 1.10] +
+                  [0.001] * 33, full=[], sig={'RTY': recs(s46, ret=[
+                      0.001] * 25 + [-0.05] + [0.001] * 14)})) ==
+  stretch(-1, 26, 30))
 
 # ---------------------------------------------------------------------
 # F18: line 47, after a holiday
@@ -715,7 +774,8 @@ for i_, (r_, c_, v_) in {270: (-0.01, 100.5, 5000.0),
                          280: (0.01, 99.5, 5000.0),
                          290: (-0.01, 99.5, 5000.0),
                          300: (-0.01, 100.5, 5000.0),
-                         310: (-0.01, 100.5, 1000.0)}.items():
+                         310: (-0.01, 100.5, 1000.0),
+                         320: (-0.01, 100.5, 100.0)}.items():
     rets49[i_] = r_
     vv49[i_] = (v_, 100.0)
     r49.at(LONG[i_], 960, c_)
@@ -723,23 +783,27 @@ c49 = ctx_of('ES', LONG, r49, rets=rets49, vv=vv49,
              full=[d for k, d in enumerate(LONG) if k != 301])
 t('F20: line 49 follows a day of top-fifth volume that closed against '
   'its own move and beyond its average price: long the next session '
-  'after such a fall, short after such a rise; not otherwise',
+  'after such a fall, short after such a rise; not otherwise, nor after '
+  'a day of bottom-fifth volume',
   K.line49(c49) == [(C(570, 960), 271, 1), (C(570, 960), 281, -1)])
 
 # ---------------------------------------------------------------------
 # F21: line 50, the night against the day
 # ---------------------------------------------------------------------
-s50 = wd(D(2021, 1, 4), 14)
+s50 = wd(D(2021, 1, 4), 18)
 r50 = Rd()
 pat = {1: (100.2, 100.0), 2: (100.2, 100.0), 3: (100.2, 100.0),
        5: (100.2, 100.0), 6: (100.2, 100.0),
-       8: (99.8, 100.0), 9: (99.8, 100.0), 10: (99.8, 100.0)}
+       8: (99.8, 100.0), 9: (99.8, 100.0), 10: (99.8, 100.0),
+       13: (100.2, 100.2), 14: (100.4, 100.4), 15: (100.6, 100.6),
+       16: (100.6, 100.6)}
 for i_, d_ in enumerate(s50):
     o_, c_ = pat.get(i_, (100.0, 100.0))
     r50.at(d_, 570, o_).at(d_, 960, c_)
 c50 = ctx_of('NQ', s50, r50, full=None)
 t('F21: line 50 shorts the day session after three running in which the '
-  'night rose and the day fell, and is long after three of the opposite',
+  'night rose and the day fell, and is long after three of the opposite; '
+  'nights that rose before flat days are not enough',
   K.line50(c50) == [(C(570, 960), 4, -1), (C(570, 960), 11, 1)])
 
 
@@ -1152,6 +1216,9 @@ f_hol = make(os.path.join(WORK, 'hol', 'ES'), 'ES', 101, 3500.0, 0.6,
 ev_short = write_events(os.path.join(WORK, 'events_short.csv'),
                         {k: [d for d in v if d.year < 2026]
                          for k, v in EVENTS.items()})
+ev_2025 = write_events(os.path.join(WORK, 'events_2025.csv'),
+                       {k: [d.replace(year=2025, month=12) if d.year == 2026
+                            else d for d in v] for k, v in EVENTS.items()})
 ev_nofomc = write_events(os.path.join(WORK, 'events_nofomc.csv'),
                          {k: v for k, v in EVENTS.items() if k != 'FOMC'})
 y_short = write_dgs10(os.path.join(WORK, 'DGS10_short.csv'),
@@ -1192,6 +1259,7 @@ t('F25b: the files beside: without the events file, with one whose CPI '
   'nothing is read; the Fed\'s days are not needed',
   'give --events' in (es_read(ev=None) or '') and
   'holds no CPI, NFP day from 2026-06 on' in (es_read(ev=ev_short) or '')
+  and 'holds no CPI, NFP day from 2026-06 on' in (es_read(ev=ev_2025) or '')
   and 'give --yield' in (es_read(y=None) or '') and
   'does not reach 2026-06' in (es_read(y=y_short) or '') and
   'starts on 20210104, after the first ES trading day' in (
