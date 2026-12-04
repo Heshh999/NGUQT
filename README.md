@@ -41,7 +41,7 @@ Recalculated from Git-tracked files at the current commit:
 |---|---|
 | Tracked files | **988** |
 | Python / C# / Markdown files | 326 / 52 / 238 |
-| Python / C# lines | 123,403 / 28,863 (**152,266** combined) |
+| Python / C# lines | 123,405 / 28,863 (**152,268** combined) |
 | Analysis module directories | **39** |
 | Dedicated test files | **86** (78 Python suites, 8 C# suites) |
 | Findings reports | **52** |
@@ -119,7 +119,7 @@ What defines it:
 - **Results stay out of this repository.** It holds the rules, the tools, the tests and
   the verdicts in words; the reports stay with the operator.
 
-| Tool | Asks | Where it stands (verdicts; manifest Amendments 52 to 87) |
+| Tool | Asks | Where it stands (verdicts; manifest Amendments 52 to 88) |
 |---|---|---|
 | The forecast | how far will the market move today | held on markets it had not seen; on months no range tool had read, the longer version was not better than the plain one (the three past ranges), so the describing tool starts from the plain one |
 | The rules | which way | of fifteen screened, one (weakness at the close) is tracked forward with no orders; the noise-area rule continues only as a narrower claim under the same forward test; the opening-range rule is dropped; twenty-five new rules of the project's own for NQ are fixed exactly and built (wave forty-two), not yet read |
@@ -417,12 +417,12 @@ cd analysis/mrofyt  && for f in tests_*.py; do python3 "$f" | tail -1; done   # 
 cd analysis/godseye && python3 tests_godseye.py                               # 46 checks
 ```
 
-At the current commit those 1221 checks all pass from the repository. The review package
+At the current commit those 1221 checks all pass, both from the repository and from inside
+the unzipped review package
 ([`REVIEW_PACKAGE_MANIFEST_v01_6_7.md`](analysis/mrofyt/REVIEW_PACKAGE_MANIFEST_v01_6_7.md)
-pins every file by SHA-256) is V61, built before the newest suite: its 1186 checks
-pass from inside it, and the next package carries the rest. Four historical suites
-(MGSD, MOFAD, MTF, VTBS) need the canonical 1-minute dataset, which is never committed,
-so they stop at their first real-data check in a fresh clone. Every other Python suite runs, and all pass except one
+pins every file by SHA-256). Four historical suites (MGSD, MOFAD, MTF, VTBS) need the
+canonical 1-minute dataset, which is never committed, so they stop at their first
+real-data check in a fresh clone. Every other Python suite runs, and all pass except one
 known, deliberate check in `tests_nmae_precondition.py` (18/19). That check compares an
 immutable 78-row historical ontology snapshot with the current 99-row registry; it
 correctly reports the difference and exits nonzero. The last full run with the dataset
@@ -477,7 +477,7 @@ capture installation and operation.
   inputs uncomputed, so it cannot fire on real data. A4 runs with one of its two
   alternative residual inputs uncomputed.
 - Twenty-three registered waves sit on the runner through observation hooks (see
-  `analysis/mrofyt/REVIEW_PACKAGE_MANIFEST_v01_6_7.md`, Amendments 18–87). On DEV, wave
+  `analysis/mrofyt/REVIEW_PACKAGE_MANIFEST_v01_6_7.md`, Amendments 18–88). On DEV, wave
   six's L2 (fade the failed break of a daily range level when the order flow turns) is
   the one idea with support: 57 trades, +6.15 points a trade net of costs, most of it from
   one session. Wave fourteen fixes the first L2 signal at each level per session as the
@@ -580,10 +580,11 @@ capture installation and operation.
   unchanged on NQ, ES and RTY: twenty-five judged together, each half, costs doubled,
   each market alone, every trade over holding it anyway at the same risk; the facts
   written from memory were taken from their sources first (Amendment 87). It has read
-  no bar.
+  no bar. Its suite was run against deliberate breaks of the tool and the whole was
+  rehearsed on made-up exports before it was packaged (Amendment 88).
   `mrofyt_checkpoint.py` (V40, extended through V47) runs every recordings test on one
   read, each wave's report byte-identical to its own command; `--nq-only` reads NQ
-  alone, about half the work. Package V61: 1140/1140 research checks and 46/46
+  alone, about half the work. Package V62: 1175/1175 research checks and 46/46
   dashboard checks from inside the zip.
 - The capture drive recorded file-system damage in two depth files after a disconnect on
   2026-09-22. The audit and recovery tools set those runs aside rather than reading
