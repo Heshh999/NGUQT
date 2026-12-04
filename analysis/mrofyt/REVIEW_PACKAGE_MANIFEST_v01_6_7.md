@@ -224,6 +224,8 @@ f90ca69d627c9c5eceb84ef8a16ed535f69308b3d88ba217d9cfafc41b0e8f82  tests_mrofyt_f
 81e0012503373b90ca189b2406013dac77314bbfcd94e440626ca2c7118e96eb  MROF_YT_WAVE44_MILLION_REGISTRATION.md (FROZEN 2026-12-04, commit ee2e069, sha256 8c3694c6… as frozen, before its tool was written and before any rule of its menu was computed on a bar: 1,074,712 rules from one menu of 67 quantities, each with the time it is known, four states against its last 250 values, eight calendar states, 92 stretches and two sides; found on NQ, confirmed on ES and RTY; the luck of the whole menu measured by 300 rotations and a rule required to stand above it, then 1,000 trades, eight of nine years, each half and costs doubled; the decision once; the implementation record was added with the tool; Amendment 94)
 66112b940b325b753152be455a9dc29d9ce03a0ddb4d50db0eef0df26657ac01  mrofyt_million44.py (MROF-YT-W44-MILLION-1.0: the tools of waves forty-two and forty-three imported unchanged for the words all three share; the menu enumerated whole; each quantity from what is known by its time; x in 256ths; exact sums by bit planes; the 300 rotations, shared among processes or not, and the level a rule needs; the census and the fifty best; the prices of six markets read once each with no rule computed; the gates before a read is used up; NQ, then ES and RTY on the rules NQ names, each read once and recorded before anything is shown; the decision once; Amendment 94)
 6eaf9a1ddcc6c7e1228355f7fa9b813b28d8aa900005ad1d6393c1794374c4f4  tests_mrofyt_million44.py (36 tests: the menu and its numbers against the registration; the menu's structure and a rule's name; the states at their thresholds; every quantity worked out apart on every day of a hand-built world; no quantity changed by what is not yet known at its time; the calendar; x and its rounding; the bit planes against plain sums; a rotation against pairing day by day; the level against luck's bests rule by rule; one process against several; worlds with nothing real in them; a rule's years, halves and costs; the decision's conditions; nine markets from synthetic exports with a planted effect, read through the command; the gates and the files beside; the once-only reads and decision; what is printed; Amendment 94)
+e52e1b59e362932e1c34998b94d9b2ca1b46d61160e330f2c5258b19952fd33d  mrofyt_describe44.py (MROF-YT-W44-DESCRIBE-1.0: a description and no test, at the operator's request: the rules wave forty-four's NQ report names, each in one plain sentence and, by calendar year, in trades, winners and points a trade after costs, beside what the same stretch gave on every day; over all years the size of a win and of a loss, the profit factor, the worst trade and the deepest fall; wave forty-four's tool imported unchanged; runs only after the wave's decision is on the ledger and stops if a rule's trades or mean on the bars differ from the wave's report; recorded under its own name; the same numbers written as a page; Amendment 97)
+3782ecb72b7a68e2a5935017d3cf77a28a9d4db1865f00e885c53450631a4381  tests_mrofyt_describe44.py (14 tests: a rule in plain words for every quantity, state and calendar state of the menu; trades in points counted by year and over all; a rule's points on a hand-built board, both sides and beside every day; wave forty-four run through its own commands on synthetic exports and then described: only after the decision, only on the bars the wave read, the planted rule's years worked out apart; the ledger entry; the text and the page; Amendment 97)
 ```
 
 Frozen DEV results (Amendment 24; shipped in the package from V26 because `tests_mrofyt_costs_risk.py` reproduces them):
@@ -252,7 +254,7 @@ b2a0122b40e6ef140a1cb6fe7011068bfa3cc52039a75b19da54c9fc1e7ae389  ../../docs/pro
 fc567d0e6156a3c9eae78b90dd56a066ce59d40f374fc66c7a7cc3677c4e84a3  ../../docs/MROF_OTHER_MARKETS_RESEARCH_AND_CANDIDATES.md (outside research on crude oil, natural gas, gold, silver, copper, the euro, the yen and bitcoin, and ten sketches a market with their odds given beforehand; nothing registered, no result of this project; supersedes 4b61785c… — the Fed-day paper read in full, Amendment 79; earlier 4b61785c… supersedes 87ff17a5… — five more papers read in full, gold's hours, the month-end fix and bitcoin's trend rule taken from the papers themselves, Amendment 78; first version Amendment 77)
 1c455ee85af75fde8a6319ab3375fe59e17c50705d155f5de331b016fb2ce108  ../../docs/MROF_OWN_SKETCHES_NINE_MARKETS.md (this project's own sketches, untested: ten for NQ and ten for each of the eight other markets, five statistical and five free-form, with their odds given beforehand; nothing registered, no result of this project, Amendment 80)
 cea3f46adb478e51ba5f34c5be780e5beb94e6794d8a336a67edd7c7434b1788  ../../docs/MROF_NQ_FIFTY_OWN_STRATEGIES.md (fifty strategies of this project's own for NQ, untested, in two batches of 25, each with its reason, what would kill it and its odds given beforehand; written without opening a source; nothing registered, no result of this project, Amendment 85; supersedes 77c8b317… — a note that both batches were judged and none of the forty-four lines passes, Amendment 96; earlier 77c8b317… supersedes 3211dc31… — a note that batch two was frozen as wave forty-three, Amendment 90; earlier 3211dc31… supersedes 6d7c4591… — a note that batch one was then frozen as wave forty-two and that the registration governs where it differs, the lines themselves left as written, Amendment 87)
-b9c4246fc7c411f87dd15d952b652813caf47608cf0b069bc0ffa78759f4c25c  ../../docs/MROF_ARCHITECTURE_HISTORY.md (the architecture as it is now and the five before it, each with what it was, how it ended and what was kept; outcomes as verdicts, quoted from records already in this repository; no number of a later report; supersedes 4806d168… — wave forty-three's row brought to its verdict and wave forty-four's to its reads, Amendment 96; earlier 4806d168… supersedes ba2891ce… — the amendments it points to now reach 95; earlier ba2891ce… supersedes 757d31ce… — a row for wave forty-four, Amendment 94; earlier 757d31ce… supersedes a860eaef… — wave forty-three's row brought to its reads, Amendment 93; earlier a860eaef… supersedes 3113117d… — wave forty-two's row brought to its verdict, Amendment 92; earlier 3113117d… supersedes 02c2dd45… — the amendments it points to now reach 91; earlier 02c2dd45… supersedes 057d8cac… — a row for wave forty-three, Amendment 90; earlier 057d8cac… supersedes eb8b4435… — the rows of waves forty, forty-one and forty-two brought to their verdicts and reads, Amendment 89; earlier eb8b4435… supersedes 5606baad… — the amendments it points to now reach 88; earlier 5606baad… supersedes ee7b501e… — a row for wave forty-two, Amendment 87; earlier ee7b501e… supersedes 857626d7… — the rows of waves thirty-eight to forty-one say what Package V61's run gave, in words, Amendment 86; earlier 857626d7… supersedes 163a7397… — the battery's count taken out of the picture, so that it does not go stale, Amendment 84; earlier 163a7397… supersedes c1bf7ab7… — waves forty and forty-one added to what the present architecture has produced, Amendments 82 and 83; first version Amendment 81)
+eea6e4d152d706e597cede692ff86eafde040490e6d32b7664fc5e187b8cf28a  ../../docs/MROF_ARCHITECTURE_HISTORY.md (the architecture as it is now and the five before it, each with what it was, how it ended and what was kept; outcomes as verdicts, quoted from records already in this repository; no number of a later report; supersedes b9c4246f… — the amendments it points to now reach 97; earlier b9c4246f… supersedes 4806d168… — wave forty-three's row brought to its verdict and wave forty-four's to its reads, Amendment 96; earlier 4806d168… supersedes ba2891ce… — the amendments it points to now reach 95; earlier ba2891ce… supersedes 757d31ce… — a row for wave forty-four, Amendment 94; earlier 757d31ce… supersedes a860eaef… — wave forty-three's row brought to its reads, Amendment 93; earlier a860eaef… supersedes 3113117d… — wave forty-two's row brought to its verdict, Amendment 92; earlier 3113117d… supersedes 02c2dd45… — the amendments it points to now reach 91; earlier 02c2dd45… supersedes 057d8cac… — a row for wave forty-three, Amendment 90; earlier 057d8cac… supersedes eb8b4435… — the rows of waves forty, forty-one and forty-two brought to their verdicts and reads, Amendment 89; earlier eb8b4435… supersedes 5606baad… — the amendments it points to now reach 88; earlier 5606baad… supersedes ee7b501e… — a row for wave forty-two, Amendment 87; earlier ee7b501e… supersedes 857626d7… — the rows of waves thirty-eight to forty-one say what Package V61's run gave, in words, Amendment 86; earlier 857626d7… supersedes 163a7397… — the battery's count taken out of the picture, so that it does not go stale, Amendment 84; earlier 163a7397… supersedes c1bf7ab7… — waves forty and forty-one added to what the present architecture has produced, Amendments 82 and 83; first version Amendment 81)
 ```
 
 Delivered package (277 files, repo layout preserved so every suite runs
@@ -3680,3 +3682,76 @@ detector hash so registering wave two provably changed nothing.
 
     **Not changed.** No rule, threshold, window or cost. Nothing
     frozen changed (06ce854a…, and RVMR's e348f035…).
+
+97. **The rules of wave forty-four described in points, at the
+    operator's request (2026-12-04).** No verdict and no result. After
+    the reads of wave forty-four the operator asked to see the fifty
+    best rules in trading terms: what each does, and by year its
+    trades, its share of winners and its points a trade on NQ. The
+    wave's reports hold a rule's trades, its means and its years in
+    units of a day's own s, not points or winners, so a describing
+    tool was written: `mrofyt_describe44.py`.
+
+    **A description, not a test.** The tool describes the rules NQ's
+    report names and no other, on NQ's bars as the wave read them:
+    each rule in one plain sentence, and for every calendar year its
+    trades, the share that ended above zero after the round trip, its
+    points a trade and its total, beside what the same stretch and
+    side gave on every day a rule could have traded it; over all years
+    the size of a win and of a loss, the profit factor, the worst
+    trade and the deepest fall of the running total. No rule is
+    judged, changed or added, and nothing here can alter the wave's
+    verdict. The registration drops every rule that does not pass and
+    tries no variant of it on these bars; a description of the dropped
+    rules is no variant and changes none of that.
+
+    **Held to the wave.** The tool runs only after the wave's decision
+    is on the ledger. It records itself there under its own name,
+    which is none of the wave's reads, before anything is shown. It
+    stops if a rule's trades or its mean on the bars differ from the
+    wave's report: then the bars are not the ones the wave read. It
+    writes the same numbers as a page that opens in a browser, and the
+    page begins by saying what the described rules are: the
+    best-looking of a million, picked for looking good.
+
+    `tests_mrofyt_describe44.py` (14) holds the words for every
+    quantity, state and calendar state of the menu, counts trades in
+    points by year and over all on lists made by hand, works a rule's
+    points out on a hand-built board for both sides, and then runs
+    wave forty-four through its own commands on synthetic exports and
+    describes its rules through this tool's command, the planted
+    rule's years worked out apart from the bars themselves. At its
+    first runs one case stopped on an example that is no rule of the
+    menu, and three failed. Two of the three failed for one reason: a
+    report changed in the second of a rule's two records was not
+    noticed, because the tool held only the first against the bars; it
+    now holds both. The third was a tolerance of the suite's own.
+
+    The suite was run against 68 deliberate breaks of the tool, one at
+    a time, in a complete copy of the repository: a word for the wrong
+    state or the wrong side, a clock time said wrongly, the cost or
+    the side of a trade's points changed, the rule's days or every
+    day's taken wrongly, a count, a share or a total miscounted, a
+    check against the wave's report or the ledger switched off,
+    something left out of the text or the page. At the first run 62
+    were caught, 56 by a check that fails and six because the suite
+    itself stops with an error under the break; six were not caught.
+    The suite now holds cases that catch all six: a deepest fall that
+    is not the last one, a report in which only some of the named
+    rules stood above luck, the note that nothing is judged, the
+    page's words escaped where they hold an apostrophe, and the rule's
+    own points beside every day's in the page's first table. All 68
+    were then run against the suite as it stands, and all 68 are
+    caught, 62 by a check that fails and six because the suite stops
+    with an error.
+
+    The tool was also run on the made-up market of ten years written
+    for wave forty-four's rehearsal, with every registered number
+    unchanged, and the steps were rehearsed on a copy of the
+    operator's ledger: the describing line stopped while the wave's
+    decision was not on it and ran once it was; given the operator's
+    own NQ report beside the made-up bars it stopped, those not being
+    the bars that report was read from. No bar of a real market has
+    been read by it. The files are not in V64; the package that
+    carries them is recorded when it is built. Nothing frozen changed
+    (06ce854a…, and RVMR's e348f035…).
