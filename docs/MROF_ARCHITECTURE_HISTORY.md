@@ -83,7 +83,7 @@ twenty-nine a registration is committed before its tool is written.
   rules, the tools, the tests and the verdicts in words.
 - **No order is authorized by any verdict.**
 
-**What it has produced so far** (verdicts; manifest Amendments 52 to 88)
+**What it has produced so far** (verdicts; manifest Amendments 52 to 89)
 
 | Question | Verdict |
 | --- | --- |
@@ -96,9 +96,9 @@ twenty-nine a registration is committed before its tool is written.
 | The next forecast on months no range tool has read (wave 38) | against it: on ES and on RTY it was not better than the three past ranges, so the describing tool starts from those and shows no update; the two updates, each set against the next forecast's own inputs, held up |
 | The forward record (wave 39): E on three markets; B on NQ and ES as a new, narrower claim | part one read: B on ES's later months is WEAK, not COLLAPSED, so the claim stands and nothing is proved; four read dates through 2027-11-12 |
 | Eight other markets: outside research and the project's own sketches | written down with their odds; a first batch is registered (the two rows below) |
-| Thirteen fixed-hour lines on six of those markets, eleven from published studies and two of the project's own (wave 40) | every market read once; the wave's decision is still to be made |
-| E, unchanged, on the eight markets (wave 41) | every market read once; the wave's decision is still to be made |
-| Fifty strategies of the project's own for NQ; the first twenty-five fixed exactly, to run unchanged on NQ, ES and RTY (wave 42) | frozen, tool built, not yet read |
+| Thirteen fixed-hour lines on six of those markets, eleven from published studies and two of the project's own (wave 40) | none passes; the thirteen are dropped |
+| E, unchanged, on the eight markets (wave 41) | it does not hold outside stock indices, and no class of them is kept; E stays a rule for the index futures |
+| Fifty strategies of the project's own for NQ; the first twenty-five fixed exactly, to run unchanged on NQ, ES and RTY (wave 42) | frozen, built, and every market read once; the decision is still to be made |
 
 ## 2. Why it changed
 

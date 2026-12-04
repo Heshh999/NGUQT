@@ -246,7 +246,7 @@ b2a0122b40e6ef140a1cb6fe7011068bfa3cc52039a75b19da54c9fc1e7ae389  ../../docs/pro
 fc567d0e6156a3c9eae78b90dd56a066ce59d40f374fc66c7a7cc3677c4e84a3  ../../docs/MROF_OTHER_MARKETS_RESEARCH_AND_CANDIDATES.md (outside research on crude oil, natural gas, gold, silver, copper, the euro, the yen and bitcoin, and ten sketches a market with their odds given beforehand; nothing registered, no result of this project; supersedes 4b61785c… — the Fed-day paper read in full, Amendment 79; earlier 4b61785c… supersedes 87ff17a5… — five more papers read in full, gold's hours, the month-end fix and bitcoin's trend rule taken from the papers themselves, Amendment 78; first version Amendment 77)
 1c455ee85af75fde8a6319ab3375fe59e17c50705d155f5de331b016fb2ce108  ../../docs/MROF_OWN_SKETCHES_NINE_MARKETS.md (this project's own sketches, untested: ten for NQ and ten for each of the eight other markets, five statistical and five free-form, with their odds given beforehand; nothing registered, no result of this project, Amendment 80)
 3211dc31833f492404f3f02813a8c371322fccb40622ddf775942b6ac6014e4d  ../../docs/MROF_NQ_FIFTY_OWN_STRATEGIES.md (fifty strategies of this project's own for NQ, untested, in two batches of 25, each with its reason, what would kill it and its odds given beforehand; written without opening a source; nothing registered, no result of this project, Amendment 85; supersedes 6d7c4591… — a note that batch one was then frozen as wave forty-two and that the registration governs where it differs, the lines themselves left as written, Amendment 87)
-eb8b4435e5123d75d3ad3d547951a30a2fac72b50117155475a53b8885c11bc6  ../../docs/MROF_ARCHITECTURE_HISTORY.md (the architecture as it is now and the five before it, each with what it was, how it ended and what was kept; outcomes as verdicts, quoted from records already in this repository; no number of a later report; supersedes 5606baad… — the amendments it points to now reach 88; earlier 5606baad… supersedes ee7b501e… — a row for wave forty-two, Amendment 87; earlier ee7b501e… supersedes 857626d7… — the rows of waves thirty-eight to forty-one say what Package V61's run gave, in words, Amendment 86; earlier 857626d7… supersedes 163a7397… — the battery's count taken out of the picture, so that it does not go stale, Amendment 84; earlier 163a7397… supersedes c1bf7ab7… — waves forty and forty-one added to what the present architecture has produced, Amendments 82 and 83; first version Amendment 81)
+057d8caca29b22e41fe9d4049ce200f0b8f7cd2b91c9f0f47236a9fd9bc253a8  ../../docs/MROF_ARCHITECTURE_HISTORY.md (the architecture as it is now and the five before it, each with what it was, how it ended and what was kept; outcomes as verdicts, quoted from records already in this repository; no number of a later report; supersedes eb8b4435… — the rows of waves forty, forty-one and forty-two brought to their verdicts and reads, Amendment 89; earlier eb8b4435… supersedes 5606baad… — the amendments it points to now reach 88; earlier 5606baad… supersedes ee7b501e… — a row for wave forty-two, Amendment 87; earlier ee7b501e… supersedes 857626d7… — the rows of waves thirty-eight to forty-one say what Package V61's run gave, in words, Amendment 86; earlier 857626d7… supersedes 163a7397… — the battery's count taken out of the picture, so that it does not go stale, Amendment 84; earlier 163a7397… supersedes c1bf7ab7… — waves forty and forty-one added to what the present architecture has produced, Amendments 82 and 83; first version Amendment 81)
 ```
 
 Delivered package (271 files, repo layout preserved so every suite runs
@@ -3319,3 +3319,34 @@ detector hash so registering wave two provably changed nothing.
     (06ce854a…, and RVMR's e348f035…). Battery: 1175/1175 +
     46/46 (`tests_mles_v12.py` and `tests_mrof_barexport.py` need the
     Mono compiler, `mcs`).
+
+89. **The decisions of waves forty and forty-one; wave forty-two
+    read (2026-12-04).** Verdicts only; the reports are with the
+    operator.
+
+    **Wave forty.** The operator made the decision once, on the six
+    markets. PASSED: nothing. The thirteen fixed-hour lines are
+    dropped; none goes to a second look or to a forward record.
+
+    **Wave forty-one.** The operator made the decision once, on the
+    eight markets. The pooled test: E does not hold outside stock
+    indices. No class test kept a class, so E goes on to a forward
+    record on none of the eight. It stays a rule for the index
+    futures, where wave thirty-nine tracks it; this decision costs
+    that record nothing.
+
+    **Against what was expected beforehand.** Wave forty gave no line
+    passing a little over one chance in three, and it came. Wave
+    forty-one gave E holding here about one chance in six and named
+    "E does not hold and no class passes" the most likely outcome; it
+    came. Bitcoin was read in both and was not left out by its
+    history.
+
+    **Wave forty-two.** The seven prices reads and the three market
+    reads were each made once, and none stopped at a gate. The
+    decision is made by its own command in a second sitting; it has
+    not been made, and no verdict of the wave is recorded here. It
+    follows from the three reports with nothing left to choose.
+
+    **Not changed.** No rule, threshold, window or cost. Nothing
+    frozen changed (06ce854a…, and RVMR's e348f035…).
