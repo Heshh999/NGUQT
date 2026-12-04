@@ -536,11 +536,12 @@ removed, a gate switched off, a second read allowed. At the first run
 its ranking as well as the top; line 18 trading at nine tenths of its
 normal size; and line 16 firing on any one of the three indices, which
 the run first recorded as caught because its harness had reused the
-compiled file of the break before it. Four more were caught only where
-the suite compares a number with this file's. Seven tests of the
-behaviour were added and the harness was corrected. The run of all 109
-against the final suite is recorded in the manifest (Amendment 88).
-Nothing registered changed.
+compiled file of the break before it. Eight more were caught only
+where the suite compares a number or a printed line with this file's.
+The suite now holds a case of the behaviour itself for each of the
+eleven, and the harness was corrected. The runs against the suite as
+it stands are recorded in the manifest (Amendment 88). Nothing
+registered changed.
 
 **Dry run, on synthetic data only.** Eight markets were written as
 synthetic exports with two effects planted in them: a push from 15:52

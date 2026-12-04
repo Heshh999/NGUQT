@@ -350,9 +350,10 @@ days3b = dict(days3)
 nxt = ord3[i19 + 1]
 days3b[nxt] = FakeDay(100.0, 150.0, 100.0)       # the day AFTER, changed
 F3b, _l = K.forecasts(days3b, ord3)
+fit_min = K.FIT_MIN                              # the tool's own, kept
 K.FIT_MIN = 10 ** 6
 F3none, _l = K.forecasts(days3, ord3)
-K.FIT_MIN = 200
+K.FIT_MIN = fit_min
 short3 = ord3[:230]                              # one year: no year has 200
 F3short, _l = K.forecasts({s: days3[s] for s in short3}, short3)
 late3 = ord3[130:]                               # 2019 has 109 before it
@@ -721,7 +722,7 @@ ev10 = {'CPI': {s10[0], s10[2], s10[5], s10[6]}, 'NFP': {s10[3]},
 r10 = Rd()
 for i, (a, b) in {2: (100.0, 101.0), 3: (100.0, 99.5), 4: (100.0, 103.0),
                   5: (100.0, 101.0), 6: (100.0, 100.0)}.items():
-    r10.at(s10[i], K.T_0830, a).at(s10[i], K.T_0835, b)
+    r10.put(s10[i], 509, a).put(s10[i], 514, b)   # the 08:29 and 08:34 bars
 for i, (a, b) in {4: (100.0, 102.0), 8: (100.0, 98.0), 9: (100.0, 90.0),
                   10: (100.0, 101.0)}.items():
     r10.at(s10[i], K.T_1400, a).at(s10[i], K.T_1600, b)
@@ -750,7 +751,7 @@ r23 = Rd()
 for d, (a, b) in {'20180321': (100.0, 101.0), '20180502': (100.0, 101.0),
                   '20190130': (100.0, 99.0), '20190501': (100.0, 100.0),
                   '20190502': (100.0, 105.0)}.items():
-    r23.at(d, K.T_1400, a).at(d, K.T_1430, b)
+    r23.put(d, 839, a).put(d, 869, b)             # the 13:59 and 14:29 bars
 c23 = ctx_of('RTY', s23, r23, events={'FOMC': {
     '20180321', '20180502', '20190130', '20190501', '20190601'},
     'CPI': {'20190131'}}, full=[d for d in s23 if d != '20190430'])
@@ -819,17 +820,18 @@ c18v = [0.001] * 20 + [0.002, -0.00102, -0.003]
 r12 = Rd()
 for i, d in enumerate(s12):
     r12.at(d, K.T_1550, 1000.0).at(d, K.T_1600, 1000.0 * (1 + c18v[i]))
-    r12.at(d, K.T_1635, 1000.0 * (1 + c18v[i]) * (1 + a12[i]))
+    r12.put(d, 994, 1000.0 * (1 + c18v[i]) * (1 + a12[i]))   # 16:34's bar
 c12 = ctx_of('NQ', s12, r12, full=[])
 s17 = wd(D(2021, 1, 4), 5)
 r17 = Rd()
-r17.at(s17[0], K.T_1550, 100.0).at(s17[0], K.T_1552, 101.0)   # not full
+r17.put(s17[0], 949, 100.0).put(s17[0], 951, 101.0)   # not a full day
 for i, (a, b) in {1: (100.0, 101.0), 2: (100.0, 99.0),
                   3: (100.0, 100.0)}.items():
-    r17.at(s17[i], K.T_1550, a).at(s17[i], K.T_1552, b)
-    r17.at(s17[i], K.T_1600, 103.0)
-r17.at(s17[4], K.T_1552, 99.0).at(s17[4], K.T_1600, 98.0)
-r17.put(s17[4], K.T_1550 - 6, 100.0)             # 15:44: too old for 15:50
+    r17.put(s17[i], 949, a).put(s17[i], 951, b)   # the 15:49 and 15:51 bars
+    r17.put(s17[i], 953, a)                       # back again by 15:54
+    r17.put(s17[i], 959, 103.0)
+r17.put(s17[4], 951, 99.0).put(s17[4], 959, 98.0)
+r17.put(s17[4], 944, 100.0)                      # 15:44: too old for 15:50
 c17 = ctx_of('RTY', s17, r17, full=[])
 s21 = wd(D(2021, 1, 4), 8)
 c21 = ctx_of('ES', s21, rets=[0.0, -0.03, 0.0, -0.02, 0.0, -0.05, -0.025,
