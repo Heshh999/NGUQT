@@ -698,25 +698,26 @@ t('F7a: a rule\'s count, sum and sum of squares from the bit planes are '
   ok7a and near(K.t_of(4, 10, 30), 2.5 / math.sqrt((30 - 25.0) / 3 / 4))
   and K.t_of(1, 5, 25) is None and K.t_of(3, 6, 12) is None and
   K.t_of(0, 0, 0) is None and near(K.t_of(2, 0, 2), 0.0))
+x7.append([10] * 60 + [-10] * 40 + [None] * 200)    # every day: t 2.03
 vals7 = [(x7[k_], [None if x is None else max(-4095, -x - 3)
-                   for x in x7[k_]]) for k_ in range(4)]
+                   for x in x7[k_]]) for k_ in (0, 1, 2, 3, 5)]
 planes7 = []
-for k_ in range(4):
+for k_ in range(5):
     sides_ = tuple(K.planes_of(v) for v in vals7[k_])
     planes7.append((sides_[0][0], tuple(pl[1:] for pl in sides_)))
-elig7 = [list(range(len(m7))) for _ in range(4)]
+elig7 = [list(range(len(m7))) for _ in range(5)]
 
 
 def naive_sweep(shift, thr=None):
-    best, counts, above = float('-inf'), [0] * len(K.CENSUS), []
-    for si in range(4):
+    best, counts, above = float('-inf'), [0] * 7, []
+    for si in range(5):
         for ci, m in enumerate(m7):
             for sd in (0, 1):
                 tt = K.t_of(*naive(m, vals7[si][sd], shift))
                 if tt is None:
                     continue
                 best = max(best, tt)
-                for z, c in enumerate(K.CENSUS):
+                for z, c in enumerate((2.0, 2.5, 3.0, 3.5, 4.0, 4.5, 5.0)):
                     if tt > c:
                         counts[z] += 1
                 if thr is not None and tt > thr:
@@ -734,17 +735,18 @@ K.TOP_N = 5
 swt = K.sweep(m7, elig7, planes7, 99.0)
 K.TOP_N = old_top
 allt = sorted((K.t_of(*naive(m, vals7[si][sd])), ci, si, sd)
-              for si in range(4) for ci, m in enumerate(m7) for sd in (0, 1)
+              for si in range(5) for ci, m in enumerate(m7) for sd in (0, 1)
               if K.t_of(*naive(m, vals7[si][sd])) is not None)
 t('F7b: a rotation by k pairs each day\'s condition with the results of '
   'k days before, round from the last day to the first; a sweep gives the '
-  'largest t of the eligible rules and counts those above each level of '
-  'the census, as worked out rule by rule; a rule that trades every day '
-  'shows the same under any rotation',
+  'largest t of the eligible rules and counts those above 2.0, 2.5 and so '
+  'on to 5.0, a t of 2.03 among them, as worked out rule by rule; a rule '
+  'that trades every day shows the same under any rotation',
   near(sw0[0], nv0[0]) and sw0[1] == nv0[1] and
   near(sw37[0], nv37[0]) and sw37[1] == nv37[1] and
   nv0[1] != nv37[1] and sw0[2] == [] and sw0[3] == [] and
   nv0[1][0] > nv0[1][3] > 0 and nv0[1] == sorted(nv0[1], reverse=True) and
+  2.0 < K.t_of(*naive(m7[-1], x7[5])) < 2.1 and
   K.sums(m7[-1], K.planes_of(x7[0])) ==
   K.sums(m7[-1], (rot7[0][0],) + rot7[0][1][0]))
 t('F7c: with a level, a sweep names every rule above it and the best of '
@@ -933,6 +935,22 @@ t('F8b: the rules above the level are named, the planted one first, and '
   all(near(c['luck_mean'], sum(row[z] for row in luck8) / 40.0, 1e-3)
       for z, c in enumerate(f8['census'])) and
   f8['census'][0]['luck_max'] > 0 and f8['census'][0]['rules'] >= 1)
+K.BEAT = save8[4]                                # as registered
+f8r = K.find(fb8)
+K.BEAT = 3
+lvl15 = sorted(bests8, reverse=True)[14]
+t('F8b2: with the registered count, the level is the 15th largest of '
+  'luck\'s bests: a rule stands above luck when fewer than 15 rotations '
+  'show a best at or above its own t',
+  near(f8r['luck']['level'], lvl15, 1e-5) and lvl15 < lvl8 and
+  [d['rule'] for d in f8r['beats']] == [r for tt, r in obs8 if tt > lvl15]
+  and all(sum(1 for b in bests8 if b >= d['t']) < 15
+          for d in f8r['beats']) and
+  all(sum(1 for b in bests8 if b >= tt) >= 15
+      for tt, r in obs8 if r not in [d['rule'] for d in f8r['beats']]) and
+  len(f8r['beats']) >= len(f8['beats']) > 0 and
+  not near(lvl15, sorted(bests8, reverse=True)[15], 1e-5) and
+  not near(lvl15, sorted(bests8, reverse=True)[13], 1e-5))
 
 
 def runs_mask(rng, n, flip=0.1):
