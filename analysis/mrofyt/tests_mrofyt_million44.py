@@ -411,9 +411,9 @@ def days_apart(a, b):
             _dt.datetime.strptime(a, '%Y%m%d')).days
 
 
-def expect(nm, i):
+def expect(nm, i, index='VXNCLS'):
     """Quantity nm on day i from the registration's words, or None
-    where it does not exist."""
+    where it does not exist; `index`: the market's own index."""
     j, T = i - 1, K.KNOWN[nm]
     if nm == 's':
         return s0[i]
@@ -445,7 +445,7 @@ def expect(nm, i):
     d1 = WS[j]
     fk = FILE_DAYS.index(d1)
     fresh = days_apart(FILE_DAYS[fk - 1], d1) <= 5
-    own = [v for _d, v in iv0['VXNCLS']]
+    own = [v for _d, v in iv0[index]]
     yv = [v for _d, v in yl0]
     if nm == 'r1':
         return rets0[j]
@@ -528,6 +528,17 @@ t('F4b: on the first day only what needs no day before exists; a return '
   all(Q0[nm][FLAT] is None for nm in ('k1030', 'k1200', 'k1400')) and
   Q0['loc1'][FLAT + 1] is None and Q0['rng1'][FLAT + 1] == 0.0 and
   Q0['g1400'][FLAT] == 0.0 and Q0['m1500'][FLAT] == 0.0)
+
+rd_es, ctx_es = ctx_from(bars0, rets0, s0, sig0, market='ES', rt=0.35)
+Qes = K.quantities(ctx_es, rd_es, iv0, yl0)
+IV_NAMES = ('iv', 'div', 'ivt', 'ivr', 'ivx')
+t('F4d: the index of a market is its own: on ES the same world gives '
+  'every quantity of the index from VIX, as worked out apart, and every '
+  'other quantity as before',
+  all(near(Qes[nm][i], expect(nm, i, 'VIXCLS'), 1e-9)
+      for nm in IV_NAMES for i in range(ND)) and
+  all(Qes[nm][I0] != Q0[nm][I0] for nm in IV_NAMES) and
+  all(Qes[nm] == Q0[nm] for nm in names if nm not in IV_NAMES))
 
 # ---------------------------------------------------------------------
 # F4c: the calendar, and a condition of two states
@@ -1291,6 +1302,8 @@ with open(bad_ledger, 'w') as fh_:
 rc_lb, out_lb = said_by(lambda: K.main(
     [FOLD['GC'], '--prices', 'GC', '--out', os.path.join(WORK, 'lb.json')],
     ledger=bad_ledger))
+rc_no, out_no = run(FOLD['GC'], '--prices', 'GC')
+n_none = len(K.reads(LEDGER))
 rc_p, out_p = {}, {}
 for mk_ in K.OTHERS:
     rc_p[mk_], out_p[mk_] = run(FOLD[mk_], '--prices', mk_, '--out',
@@ -1316,7 +1329,8 @@ t('F11: the six other markets\' prices are read once each and recorded: '
   'a night from 16:00 of the day before to 09:25 and a daily return, from '
   'the bars themselves; no rule is computed; a market read before them '
   'reads nothing; a stock index is no prices read here; nothing is read '
-  'when the ledger cannot be written or cannot be read',
+  'when the ledger cannot be written or cannot be read, or without a '
+  'file for the report',
   rc_early == 2 and 'no read of the prices of 6E, 6J, GC, HG, CL, BTC' in
   out_early and
   rc_lw == 2 and 'cannot be written: a read must be on record' in out_lw
@@ -1324,6 +1338,7 @@ t('F11: the six other markets\' prices are read once each and recorded: '
   not os.path.exists(os.path.join(WORK, 'lw.json')) and
   not os.path.exists(os.path.join(WORK, 'lb.json')) and
   not os.path.exists(os.path.join(WORK, 'no')) and
+  rc_no == 2 and 'give --out' in out_no and n_none == 0 and
   all(rc_p[mk_] == 0 for mk_ in K.OTHERS) and
   'read recorded (6 entries' in out_p['BTC'] and
   'no rule was computed' in out_p['BTC'] and
@@ -1563,6 +1578,44 @@ t('F14: the gates are wave forty-two\'s and the files beside are checked '
   'a confirming market is ES or RTY' in (stopped_with(
       lambda: K.run_confirm(FOLD['NQ'], 'NQ', nq, FRED, EVF, YF, OUT))
       or '') and CX.REFUSE_FROM == '20260701')
+
+
+
+def file_values(path):
+    """{YYYYMMDD: value} of a file as write_series wrote it."""
+    out = {}
+    with open(path) as fh:
+        for ln in fh.read().split('\n')[1:]:
+            d, _c, v = ln.partition(',')
+            if v:
+                out[d.replace('-', '')] = float(v)
+    return out
+
+
+b_es, h_es = K.board_of(FOLD['ES'], 'ES', FRED, EVF, YF, OUT)
+ses_e = b_es.ctx.ses
+ie = 100
+d1e = ses_e[ie - 1]
+vix, vxn = (file_values(os.path.join(FRED, nm_ + '.csv'))
+            for nm_ in ('VIXCLS', 'VXNCLS'))
+yv_e = file_values(YF)
+cl_e = {r['d']: r for r in pj['days']}
+ev_days = sorted(ymd(d) for ds in EVENTS.values() for d in ds
+                 if ymd(d) in ses_e)
+t('F14b: the files reach the quantities of the market they belong to: '
+  'the market\'s own index, the yield, the other markets\' recorded '
+  'prices and the events file\'s days',
+  b_es.vals['iv'][ie] == vix[d1e] != vxn[d1e] and
+  near(b_es.vals['dy1'][ie], yv_e[d1e] - yv_e[ses_e[ie - 2]]) and
+  b_es.vals['oCL'][ie] == cl_e[d1e]['ret'] and
+  b_es.vals['nCL'][ie] == cl_e[ses_e[ie]]['night'] and
+  b_es.vals['nCL'][ie] != b_es.vals['oCL'][ie + 1] and
+  [d for i, d in enumerate(ses_e) if not b_es.cal['notEvent'] >> i & 1]
+  == ev_days and len(ev_days) > 15 and
+  h_es['index'] == 'VIXCLS' and near(h_es['round_trip'], 0.35) and
+  h_es['yield_span'][0] < ses_e[0] and
+  h_es['full_days'] == sum(1 for i in range(b_es.n) if b_es.ctx.full(i))
+  and 0 < h_es['full_days'] < b_es.n)
 
 # ---------------------------------------------------------------------
 # F15: the decision, once, through the command
