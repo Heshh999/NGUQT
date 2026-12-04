@@ -83,7 +83,7 @@ twenty-nine a registration is committed before its tool is written.
   rules, the tools, the tests and the verdicts in words.
 - **No order is authorized by any verdict.**
 
-**What it has produced so far** (verdicts; manifest Amendments 52 to 93)
+**What it has produced so far** (verdicts; manifest Amendments 52 to 94)
 
 | Question | Verdict |
 | --- | --- |
@@ -100,6 +100,7 @@ twenty-nine a registration is committed before its tool is written.
 | E, unchanged, on the eight markets (wave 41) | it does not hold outside stock indices, and no class of them is kept; E stays a rule for the index futures |
 | Fifty strategies of the project's own for NQ; the first twenty-five fixed exactly, to run unchanged on NQ, ES and RTY (wave 42) | none of the twenty-five passes; all are dropped |
 | The fifty's second batch: nineteen lines fixed exactly, to run unchanged on NQ, ES and RTY; six left out for want of their data (wave 43) | frozen, built, and every market read once; the decision is still to be made |
+| A million rules from one fixed menu, found on NQ and confirmed on ES and RTY, with the luck of a million tries measured by 300 rotations and taken out (wave 44) | frozen and built, not yet read |
 
 ## 2. Why it changed
 

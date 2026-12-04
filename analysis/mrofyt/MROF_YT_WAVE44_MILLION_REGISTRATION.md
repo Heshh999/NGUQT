@@ -324,3 +324,116 @@ fixed in a later file. Nothing trades.
   asks: simple rules of one or two conditions on these ten years hold
   nothing a retail account can show apart from luck. The search by
   rules ends there.
+
+## Implementation record — 2026-12-04
+
+`mrofyt_million44.py`, `tests_mrofyt_million44.py` (36 tests),
+written against this file after it was frozen (commit ee2e069) and
+before any rule of its menu was computed on a bar of any market;
+verified on hand-built days, fabricated tables and synthetic exports,
+never on market evidence. Nothing above this line was changed.
+
+| registered | implemented as | precision |
+| --- | --- | --- |
+| §1, §2 the words of waves forty-two and forty-three | `mrofyt_fifty42.py` and `mrofyt_fifty43.py`, imported unchanged: `Ctx` and its prices, `ret`, `bench`, `gates`, `holiday_check`, `iv_before`, `_of_other`, `levels`, `read_yield`, `yield_changes` | nothing is copied or rewritten; their implementation records hold for them. P(T) at any clock time is wave forty's `Prices.at`: the close of the last one-minute bar that starts in the five minutes before T |
+| §2 H, Lo and V to T | `day_scan` | the bars of the day's own front contract that start from 09:30 to one minute before T; their closes and their own volumes |
+| §2 the last 250 | `states_of` | the 250 most recent trading days on which the quantity exists, the oldest leaving as a new one comes; a day without a value is passed over and takes no place |
+| §3.1 the quantities | `quantities` | each from what is known by its time, and nothing after it. s(t) is wave twenty-seven's, from the daily returns before t. `vol1` and the `w` take the mean over the 20 earlier trading days that have a volume to that time. `div` and `dy1` need the value before dated no more than 5 calendar days earlier, as waves forty-two and forty-three read them. `ivt` and `ytr` take the 20 values before in the file, on trading days or not. An `o` is the other market's own record dated t−1; an `n` needs that market's day before to be the traded market's t−1 |
+| §3.2 the states | `states_of`, `calendar` | strict: a value equal to another is neither greater nor smaller than it. The days of a Fed decision, CPI or payrolls are the events file's kinds FOMC, CPI and NFP, as in wave forty-two |
+| §3.3 the menu | `conditions`, `known`, `allowed`, `is_condition`, `rule_id`, `parse_rule` | enumerated whole, never sampled: 9,924 conditions, 537,356 pairings of a condition with a stretch it may be used with, two sides. A rule has one name, and a name is refused unless it is a rule of the menu written as the tool writes it |
+| §4 x | `Board.outcome`, `keep` | wave forty-two's x of one clock piece; b is over every trading day of the half on which the stretch has a return and an s, full or not; kept as the whole number of 256ths nearest to it, a half going up, within 4,095 either way |
+| §4 t, eligible | `t_of`, `planes_of`, `sums`, `sweep`, `find` | the sums S and Q are exact whole numbers, counted from the days' bits; nothing is sampled or approximated, and the suite compares them with plain sums. A rule's trades are NQ's full days with a return and an s on which its condition holds |
+| §5 the rotations | `rotate`, `offset`, `luck_bests`, `find` | round NQ's trading days in date order. Under a rotation the eligible rules are the same rules: eligibility is not counted again. A rotation's best is over the rules that then have two trades and some spread. The level is the 15th largest of the 300 bests; a rule beats luck when its t is greater than the level, not when it equals it |
+| §5 at once | `luck_bests`, `default_workers` | the rotations may be shared among processes (half the machine's processors, eight at most): the same arithmetic on the same numbers, checked to give what one process gives; what a pool that fails leaves undone is done in one process |
+| §6 the gates | `board_of`, `load_beside`, `load_prices`, `run_prices` | the files beside are checked before a bar is read, the yield's first value once the market's first trading day is known; a prices file must be this wave's, a prices report, and that market's |
+| §7 the verdict | `detail`, `decide` | a year's sum, a half's mean and the mean with costs doubled must each be greater than 0; a year without a trade is not; the other market's mean must be greater than 0 and exist |
+| §9 beside | `find`, `decide`, `text` | the census counts eligible rules with a t greater than each level, on NQ and in each rotation |
+| §10 once | `main`, `_main_decide`, `reads`, `record` | this wave's entries carry its own version. The ledger is tried for writing before a read begins, and a read is recorded before its result is shown. ES and RTY compute the rules NQ's report names: those above luck, then the rest of the fifty best |
+
+**Two things the dry run showed about the test itself.** Neither
+changes what is registered; both are written here before NQ is read.
+
+- *Luck is measured after costs.* Under a rotation every rule still
+  pays its costs, so its t leans below zero, the more so the shorter
+  its stretch and the more often it trades. Luck's best of a million
+  such rules is therefore lower than a million tries without costs
+  would show. The expectation written above for the level (a t of 4.3
+  to 5.0) and for the best rule did not allow for this and is probably
+  too high. It is left as written and will be set beside what NQ
+  shows. A rule passes or not by the rotations, not by that
+  expectation.
+- *The first few rotations show more than luck.* A rotation by k pairs
+  a day's condition with the results of k days before. The returns
+  over 20 and 60 days, the drop from the 20-day high and the month to
+  date contain those results while k is no more than their own length,
+  so the rotations by 20 to about 60 days (the first five of the 300)
+  can show a best that luck alone would not. This can only raise the
+  level a rule needs: it makes passing harder, never easier. The
+  registered rotations are left as they are.
+
+**Against deliberate breaks, before any bar was read.** The suite was
+run against 273 deliberate breaks of the tool, one at a time, in a
+complete copy of the repository: a clock time, a count or a threshold
+changed; a quantity taken from the day itself or from a later minute;
+a state's tie or its side reversed; the cost, the side or the
+holding-anyway term of x changed; a rotation turned the other way, cut
+short or left out; the level taken a place higher or lower; a
+condition of the verdict removed; a gate switched off; a second read
+allowed. At the first run 262 were caught, 215 by a check that fails
+and 47 because the suite itself stops with an error under the break;
+three ran past the time limit of fifteen minutes, each a break under
+which the tool sets about naming a great part of the menu; eight were
+not caught; and two of the 262 were caught only where the suite
+compares a number with the registration's. Two of the eight change
+nothing the tool does, and no case of behaviour can catch them: the
+scan of a day keeping the bar that starts at 16:00, which no clock
+time of the menu reaches, and a prices read counted as a market's
+read, when no market is read for both. For each of the other six, and
+for the two caught by a number alone, the suite now holds a case of
+the behaviour itself: a market's own index; the events file's days
+reaching the calendar; a ledger that already holds other waves' reads
+and a decision of theirs; a decision asked for with one market given
+twice and another missing; a read without a file for its report; the
+mark on a rule that passed; the level as the 15th largest of luck's
+bests; and the census counted against its own numbers. Three of the
+six were seen by review while the run was still going, three by the
+run. One line of the tool was changed during the run, by review
+against the registration's §5: where no rule at all is above zero
+under a rotation, luck's best is now the largest t there is and is no
+longer left without a value. Two breaks of that line were added, and
+all 275 were then run against the suite as it stands: 273 were caught,
+221 by a check that fails, 51 because the suite stops with an error,
+and one by checks that fail before it runs past the time limit; the
+two not caught are the two that change nothing. None is caught by the
+comparison of a number alone. The run is recorded in the manifest
+(Amendment 94). Nothing registered changed.
+
+**Dry run, on synthetic data only.** Nine markets were written as
+made-up exports from 2015-12 to 2026-06, the listed holidays kept as
+days without a session or as short sessions, with the three index
+files, the yield's file and an events file beside, and one effect
+planted in NQ, ES and RTY: from 13:00 to 14:00 the price goes on, by a
+little, the way it went from 09:30 to 13:00. The tool was run with
+every registered number unchanged, on a copy of the operator's ledger.
+The nine read lines of the steps were pasted as written and then
+pasted again: every line of the second paste was refused and the
+reports of the first were kept. The decision was shown, made once and
+refused a second time, and a read after it was refused. Eighty-six
+rules stood above luck, every one of them holding over some of the
+planted hour; fifty-five of them passed, each beginning its stretch at
+13:00 or at 13:30, and no other rule passed. The whole was run twice,
+the second time with the tool as it stands, and the reports of the two
+runs are the same byte for byte.
+
+**Two more made-up markets, with nothing planted.** NQ was written
+twice more, the same length, with no effect in it, and the whole test
+of §5 was run on each with every registered number unchanged. No rule
+stood above luck in either. The best of the million showed a t of 2.48
+in the one and 2.58 in the other, below 186 and below 140 of luck's
+300 bests: an ordinary best, as it should be where there is nothing to
+find. In the suite, 150 small worlds with nothing real in them, their
+conditions coming in runs and their results leaning on the day before,
+showed a rule with a t above 2 in 138 and a rule above luck in 6,
+where the count of rotations used there allows about 11. This shows
+that the code does what this file says; it says nothing about the
+market.

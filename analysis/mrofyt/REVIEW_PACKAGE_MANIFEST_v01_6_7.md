@@ -221,6 +221,9 @@ ac19dcf077f028432a021531354d395e48e438a366ae4b3e465b5340119b0fa3  tests_mrofyt_f
 4b36fa8229caa35b6ec08c62dc5e95a3569b35bc54925c19d7bd5a6fe1ac3f41  MROF_YT_WAVE43_FIFTY2_REGISTRATION.md (FROZEN 2026-12-04, commit e5a5b63, sha256 a771bbc7… as frozen, before its tool was written and before any of its lines was computed on a bar: the second batch of the fifty, nineteen lines fixed exactly and run unchanged on NQ, ES and RTY, four of them on fewer; six left out beforehand because their data cannot be had; wave forty-two's words, measure and test, the nineteen judged together; FRED's ten-year yield beside the events file; the facts taken from their sources first; the implementation record was added with the tool; Amendment 90)
 8cc2cb8b44e3b64c612c3c2845e014a108f5907da1ace45da55a00a247901c62  mrofyt_fifty43.py (MROF-YT-W43-FIFTY2-1.0: wave forty-two's tool imported unchanged for the words both share; the nineteen lines; FRED's ten-year yield and its changes; levels and 5-day returns; summer time and London's close; a day's volume and average price; the prices of seven markets read once each with no line computed; the gates before a read is used up; each market read once and recorded before anything is shown; the decision once, over nineteen; Amendment 90)
 f90ca69d627c9c5eceb84ef8a16ed535f69308b3d88ba217d9cfafc41b0e8f82  tests_mrofyt_fifty43.py (39 tests: the lines and numbers against the registration; summer time, London's close, the yield's file, levels, 5-day returns and a day's volume by hand; every one of the nineteen lines on hand-built days, at its thresholds; the decision's four conditions and the nineteen counted; eight markets from synthetic exports with a planted effect, read through the command; the gates and the files beside; the once-only reads and decision; what is printed; Amendment 90)
+81e0012503373b90ca189b2406013dac77314bbfcd94e440626ca2c7118e96eb  MROF_YT_WAVE44_MILLION_REGISTRATION.md (FROZEN 2026-12-04, commit ee2e069, sha256 8c3694c6… as frozen, before its tool was written and before any rule of its menu was computed on a bar: 1,074,712 rules from one menu of 67 quantities, each with the time it is known, four states against its last 250 values, eight calendar states, 92 stretches and two sides; found on NQ, confirmed on ES and RTY; the luck of the whole menu measured by 300 rotations and a rule required to stand above it, then 1,000 trades, eight of nine years, each half and costs doubled; the decision once; the implementation record was added with the tool; Amendment 94)
+66112b940b325b753152be455a9dc29d9ce03a0ddb4d50db0eef0df26657ac01  mrofyt_million44.py (MROF-YT-W44-MILLION-1.0: the tools of waves forty-two and forty-three imported unchanged for the words all three share; the menu enumerated whole; each quantity from what is known by its time; x in 256ths; exact sums by bit planes; the 300 rotations, shared among processes or not, and the level a rule needs; the census and the fifty best; the prices of six markets read once each with no rule computed; the gates before a read is used up; NQ, then ES and RTY on the rules NQ names, each read once and recorded before anything is shown; the decision once; Amendment 94)
+6eaf9a1ddcc6c7e1228355f7fa9b813b28d8aa900005ad1d6393c1794374c4f4  tests_mrofyt_million44.py (36 tests: the menu and its numbers against the registration; the menu's structure and a rule's name; the states at their thresholds; every quantity worked out apart on every day of a hand-built world; no quantity changed by what is not yet known at its time; the calendar; x and its rounding; the bit planes against plain sums; a rotation against pairing day by day; the level against luck's bests rule by rule; one process against several; worlds with nothing real in them; a rule's years, halves and costs; the decision's conditions; nine markets from synthetic exports with a planted effect, read through the command; the gates and the files beside; the once-only reads and decision; what is printed; Amendment 94)
 ```
 
 Frozen DEV results (Amendment 24; shipped in the package from V26 because `tests_mrofyt_costs_risk.py` reproduces them):
@@ -249,7 +252,7 @@ b2a0122b40e6ef140a1cb6fe7011068bfa3cc52039a75b19da54c9fc1e7ae389  ../../docs/pro
 fc567d0e6156a3c9eae78b90dd56a066ce59d40f374fc66c7a7cc3677c4e84a3  ../../docs/MROF_OTHER_MARKETS_RESEARCH_AND_CANDIDATES.md (outside research on crude oil, natural gas, gold, silver, copper, the euro, the yen and bitcoin, and ten sketches a market with their odds given beforehand; nothing registered, no result of this project; supersedes 4b61785c… — the Fed-day paper read in full, Amendment 79; earlier 4b61785c… supersedes 87ff17a5… — five more papers read in full, gold's hours, the month-end fix and bitcoin's trend rule taken from the papers themselves, Amendment 78; first version Amendment 77)
 1c455ee85af75fde8a6319ab3375fe59e17c50705d155f5de331b016fb2ce108  ../../docs/MROF_OWN_SKETCHES_NINE_MARKETS.md (this project's own sketches, untested: ten for NQ and ten for each of the eight other markets, five statistical and five free-form, with their odds given beforehand; nothing registered, no result of this project, Amendment 80)
 77c8b317bc746ff643b7bee2764721daf7001da73431b8ed2a065eee99b0dc86  ../../docs/MROF_NQ_FIFTY_OWN_STRATEGIES.md (fifty strategies of this project's own for NQ, untested, in two batches of 25, each with its reason, what would kill it and its odds given beforehand; written without opening a source; nothing registered, no result of this project, Amendment 85; supersedes 3211dc31… — a note that batch two was frozen as wave forty-three, Amendment 90; earlier 3211dc31… supersedes 6d7c4591… — a note that batch one was then frozen as wave forty-two and that the registration governs where it differs, the lines themselves left as written, Amendment 87)
-757d31ce728b980c2266e117a9eb586536d52a314f8f0d660dad04857c3e47cb  ../../docs/MROF_ARCHITECTURE_HISTORY.md (the architecture as it is now and the five before it, each with what it was, how it ended and what was kept; outcomes as verdicts, quoted from records already in this repository; no number of a later report; supersedes a860eaef… — wave forty-three's row brought to its reads, Amendment 93; earlier a860eaef… supersedes 3113117d… — wave forty-two's row brought to its verdict, Amendment 92; earlier 3113117d… supersedes 02c2dd45… — the amendments it points to now reach 91; earlier 02c2dd45… supersedes 057d8cac… — a row for wave forty-three, Amendment 90; earlier 057d8cac… supersedes eb8b4435… — the rows of waves forty, forty-one and forty-two brought to their verdicts and reads, Amendment 89; earlier eb8b4435… supersedes 5606baad… — the amendments it points to now reach 88; earlier 5606baad… supersedes ee7b501e… — a row for wave forty-two, Amendment 87; earlier ee7b501e… supersedes 857626d7… — the rows of waves thirty-eight to forty-one say what Package V61's run gave, in words, Amendment 86; earlier 857626d7… supersedes 163a7397… — the battery's count taken out of the picture, so that it does not go stale, Amendment 84; earlier 163a7397… supersedes c1bf7ab7… — waves forty and forty-one added to what the present architecture has produced, Amendments 82 and 83; first version Amendment 81)
+ba2891cedd42755a600e9c1550eab9fb4cf566b93fdb2992a87b28af63cb35a1  ../../docs/MROF_ARCHITECTURE_HISTORY.md (the architecture as it is now and the five before it, each with what it was, how it ended and what was kept; outcomes as verdicts, quoted from records already in this repository; no number of a later report; supersedes 757d31ce… — a row for wave forty-four, Amendment 94; earlier 757d31ce… supersedes a860eaef… — wave forty-three's row brought to its reads, Amendment 93; earlier a860eaef… supersedes 3113117d… — wave forty-two's row brought to its verdict, Amendment 92; earlier 3113117d… supersedes 02c2dd45… — the amendments it points to now reach 91; earlier 02c2dd45… supersedes 057d8cac… — a row for wave forty-three, Amendment 90; earlier 057d8cac… supersedes eb8b4435… — the rows of waves forty, forty-one and forty-two brought to their verdicts and reads, Amendment 89; earlier eb8b4435… supersedes 5606baad… — the amendments it points to now reach 88; earlier 5606baad… supersedes ee7b501e… — a row for wave forty-two, Amendment 87; earlier ee7b501e… supersedes 857626d7… — the rows of waves thirty-eight to forty-one say what Package V61's run gave, in words, Amendment 86; earlier 857626d7… supersedes 163a7397… — the battery's count taken out of the picture, so that it does not go stale, Amendment 84; earlier 163a7397… supersedes c1bf7ab7… — waves forty and forty-one added to what the present architecture has produced, Amendments 82 and 83; first version Amendment 81)
 ```
 
 Delivered package (274 files, repo layout preserved so every suite runs
@@ -3493,3 +3496,137 @@ detector hash so registering wave two provably changed nothing.
 
     **Not changed.** No rule, threshold, window or cost. Nothing
     frozen changed (06ce854a…, and RVMR's e348f035…).
+
+94. **Wave forty-four: a million rules from one frozen menu, and the
+    luck of a million taken out (2026-12-04).** The operator asked for
+    a million different rules for NQ, tested so that none gets through
+    by luck, and named what would earn attention: a rule with 1,000
+    trades that is positive in eight years or more. Frozen (commit
+    ee2e069) before its tool was written and before any rule of its
+    menu was computed on a bar,
+    `MROF_YT_WAVE44_MILLION_REGISTRATION.md` keeps those two
+    conditions as requirements and puts in front of them a test built
+    for a million tries.
+
+    **The million are a menu, not a choice:** every pairing the file
+    allows of 67 measured quantities, each with the time by which it
+    is known and in four states against its own last 250 values, and
+    eight states of the calendar, with 92 stretches of holding and two
+    sides. That is 1,074,712 rules of one or two conditions, none
+    picked by hand before or after. A condition may be used only with
+    a stretch that begins at or after the time its quantities are
+    known.
+
+    **Luck is measured, not assumed.** NQ's results are rotated
+    against its conditions 300 times, each day's condition paired with
+    the results of another day and the runs of both left as they are;
+    the best t among the eligible rules in a rotation is what luck did
+    there. A rule beats luck when fewer than 15 of the 300 show a best
+    at or above its own t: at most one chance in twenty, counted over
+    the whole menu at once. A rule passes when it also has 1,000
+    trades on NQ, is above zero in eight of the nine years 2017 to
+    2025, in each half and with every cost doubled, and is above zero
+    on ES and on RTY, each alone. The decision is made once, on the
+    three reports. The odds written beforehand: a rule passing, about
+    one chance in fifteen.
+
+    `mrofyt_million44.py` applies it, importing the tools of waves
+    forty-two and forty-three unchanged for the words all three share.
+    Six markets are read first for their prices only (the euro, the
+    yen, gold, copper, crude oil and bitcoin), then NQ, where the
+    rules are found, then ES and RTY, which compute only the rules
+    NQ's report names, then the decision, once. A rule's sums are
+    exact whole numbers counted from the days' bits, so the million
+    rules are computed whole under all 301 pairings, with nothing
+    sampled; the 300 rotations may be shared among processes, the same
+    arithmetic. `tests_mrofyt_million44.py` (36) holds the menu and
+    its numbers against the registration, works each of the 67
+    quantities out apart on every day of a hand-built world, and shows
+    that none of them changes when anything not yet known at its time
+    is changed. It compares the counted sums with plain sums, a
+    rotation with pairing day by day, and the level with luck's bests
+    worked out rule by rule; it runs the gates, the reads and the
+    decision through the command on nine made-up markets; and in 150
+    small worlds with nothing real in them it counts how often a rule
+    stands above luck. At their first runs five of its cases failed,
+    each a mistake of the suite's own fixtures or of what it assumed
+    of them; the tool was not changed for them.
+
+    The suite was run against 273 deliberate breaks of the tool, one
+    at a time, in a complete copy of the repository: a clock time, a
+    count or a threshold changed; a quantity taken from the day itself
+    or from a later minute; a state's tie or its side reversed; the
+    cost, the side or the holding-anyway term of x changed; a rotation
+    turned the other way, cut short or left out; the level taken a
+    place higher or lower; a condition of the verdict removed; a gate
+    switched off; a second read allowed. At the first run 262 were
+    caught, 215 by a check that fails and 47 because the suite itself
+    stops with an error under the break; three ran past the time limit
+    of fifteen minutes, each a break under which the tool sets about
+    naming a great part of the menu; eight were not caught; and two of
+    the 262 were caught only where the suite compares a number with
+    the registration's. Two of the eight change nothing the tool does,
+    and no case of behaviour can catch them: the scan of a day keeping
+    the bar that starts at 16:00, which no clock time of the menu
+    reaches, and a prices read counted as a market's read, when no
+    market is read for both. For each of the other six, and for the
+    two caught by a number alone, the suite now holds a case of the
+    behaviour itself: a market's own index; the events file's days
+    reaching the calendar; a ledger that already holds other waves'
+    reads and a decision of theirs; a decision asked for with one
+    market given twice and another missing; a read without a file for
+    its report; the mark on a rule that passed; the level as the 15th
+    largest of luck's bests; and the census counted against its own
+    numbers. Three of the six were seen by review while the run was
+    still going, three by the run. One line of the tool was changed
+    during the run, by review against the registration's §5: where no
+    rule at all is above zero under a rotation, luck's best is now the
+    largest t there is and is no longer left without a value. Two
+    breaks of that line were added, and all 275 were then run against
+    the suite as it stands: 273 were caught, 221 by a check that
+    fails, 51 because the suite stops with an error, and one by checks
+    that fail before it runs past the time limit; the two not caught
+    are the two that change nothing. None is caught by the comparison
+    of a number alone.
+
+    **Rehearsed as the operator will run it.** Nine markets were
+    written as made-up exports from 2015-12 to 2026-06, the listed
+    holidays kept as days without a session or as short sessions, with
+    the three index files, the yield's file and an events file beside,
+    and the tool was run with every registered number unchanged, on a
+    copy of the operator's ledger. The nine read lines of the steps
+    were pasted as written and then pasted again: every line of the
+    second paste was refused and the reports of the first were kept.
+    The decision was shown, made once and refused a second time, and a
+    read after it was refused. One effect was planted in the tape of
+    NQ, ES and RTY: from 13:00 to 14:00 the price goes on, by a
+    little, the way it went from 09:30 to 13:00. Eighty-six rules
+    stood above luck, every one of them holding over some of the
+    planted hour; fifty-five of them passed, each beginning its
+    stretch at 13:00 or at 13:30, and no other rule passed. The whole
+    was run twice, the second time with the tool as it stands, and the
+    reports of the two runs are the same byte for byte.
+
+    **And where there is nothing to find.** NQ was written twice more,
+    the same length, with no effect in it, and the whole test was run
+    on each. No rule stood above luck in either, and the best of the
+    million was in each an ordinary one among luck's 300 bests. In the
+    suite, of 150 small worlds with nothing real in them a rule stood
+    above luck in 6, where the count of rotations used there allows
+    about 11. All of this shows that the commands run and that the
+    numbers behave; it says nothing about the market.
+
+    **Two things the rehearsal showed about the test itself,** written
+    into the implementation record before NQ is read. Luck is measured
+    after costs: under a rotation every rule still pays its costs, so
+    luck's best is lower than a million tries without costs would
+    show, and the level expected beforehand is probably too high; it
+    is left as written. And the first five rotations, by 20 to about
+    60 days, pair a day's condition with results that its 20- and
+    60-day returns contain, so they can show a best that luck alone
+    would not. That can only raise the level a rule needs, never lower
+    it; the registered rotations are left as they are.
+
+    No bar of a real market has been read by the tool. The files are
+    not in V63; the package that carries them is recorded when it is
+    built. Nothing frozen changed (06ce854a…, and RVMR's e348f035…).
