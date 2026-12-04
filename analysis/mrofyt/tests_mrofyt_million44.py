@@ -5,7 +5,8 @@
 # quantities on a hand-built world, worked out apart; that no quantity
 # changes when anything at or after the time it is known is changed; a
 # trade's x in 256ths; the bit planes against plain sums; the rotations
-# and the level a rule needs; a rule's years, halves and costs; the
+# and the level a rule needs, alone and shared among processes; worlds
+# with nothing real in them; a rule's years, halves and costs; the
 # decision's conditions; then nine markets from synthetic NinjaTrader-
 # format exports with one planted effect, read through the command.
 # Synthetic data verifies CODE BEHAVIOR only, never market evidence. No
@@ -19,6 +20,7 @@ import math
 import os
 import random
 import shutil
+import subprocess
 import sys
 import tempfile
 from contextlib import redirect_stdout
@@ -672,6 +674,59 @@ t('F7d: the rotations are spread over the days, none nearer than 20 to '
   and K.offset(299, 2726) <= 2726 - 21 and
   len({K.offset(j, 2726) for j in range(300)}) == 300)
 
+DRIVER = os.path.join(WORK, 'pool_driver.py')
+with open(DRIVER, 'w') as fh_:
+    fh_.write('''import json, random, sys
+sys.path.insert(0, sys.argv[1])
+import mrofyt_million44 as K
+
+
+def world():
+    rng = random.Random(5)
+    n = 300
+    masks = [sum(1 << i for i in range(n) if rng.random() < 0.5)
+             for _ in range(12)]
+    planes = []
+    for _s in range(5):
+        xl = [None if rng.random() < 0.1 else
+              max(-4095, min(4095, int(rng.gauss(0, 300))))
+              for _ in range(n)]
+        sides = tuple(K.planes_of(v) for v in (
+            xl, [None if x is None else max(-4095, -x - 3) for x in xl]))
+        planes.append((sides[0][0], tuple(p[1:] for p in sides)))
+    return masks, [list(range(12)) for _ in planes], planes, n
+
+
+if __name__ == '__main__':
+    K.N_ROT = 24
+    if sys.argv[3] == 'broken':
+        K._pool_rot = lambda k: None      # cannot be sent to a worker
+    print(json.dumps(K.luck_bests(*world(), workers=int(sys.argv[2]))))
+''')
+
+
+def driver(workers, mode='whole'):
+    p_ = subprocess.run([sys.executable, '-B', DRIVER, HERE, str(workers),
+                         mode], capture_output=True, text=True, timeout=300)
+    try:
+        return json.loads(p_.stdout), p_.stderr
+    except ValueError:
+        return None, p_.stderr
+
+
+alone7, err1 = driver(1)
+shared7, err3 = driver(3)
+broken7, errb = driver(2, 'broken')
+t('F7e: shared among three processes the rotations give what one process '
+  'gives, in the same order; when the workers cannot be used the rest is '
+  'done in one process and says so; by default half the processors '
+  'work, eight at most',
+  alone7 is not None and len(alone7) == 24 and alone7 == shared7 == broken7
+  and len({b for b, _c in alone7}) > 12 and
+  err1 == '' and err3 == '' and 'going on in one process' in errb and
+  [K.default_workers(c) for c in (None, 1, 2, 3, 4, 8, 12, 16, 64)] ==
+  [1, 1, 1, 1, 2, 4, 6, 8, 8])
+
 
 # ---------------------------------------------------------------------
 # F8: finding, on a small menu and a made-up board
@@ -1073,9 +1128,10 @@ def m_out(mk):
     return os.path.join(OUT, 'w44_%s.json' % mk.lower())
 
 
-def market_args(mk, *more):
+def market_args(mk, *more, **kw):
     return (FOLD[mk], '--market', mk, '--iv-dir', FRED, '--events', EVF,
-            '--yield', YF, '--prices-dir', OUT, '--out', m_out(mk)) + more
+            '--yield', YF, '--prices-dir', OUT, '--out', m_out(mk),
+            '--workers', kw.get('workers', '1')) + more
 
 
 # ---------------------------------------------------------------------
@@ -1126,6 +1182,8 @@ t('F11: the six other markets\' prices are read once each and recorded: '
 # F12: NQ, where the rules are found
 # ---------------------------------------------------------------------
 rc_c0, out_c0 = run(*market_args('ES', '--rules', m_out('NQ')))
+rc_w0, out_w0 = run(*market_args('NQ', workers='0'))
+rc_wx, out_wx = run(*market_args('NQ', workers='many'))
 rc_n, out_n = run(*market_args('NQ'))
 rc_n2, out_n2 = run(*market_args('NQ'))
 nq = jload(m_out('NQ'))
@@ -1169,6 +1227,8 @@ t('F12a: NQ is read once, after the prices, and recorded; a confirming '
   'market is not read before it; its report gives the menu, the eligible '
   'rules, every rotation\'s best, the level, the census and the fifty best',
   rc_c0 == 2 and 'NQ is read first' in out_c0 and
+  rc_w0 == 2 and rc_wx == 2 and '--workers is a whole number' in out_w0 and
+  '--workers is a whole number' in out_wx and
   rc_n == 0 and 'read recorded (7 entries' in out_n and
   rc_n2 == 2 and 'REFUSED: this wave has read NQ' in out_n2 and
   nq['market'] == 'NQ' and nq['index'] == 'VXNCLS' and

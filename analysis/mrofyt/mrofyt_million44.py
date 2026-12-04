@@ -30,6 +30,8 @@ Read-only; no order is placed.
         --iv-dir <folder with VXNCLS.csv, VIXCLS.csv, RVXCLS.csv>
         --events events.csv --yield DGS10.csv
         --prices-dir <folder with the w44_p files> --out w44_nq.json
+        (the rotations are shared among half the machine's processors,
+         eight at most; --workers 1 keeps them in one process)
     python mrofyt_million44.py "<ES minute exports>" --market ES
         (the same files) --rules w44_nq.json --out w44_es.json
     python mrofyt_million44.py --decide w44_nq.json w44_es.json
@@ -38,11 +40,13 @@ Read-only; no order is placed.
 """
 import bisect
 import collections
+import concurrent.futures
 import datetime
 import heapq
 import itertools
 import json
 import math
+import multiprocessing
 import os
 import sys
 
@@ -585,6 +589,53 @@ def sweep(masks, elig, planes, level=None):
     return best, counts, above, sorted(top, reverse=True)
 
 
+_POOL = {}
+
+
+def _pool_init(masks, elig, planes, n):
+    _POOL.update(masks=masks, elig=elig, planes=planes, n=n)
+
+
+def _pool_rot(k):
+    """One rotation's best and census, in a worker."""
+    return sweep(_POOL['masks'], _POOL['elig'],
+                 rotate(_POOL['planes'], k, _POOL['n']))[:2]
+
+
+def default_workers(cpus):
+    """Half the machine's processors, eight at most."""
+    return max(1, min(8, (cpus or 1) // 2))
+
+
+def luck_bests(masks, elig, planes, n, progress=None, workers=1):
+    """[(the best t, the census counts)] of each rotation, in order.
+    With more than one worker the rotations are shared among processes:
+    each is the same arithmetic on the same numbers, and whatever a
+    failed pool leaves undone is done here."""
+    ks = [offset(j, n) for j in range(N_ROT)]
+    out = []
+    if workers > 1:
+        try:
+            with concurrent.futures.ProcessPoolExecutor(
+                    workers, mp_context=multiprocessing.get_context('spawn'),
+                    initializer=_pool_init,
+                    initargs=(masks, elig, planes, n)) as ex:
+                for r in ex.map(_pool_rot, ks):
+                    if progress:
+                        progress(len(out))
+                    out.append((r[0], list(r[1])))
+        except Exception as exc:          # the pool, never the arithmetic
+            sys.stderr.write('  the %d workers stopped (%s: %s); going on '
+                             'in one process\n' % (
+                                 workers, type(exc).__name__, exc))
+            sys.stderr.flush()
+    for j in range(len(out), N_ROT):
+        if progress:
+            progress(j)
+        out.append(sweep(masks, elig, rotate(planes, ks[j], n))[:2])
+    return out
+
+
 def detail(board, cond, stretch, side):
     """A rule on one market, worked out day by day."""
     ctx = board.ctx
@@ -618,7 +669,7 @@ def detail(board, cond, stretch, side):
         doubled_ok=mean2 is not None and mean2 > 0)
 
 
-def find(board, progress=None):
+def find(board, progress=None, workers=1):
     """Registration 5 on the market the rules are found on: the menu,
     the rotations, the level a rule needs, the census, every rule above
     the level and the fifty best."""
@@ -638,13 +689,8 @@ def find(board, progress=None):
         n_rules += len(SIDES) * len(idx)
         n_elig += len(SIDES) * len(e)
         elig.append(e)
-    bests, luck = [], []
-    for j in range(N_ROT):
-        if progress:
-            progress(j)
-        b, cnt, _a, _t = sweep(masks, elig, rotate(planes, offset(j, n), n))
-        bests.append(b)
-        luck.append(cnt)
+    rot = luck_bests(masks, elig, planes, n, progress, workers)
+    bests, luck = [b for b, _c in rot], [c for _b, c in rot]
     level = sorted(bests, reverse=True)[BEAT - 1]
     best, cnt, above, top = sweep(masks, elig, planes, level)
 
@@ -778,12 +824,12 @@ def board_of(path, market, iv_dir, events_path, yield_path, prices_dir,
 
 
 def run_found(path, iv_dir, events_path, yield_path, prices_dir,
-              gaps_ok=False, progress=None):
+              gaps_ok=False, progress=None, workers=1):
     """NQ: the menu, the rotations, the census, what stands above luck
     and the fifty best."""
     board, rep = board_of(path, FOUND_ON, iv_dir, events_path, yield_path,
                           prices_dir, gaps_ok)
-    rep.update(find(board, progress))
+    rep.update(find(board, progress, workers))
     return rep
 
 
@@ -1145,9 +1191,18 @@ def main(argv=None, ledger=None):
             files = (arg('--iv-dir'), arg('--events'), arg('--yield'),
                      arg('--prices-dir'))
             if market == FOUND_ON:
+                try:
+                    workers = int(arg('--workers')) if '--workers' in argv \
+                        else default_workers(os.cpu_count())
+                except (TypeError, ValueError):
+                    workers = 0
+                if workers < 1:
+                    print('STOPPED: --workers is a whole number, 1 or more. '
+                          'Nothing was read.')
+                    return 2
                 rep = run_found(argv[0], *files, gaps_ok=gaps_ok,
                                 progress=None if '--quiet' in argv
-                                else _progress)
+                                else _progress, workers=workers)
                 n_of = rep['menu']['rules']
             else:
                 if not read_made(ledger, 'market', FOUND_ON):
