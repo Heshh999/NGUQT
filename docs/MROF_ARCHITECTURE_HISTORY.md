@@ -83,7 +83,7 @@ twenty-nine a registration is committed before its tool is written.
   rules, the tools, the tests and the verdicts in words.
 - **No order is authorized by any verdict.**
 
-**What it has produced so far** (verdicts; manifest Amendments 52 to 90)
+**What it has produced so far** (verdicts; manifest Amendments 52 to 91)
 
 | Question | Verdict |
 | --- | --- |
