@@ -254,7 +254,7 @@ b2a0122b40e6ef140a1cb6fe7011068bfa3cc52039a75b19da54c9fc1e7ae389  ../../docs/pro
 fc567d0e6156a3c9eae78b90dd56a066ce59d40f374fc66c7a7cc3677c4e84a3  ../../docs/MROF_OTHER_MARKETS_RESEARCH_AND_CANDIDATES.md (outside research on crude oil, natural gas, gold, silver, copper, the euro, the yen and bitcoin, and ten sketches a market with their odds given beforehand; nothing registered, no result of this project; supersedes 4b61785c… — the Fed-day paper read in full, Amendment 79; earlier 4b61785c… supersedes 87ff17a5… — five more papers read in full, gold's hours, the month-end fix and bitcoin's trend rule taken from the papers themselves, Amendment 78; first version Amendment 77)
 1c455ee85af75fde8a6319ab3375fe59e17c50705d155f5de331b016fb2ce108  ../../docs/MROF_OWN_SKETCHES_NINE_MARKETS.md (this project's own sketches, untested: ten for NQ and ten for each of the eight other markets, five statistical and five free-form, with their odds given beforehand; nothing registered, no result of this project, Amendment 80)
 cea3f46adb478e51ba5f34c5be780e5beb94e6794d8a336a67edd7c7434b1788  ../../docs/MROF_NQ_FIFTY_OWN_STRATEGIES.md (fifty strategies of this project's own for NQ, untested, in two batches of 25, each with its reason, what would kill it and its odds given beforehand; written without opening a source; nothing registered, no result of this project, Amendment 85; supersedes 77c8b317… — a note that both batches were judged and none of the forty-four lines passes, Amendment 96; earlier 77c8b317… supersedes 3211dc31… — a note that batch two was frozen as wave forty-three, Amendment 90; earlier 3211dc31… supersedes 6d7c4591… — a note that batch one was then frozen as wave forty-two and that the registration governs where it differs, the lines themselves left as written, Amendment 87)
-c60e7c2197f3bc3b44c532034613682b3b1811a510a358cbb32c6377822c2b59  ../../docs/MROF_ARCHITECTURE_HISTORY.md (the architecture as it is now and the five before it, each with what it was, how it ended and what was kept; outcomes as verdicts, quoted from records already in this repository; no number of a later report; supersedes 0ce9b204… — a rule added, that what came through is left alone, and the amendments it points to now reach 99; earlier 0ce9b204… supersedes eea6e4d1… — the amendments it points to now reach 98; earlier eea6e4d1… supersedes b9c4246f… — the amendments it points to now reach 97; earlier b9c4246f… supersedes 4806d168… — wave forty-three's row brought to its verdict and wave forty-four's to its reads, Amendment 96; earlier 4806d168… supersedes ba2891ce… — the amendments it points to now reach 95; earlier ba2891ce… supersedes 757d31ce… — a row for wave forty-four, Amendment 94; earlier 757d31ce… supersedes a860eaef… — wave forty-three's row brought to its reads, Amendment 93; earlier a860eaef… supersedes 3113117d… — wave forty-two's row brought to its verdict, Amendment 92; earlier 3113117d… supersedes 02c2dd45… — the amendments it points to now reach 91; earlier 02c2dd45… supersedes 057d8cac… — a row for wave forty-three, Amendment 90; earlier 057d8cac… supersedes eb8b4435… — the rows of waves forty, forty-one and forty-two brought to their verdicts and reads, Amendment 89; earlier eb8b4435… supersedes 5606baad… — the amendments it points to now reach 88; earlier 5606baad… supersedes ee7b501e… — a row for wave forty-two, Amendment 87; earlier ee7b501e… supersedes 857626d7… — the rows of waves thirty-eight to forty-one say what Package V61's run gave, in words, Amendment 86; earlier 857626d7… supersedes 163a7397… — the battery's count taken out of the picture, so that it does not go stale, Amendment 84; earlier 163a7397… supersedes c1bf7ab7… — waves forty and forty-one added to what the present architecture has produced, Amendments 82 and 83; first version Amendment 81)
+de768786d8714aef3318a72566df7a19a77bbc2c73f66813fb991894903258d9  ../../docs/MROF_ARCHITECTURE_HISTORY.md (the architecture as it is now and the five before it, each with what it was, how it ended and what was kept; outcomes as verdicts, quoted from records already in this repository; no number of a later report; supersedes c60e7c21… — the amendments it points to now reach 100; earlier c60e7c21… supersedes 0ce9b204… — a rule added, that what came through is left alone, and the amendments it points to now reach 99; earlier 0ce9b204… supersedes eea6e4d1… — the amendments it points to now reach 98; earlier eea6e4d1… supersedes b9c4246f… — the amendments it points to now reach 97; earlier b9c4246f… supersedes 4806d168… — wave forty-three's row brought to its verdict and wave forty-four's to its reads, Amendment 96; earlier 4806d168… supersedes ba2891ce… — the amendments it points to now reach 95; earlier ba2891ce… supersedes 757d31ce… — a row for wave forty-four, Amendment 94; earlier 757d31ce… supersedes a860eaef… — wave forty-three's row brought to its reads, Amendment 93; earlier a860eaef… supersedes 3113117d… — wave forty-two's row brought to its verdict, Amendment 92; earlier 3113117d… supersedes 02c2dd45… — the amendments it points to now reach 91; earlier 02c2dd45… supersedes 057d8cac… — a row for wave forty-three, Amendment 90; earlier 057d8cac… supersedes eb8b4435… — the rows of waves forty, forty-one and forty-two brought to their verdicts and reads, Amendment 89; earlier eb8b4435… supersedes 5606baad… — the amendments it points to now reach 88; earlier 5606baad… supersedes ee7b501e… — a row for wave forty-two, Amendment 87; earlier ee7b501e… supersedes 857626d7… — the rows of waves thirty-eight to forty-one say what Package V61's run gave, in words, Amendment 86; earlier 857626d7… supersedes 163a7397… — the battery's count taken out of the picture, so that it does not go stale, Amendment 84; earlier 163a7397… supersedes c1bf7ab7… — waves forty and forty-one added to what the present architecture has produced, Amendments 82 and 83; first version Amendment 81)
 ```
 
 Delivered package (279 files, repo layout preserved so every suite runs
@@ -3831,5 +3831,72 @@ detector hash so registering wave two provably changed nothing.
     registered: it reads only sessions that nothing has read, at its
     four dates, and it is the validation the instruction asks to be
     reported. No order is authorized by any of this.
+
+    Nothing frozen changed (06ce854a…, and RVMR's e348f035…).
+
+100. **Wave forty-four audited, at the operator's request
+    (2026-12-05).** No verdict and no result. The operator asked for
+    a technical account of how the wave was designed, generated,
+    tested and judged, drawn from the source and the records and not
+    from memory, with no new historical test, no rule or requirement
+    changed, and no forward data touched.
+
+    **How it was made.** The frozen registration and its
+    implementation record, the tool and its suite, Amendments 94 to
+    96, the history of this repository, and the operator's three
+    reports and ledger were read. No bar of a real market was read
+    and no rule was run on one. What the audit works out is
+    arithmetic on figures the reports already hold, counts of the
+    menu from the tool's own functions, or runs on the made-up
+    markets of the rehearsal. Each statement in it is marked as
+    verified in a source, derived, measured on made-up data only,
+    judged, or in no record. The audit is with the operator and not
+    in this repository, because it holds results (sha256
+    c63c5d0b044f0a775eb4daab12427a2adeaf84a09fd9abd522a4923354f95bc9).
+
+    **A property of the registered score, found by the audit.** It
+    is a property of the formula and is shown without market data.
+    When a condition says nothing, a rule's t is not centred on zero
+    and its spread is not one. It is centred below zero by the rule's
+    costs, as the implementation record says. And its spread is the
+    root of one less the share of days the rule trades, because
+    holding-anyway is the mean over every day of the half, the rule's
+    own days among them. On random numbers, with the tool's own
+    arithmetic, a share of 0.25 gave a spread of 0.89 where that root
+    is 0.87; a share of 0.50 gave 0.71 for 0.71; a share of 0.75 gave
+    0.50 for 0.50. On the made-up market with nothing in it, sixteen
+    rules under the 300 registered rotations showed the centre and
+    the spread this predicts, to within 0.16 and 0.08.
+
+    **What follows, and what does not.** The level written under
+    "Expected beforehand" was reckoned for a score whose spread is
+    one. The registered score's is smaller, so that expectation and a
+    measured level are not on one scale. And the largest t over the
+    menu is not an even contest among rules: one that trades often,
+    or over a short stretch, starts lower. On the two made-up markets
+    with nothing in them, luck's best was a rule of half an hour in 1
+    of 600 rotations, though such rules are about a sixth of the
+    menu. None of this changes the registered test, which stands as
+    frozen: a rule passes or not by the rotations of its own t. No
+    rule is scored again, and no other score is tried on these bars.
+
+    **Checked again by another method.** The whole menu under the
+    300 rotations was computed again on three made-up markets with
+    ordinary matrix arithmetic in place of the days' bits. Luck's 300
+    bests and the best rule came out as in the tool's own reports of
+    those markets, to the last printed digit.
+
+    **What no record holds.** The audit could not give, for any rule,
+    its trades by year, its share of winners, a profit factor, a
+    deepest fall, points, or its results day by day; nor the census
+    rotation by rotation, nor the number of rules through each
+    requirement over the whole menu. The wave's reports do not hold
+    them. The describing tool of Amendment 97 gives some of them for
+    the rules NQ's report names, when the operator runs it.
+
+    **Withdrawn.** A comparison made in conversation, of the t of
+    earlier waves' rules with this wave's luck, is withdrawn: the two
+    are not on one scale, and a rule is judged by its own wave's
+    registered test alone.
 
     Nothing frozen changed (06ce854a…, and RVMR's e348f035…).

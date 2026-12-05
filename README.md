@@ -122,7 +122,7 @@ What defines it:
   not tested again on data that judged them, and no variant made. The forward record goes
   on as registered.
 
-| Tool | Asks | Where it stands (verdicts; manifest Amendments 52 to 99) |
+| Tool | Asks | Where it stands (verdicts; manifest Amendments 52 to 100) |
 |---|---|---|
 | The forecast | how far will the market move today | held on markets it had not seen; on months no range tool had read, the longer version was not better than the plain one (the three past ranges), so the describing tool starts from the plain one |
 | The rules | which way | of fifteen screened, one (weakness at the close) is tracked forward with no orders; the noise-area rule continues only as a narrower claim under the same forward test; the opening-range rule is dropped; twenty-five new rules of the project's own for NQ are fixed exactly and judged (wave forty-two): none passes, and all are dropped; nineteen more (batch two, wave forty-three) are fixed exactly and judged: none passes, and all are dropped; a million rules from one fixed menu, with the luck of a million tries measured and taken out (wave forty-four), are frozen and built, and every market of it has been read once; its decision is still to be made |
@@ -480,7 +480,7 @@ capture installation and operation.
   inputs uncomputed, so it cannot fire on real data. A4 runs with one of its two
   alternative residual inputs uncomputed.
 - Twenty-three registered waves sit on the runner through observation hooks (see
-  `analysis/mrofyt/REVIEW_PACKAGE_MANIFEST_v01_6_7.md`, Amendments 18–99). On DEV, wave
+  `analysis/mrofyt/REVIEW_PACKAGE_MANIFEST_v01_6_7.md`, Amendments 18–100). On DEV, wave
   six's L2 (fade the failed break of a daily range level when the order flow turns) is
   the one idea with support: 57 trades, +6.15 points a trade net of costs, most of it from
   one session. Wave fourteen fixes the first L2 signal at each level per session as the
@@ -608,7 +608,10 @@ capture installation and operation.
   nothing, and runs only after the wave's decision (Amendment 97). At the operator's
   instruction A, B and E are protected: their registrations stay as frozen, no variant of
   them is made, and what the reports hold about them is collected in one record kept with
-  the operator, not here (Amendment 99).
+  the operator, not here (Amendment 99). At the operator's request wave forty-four was
+  then audited from its source and its records, with no bar read and nothing changed; the
+  audit is with the operator, and a property of the registered score that it found is
+  written down (Amendment 100).
   `mrofyt_checkpoint.py` (V40, extended through V47) runs every recordings test on one
   read, each wave's report byte-identical to its own command; `--nq-only` reads NQ
   alone, about half the work. Package V65: 1264/1264 research checks and 46/46
