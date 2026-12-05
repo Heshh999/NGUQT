@@ -254,7 +254,7 @@ b2a0122b40e6ef140a1cb6fe7011068bfa3cc52039a75b19da54c9fc1e7ae389  ../../docs/pro
 fc567d0e6156a3c9eae78b90dd56a066ce59d40f374fc66c7a7cc3677c4e84a3  ../../docs/MROF_OTHER_MARKETS_RESEARCH_AND_CANDIDATES.md (outside research on crude oil, natural gas, gold, silver, copper, the euro, the yen and bitcoin, and ten sketches a market with their odds given beforehand; nothing registered, no result of this project; supersedes 4b61785c… — the Fed-day paper read in full, Amendment 79; earlier 4b61785c… supersedes 87ff17a5… — five more papers read in full, gold's hours, the month-end fix and bitcoin's trend rule taken from the papers themselves, Amendment 78; first version Amendment 77)
 1c455ee85af75fde8a6319ab3375fe59e17c50705d155f5de331b016fb2ce108  ../../docs/MROF_OWN_SKETCHES_NINE_MARKETS.md (this project's own sketches, untested: ten for NQ and ten for each of the eight other markets, five statistical and five free-form, with their odds given beforehand; nothing registered, no result of this project, Amendment 80)
 cea3f46adb478e51ba5f34c5be780e5beb94e6794d8a336a67edd7c7434b1788  ../../docs/MROF_NQ_FIFTY_OWN_STRATEGIES.md (fifty strategies of this project's own for NQ, untested, in two batches of 25, each with its reason, what would kill it and its odds given beforehand; written without opening a source; nothing registered, no result of this project, Amendment 85; supersedes 77c8b317… — a note that both batches were judged and none of the forty-four lines passes, Amendment 96; earlier 77c8b317… supersedes 3211dc31… — a note that batch two was frozen as wave forty-three, Amendment 90; earlier 3211dc31… supersedes 6d7c4591… — a note that batch one was then frozen as wave forty-two and that the registration governs where it differs, the lines themselves left as written, Amendment 87)
-0ce9b20473dc4bcdcb02020c7b3003c5be4bf04b2d634086ae9cc2dd8f7954f5  ../../docs/MROF_ARCHITECTURE_HISTORY.md (the architecture as it is now and the five before it, each with what it was, how it ended and what was kept; outcomes as verdicts, quoted from records already in this repository; no number of a later report; supersedes eea6e4d1… — the amendments it points to now reach 98; earlier eea6e4d1… supersedes b9c4246f… — the amendments it points to now reach 97; earlier b9c4246f… supersedes 4806d168… — wave forty-three's row brought to its verdict and wave forty-four's to its reads, Amendment 96; earlier 4806d168… supersedes ba2891ce… — the amendments it points to now reach 95; earlier ba2891ce… supersedes 757d31ce… — a row for wave forty-four, Amendment 94; earlier 757d31ce… supersedes a860eaef… — wave forty-three's row brought to its reads, Amendment 93; earlier a860eaef… supersedes 3113117d… — wave forty-two's row brought to its verdict, Amendment 92; earlier 3113117d… supersedes 02c2dd45… — the amendments it points to now reach 91; earlier 02c2dd45… supersedes 057d8cac… — a row for wave forty-three, Amendment 90; earlier 057d8cac… supersedes eb8b4435… — the rows of waves forty, forty-one and forty-two brought to their verdicts and reads, Amendment 89; earlier eb8b4435… supersedes 5606baad… — the amendments it points to now reach 88; earlier 5606baad… supersedes ee7b501e… — a row for wave forty-two, Amendment 87; earlier ee7b501e… supersedes 857626d7… — the rows of waves thirty-eight to forty-one say what Package V61's run gave, in words, Amendment 86; earlier 857626d7… supersedes 163a7397… — the battery's count taken out of the picture, so that it does not go stale, Amendment 84; earlier 163a7397… supersedes c1bf7ab7… — waves forty and forty-one added to what the present architecture has produced, Amendments 82 and 83; first version Amendment 81)
+c60e7c2197f3bc3b44c532034613682b3b1811a510a358cbb32c6377822c2b59  ../../docs/MROF_ARCHITECTURE_HISTORY.md (the architecture as it is now and the five before it, each with what it was, how it ended and what was kept; outcomes as verdicts, quoted from records already in this repository; no number of a later report; supersedes 0ce9b204… — a rule added, that what came through is left alone, and the amendments it points to now reach 99; earlier 0ce9b204… supersedes eea6e4d1… — the amendments it points to now reach 98; earlier eea6e4d1… supersedes b9c4246f… — the amendments it points to now reach 97; earlier b9c4246f… supersedes 4806d168… — wave forty-three's row brought to its verdict and wave forty-four's to its reads, Amendment 96; earlier 4806d168… supersedes ba2891ce… — the amendments it points to now reach 95; earlier ba2891ce… supersedes 757d31ce… — a row for wave forty-four, Amendment 94; earlier 757d31ce… supersedes a860eaef… — wave forty-three's row brought to its reads, Amendment 93; earlier a860eaef… supersedes 3113117d… — wave forty-two's row brought to its verdict, Amendment 92; earlier 3113117d… supersedes 02c2dd45… — the amendments it points to now reach 91; earlier 02c2dd45… supersedes 057d8cac… — a row for wave forty-three, Amendment 90; earlier 057d8cac… supersedes eb8b4435… — the rows of waves forty, forty-one and forty-two brought to their verdicts and reads, Amendment 89; earlier eb8b4435… supersedes 5606baad… — the amendments it points to now reach 88; earlier 5606baad… supersedes ee7b501e… — a row for wave forty-two, Amendment 87; earlier ee7b501e… supersedes 857626d7… — the rows of waves thirty-eight to forty-one say what Package V61's run gave, in words, Amendment 86; earlier 857626d7… supersedes 163a7397… — the battery's count taken out of the picture, so that it does not go stale, Amendment 84; earlier 163a7397… supersedes c1bf7ab7… — waves forty and forty-one added to what the present architecture has produced, Amendments 82 and 83; first version Amendment 81)
 ```
 
 Delivered package (279 files, repo layout preserved so every suite runs
@@ -3776,3 +3776,60 @@ detector hash so registering wave two provably changed nothing.
     1264/1264 + 46/46, the same suite by suite from the repository and
     from inside the unzipped package (`tests_mles_v12.py` and
     `tests_mrof_barexport.py` need the Mono compiler, `mcs`).
+
+99. **A, B and E protected, at the operator's instruction
+    (2026-12-05).** No verdict and no result. The operator instructed
+    that the strategies which came through the recent research be
+    identified and written into one record; that their specifications
+    be kept as they are; that they be not modified, optimized, tested
+    again or varied; and that what is known of how they did be kept
+    with the operator, apart from any tool that proposes new
+    strategies.
+
+    **Which.** The three rules that passed wave twenty-four's screen:
+    A, B and E. Their standing is the one this manifest already holds,
+    and the record keeps the three apart by it. E is on the forward
+    record. B is on it as a narrower claim, having failed wave
+    twenty-five as registered. A is dropped, and is in the record so
+    that it is neither brought back nor varied. None is proven, and
+    the record says so of each.
+
+    **The record** is `NGUQT_PROTECTED_SUCCESSFUL_STRATEGIES.json`,
+    sha256
+    8af8b7c088bc7e9b33b52ebf2d9a2a0d987e6f73a945c6354a860e795a2271eb.
+    It is with the operator and not in this repository, because it
+    holds results. For each rule it gives the frozen paragraph of its
+    registration word for word and, under eleven headings, what the
+    reports hold: trades and coverage, the years, ratios, falls, the
+    resampling of the account plan, the other markets, the months
+    nothing had read, how the rules move together, the forward record,
+    and what is still required. What is historical is kept apart from
+    what was shown on data a rule had not been tried on.
+
+    **How it was made.** No bar was read and no rule was run. A script
+    copied every figure from a report that already existed, its file
+    and field named beside it, or worked it out by arithmetic from
+    such figures and marked it so. A figure that no report holds is
+    left empty with the reason: filling it would need the bars again.
+    A second script checked the record against the text the tools had
+    printed, against the registrations at this commit with their
+    hashes here, and for its own sums: 417 checks. At its first run six
+    failed, each through a mistake of the checking script and none of
+    the record. The record was then broken on purpose in 28 places,
+    one at a time, and each was noticed. The record went to the
+    operator in a package with the reports it was copied from and the
+    registrations it quotes (45 files, sha256
+    264195ae10d16100804b44828add6e291696f2f7ae056de81641a03d00e60fa6);
+    from a fresh unzip the checking script passed on the package's own
+    copies.
+
+    **What it binds.** Nothing in the registrations of waves
+    twenty-four, twenty-five and thirty-nine changes. No variant of A,
+    B or E is written or tried, under any name; the changes already
+    tried (waves twenty-six, thirty to thirty-three and thirty-seven)
+    stay closed. The forward record of wave thirty-nine goes on as
+    registered: it reads only sessions that nothing has read, at its
+    four dates, and it is the validation the instruction asks to be
+    reported. No order is authorized by any of this.
+
+    Nothing frozen changed (06ce854a…, and RVMR's e348f035…).

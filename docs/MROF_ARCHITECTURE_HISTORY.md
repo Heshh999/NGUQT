@@ -81,9 +81,12 @@ twenty-nine a registration is committed before its tool is written.
   built and judged apart from any rule that picks a direction.
 - **Results stay out of the repository.** It is public. It holds the
   rules, the tools, the tests and the verdicts in words.
+- **What came through is left alone.** A, B and E stay as frozen: not
+  changed, not tuned, not tested again on data that judged them, and
+  no variant made. The forward record goes on as registered.
 - **No order is authorized by any verdict.**
 
-**What it has produced so far** (verdicts; manifest Amendments 52 to 98)
+**What it has produced so far** (verdicts; manifest Amendments 52 to 99)
 
 | Question | Verdict |
 | --- | --- |
