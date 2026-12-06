@@ -86,7 +86,7 @@ twenty-nine a registration is committed before its tool is written.
   no variant made. The forward record goes on as registered.
 - **No order is authorized by any verdict.**
 
-**What it has produced so far** (verdicts; manifest Amendments 52 to 100)
+**What it has produced so far** (verdicts; manifest Amendments 52 to 101)
 
 | Question | Verdict |
 | --- | --- |
@@ -104,6 +104,7 @@ twenty-nine a registration is committed before its tool is written.
 | Fifty strategies of the project's own for NQ; the first twenty-five fixed exactly, to run unchanged on NQ, ES and RTY (wave 42) | none of the twenty-five passes; all are dropped |
 | The fifty's second batch: nineteen lines fixed exactly, to run unchanged on NQ, ES and RTY; six left out for want of their data (wave 43) | none of the nineteen passes; all are dropped |
 | A million rules from one fixed menu, found on NQ and confirmed on ES and RTY, with the luck of a million tries measured by 300 rotations and taken out (wave 44) | frozen, built, and every market read once; the decision is still to be made |
+| Five rules that did not pass that wave, watched on NQ's sessions from 2026-12-08, which did not exist when the watching was fixed (wave 45) | an observation and no test: frozen and built; eight read dates through 2028-11-10, judged once, at the last; nothing it shows can qualify a rule |
 
 ## 2. Why it changed
 

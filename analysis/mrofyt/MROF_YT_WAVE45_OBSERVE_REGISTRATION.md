@@ -306,3 +306,83 @@ up, when:
   trades of a rule; that can show a rule failing plainly, and it can
   show the five together only if they are much of what the ten years
   made them look.
+
+## Implementation record — 2026-12-06
+
+`mrofyt_observe45.py`, `tests_mrofyt_observe45.py` (40 tests), written
+against this file after it was frozen (commit 748f064) and before any
+observed session existed; verified on hand-built series and synthetic
+exports, never on market evidence. The rules the suite names are made
+up for it; none is a rule of the registry. Nothing above this line was
+changed.
+
+| registered | implemented as | precision |
+| --- | --- | --- |
+| §1 the registry | `load_registry`, `REGISTRY_SHA256` | the file's bytes are hashed before anything in it is read, and a file with another sha256 stops the read; a rule's name must be a rule of wave forty-four's menu written as that wave's tool writes it (`parse_rule`); a rule named twice stops the read; the rules keep the file's order and each carries its group |
+| §1 the rules | `observe`, with wave forty-four's `Ctx`, `quantities`, `states_of`, `calendar`, `keep` and `t_of`, wave forty's `Prices.at` and wave twenty-seven's s, all imported unchanged | nothing is copied or rewritten; a condition holds on the days all its terms hold; the suite sets every rule's trades beside wave forty-four's own board on the same bars |
+| §1 the files beside | `needs`, `load_beside` | only the files the registry's rules need are read: the market's index file for `iv`, `div`, `ivt` and `ivr`; the three index files for `ivx`; the yield's file for `dy1` and `ytr`; the events file for `notEvent`. A rule on another market's prices cannot be observed by this wave and stops the read |
+| §2 the observed sessions | `FIRST`, `observe` | the chain's trading days dated from 2026-12-08 to the read's last session. The quantities and their states are worked out over every session read, as their definitions need; a return is asked of forward days only, and the suite counts every call |
+| §2 a trade, y and d | `observe` | a full day (it has a P(16:00)), the condition holds, the stretch has both prices, the day has an s; y is the side times the stretch's return times its first price, less the round trip; d is counted on every forward day, full or not |
+| §2 holding anyway, x and t | `observe`, wave forty-four's `keep` and `t_of` | b is over every forward day on which the stretch has a return and an s, full or not, as in wave forty-four's record; x is the whole number of 256ths nearest to it |
+| §3 the reads | `READS`, `read`, `next_day`, `main` | the refusal stands at the calendar day after the read's last session for the call and is put back whatever happens; "exports that go past" means the files held a session from that day on, refused unread; read k needs reads 1 to k − 1 on the ledger |
+| §3 the ending | `main` with `--end`, `ended` | recorded once; after it no read is made |
+| §4 what is tracked | `money`, `profit_factor`, `sharpe`, `drawdown`, `observe` | points of one contract; dollars are 20 times the points; a year is 252 over D; the running sum starts at 0 and reaching its highest value again ends a time under; the first question's chance is one-sided and needs 30 trades and some spread |
+| §5 luck | `t_rule`, `t_together`, `rotations`, `chance`, `luck` | forward day i takes the result of forward day i − k, counted modulo D; k runs from 20 to D − 20, both included; a rotation in which a rule has no two trades or no spread has no t and is left out of both counts; a rule without a t of its own has no chance |
+| §6 the judgment | `holm`, `judge`, `judgment`, `observe` | at the eighth read only, from the report's own figures; a rule without a chance counts 1; equal chances keep the registry's order; exactly 0.025 is SHOWN |
+| §7 beside | `observe`, `word`, `correlation`, `text` | the word needs 30 trades, and exactly two and a half standard errors below 0 is still WEAK; two rules both trade on a day each has a trade; the correlation is over all D forward days; a group's series is the sum of its rules' d |
+| §8 the stops | `main`, `observe` | before anything is read: a read that is none, a report that cannot be written, an ending or the same read on the ledger, a read out of order, the registry, a file beside that is not given. After the bars are read, in this order: a session after the last one; exports that do not go past it; fewer than 320 trading days before the window; fewer than 85 in 100 of its weekdays; a hole reaching into the window (always), an older one (unless `--gaps-ok`); gate 1; a file beside that does not reach the trading day before the last forward day. A stop records nothing |
+| §9 the ledger | `record_read`, `entries`, `main` | this wave's entries carry its own version, and other waves' entries are not counted; a read is on record before anything of it is shown; at the eighth read the entry holds the words of the judgment and the rules SHOWN |
+
+**Three things the building showed about the reads.** None changes what
+is registered; all are written here before any read is made.
+
+- *The first two reads are short.* A chance against luck needs 120
+  forward days, and the window reaches them only at the third read.
+  At the first read a rule may have fewer than 30 trades, and the
+  first question then has no answer there either. An empty column at
+  those reads is the registration at work and not a fault.
+- *How far back the files must go.* The stop asks for 320 trading days
+  before 2026-12-08, which is about September 2025. A state needs a
+  quantity's 250 earlier values; the rest is room for the quantities
+  that are themselves built from earlier days.
+- *What the luck of five rules is worth.* With about 480 forward days
+  there are about 440 rotations, so the smallest chance a rule can
+  show is about 1 in 440, below what Holm's first step asks (0.005).
+  The judgment can therefore be reached; with far fewer forward days
+  it could not, and the stop on the window's weekdays guards that.
+
+**Against deliberate breaks, before any observed session existed.** The
+tool was broken on purpose 126 times, one break at a time, each in a
+complete copy of the repository, and the suite was run against each. 123
+were caught: 118 by a check that failed and 5 because the suite stopped
+with an error. Three were not: the longest time under taken from the
+last fall alone, the deepest fall's dollars left as points, and the
+judgment given the result before costs in place of the net result. Each
+was something the suite did not yet hold, and not a fault of the tool.
+The suite was given a case of each: a series whose earlier fall is the
+longer one, with the fall worked out apart day by day; the fall in
+dollars against the list of trades; and the judgment made from a report
+built by hand. For the last, the tool's judgment was put in a function
+of its own that reads the report, and a date in the printed report was
+written with dashes; no figure of a report changed, and the rehearsal's
+eight reports made with the tool before and after are the same byte for
+byte. Two breaks of that function were added, and all 128 were run
+against the tool and the suite as they stand: 123 were caught by a check
+that failed and 5 because the suite stopped with an error. None was
+missed.
+
+**Dry run, on synthetic data only.** NQ was written as made-up
+one-minute bars from 2025-06 to 2028-12, the listed holidays kept as
+days without a session or as short sessions, with made-up files beside
+for what the registry's rules need. The tool was run with every
+registered number unchanged and with the registry file itself, on a copy
+of the operator's ledger, laid out as on the operator's PC. A read from
+exports that end on its own last session stopped; an edited copy of the
+registry was refused; a read without a file beside that a rule needs
+stopped; the third read asked before the first stopped. The eight reads
+then ran in order, each recorded before it was shown; the first given a
+second time was refused and its report kept. The eighth read made the
+judgment: nothing SHOWN, as it should be where there is nothing; a ninth
+attempt was refused. The whole was run twice, and the reports of the two
+runs are the same byte for byte. This shows that the code does what this
+file says; it says nothing about the market.
