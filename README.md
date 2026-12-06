@@ -122,7 +122,7 @@ What defines it:
   not tested again on data that judged them, and no variant made. The forward record goes
   on as registered.
 
-| Tool | Asks | Where it stands (verdicts; manifest Amendments 52 to 101) |
+| Tool | Asks | Where it stands (verdicts; manifest Amendments 52 to 102) |
 |---|---|---|
 | The forecast | how far will the market move today | held on markets it had not seen; on months no range tool had read, the longer version was not better than the plain one (the three past ranges), so the describing tool starts from the plain one |
 | The rules | which way | of fifteen screened, one (weakness at the close) is tracked forward with no orders; the noise-area rule continues only as a narrower claim under the same forward test; the opening-range rule is dropped; twenty-five new rules of the project's own for NQ are fixed exactly and judged (wave forty-two): none passes, and all are dropped; nineteen more (batch two, wave forty-three) are fixed exactly and judged: none passes, and all are dropped; a million rules from one fixed menu, with the luck of a million tries measured and taken out (wave forty-four), are frozen and built, and every market of it has been read once; its decision is still to be made; five rules that did not pass it are watched forward, as an observation that can qualify nothing (wave forty-five) |
@@ -420,12 +420,12 @@ cd analysis/mrofyt  && for f in tests_*.py; do python3 "$f" | tail -1; done   # 
 cd analysis/godseye && python3 tests_godseye.py                               # 46 checks
 ```
 
-At the current commit those 1350 checks all pass from the repository. The review package
+At the current commit those 1350 checks all pass, both from the repository and from inside
+the unzipped review package
 ([`REVIEW_PACKAGE_MANIFEST_v01_6_7.md`](analysis/mrofyt/REVIEW_PACKAGE_MANIFEST_v01_6_7.md)
-pins every file by SHA-256) is V65, built before the newest suite: its 1310 checks
-pass from inside it, and the next package carries the rest. Four historical suites
-(MGSD, MOFAD, MTF, VTBS) need the canonical 1-minute dataset, which is never committed,
-so they stop at their first real-data check in a fresh clone. Every other Python suite runs, and all pass except one
+pins every file by SHA-256). Four historical suites (MGSD, MOFAD, MTF, VTBS) need the
+canonical 1-minute dataset, which is never committed, so they stop at their first
+real-data check in a fresh clone. Every other Python suite runs, and all pass except one
 known, deliberate check in `tests_nmae_precondition.py` (18/19). That check compares an
 immutable 78-row historical ontology snapshot with the current 99-row registry; it
 correctly reports the difference and exits nonzero. The last full run with the dataset
@@ -480,7 +480,7 @@ capture installation and operation.
   inputs uncomputed, so it cannot fire on real data. A4 runs with one of its two
   alternative residual inputs uncomputed.
 - Twenty-three registered waves sit on the runner through observation hooks (see
-  `analysis/mrofyt/REVIEW_PACKAGE_MANIFEST_v01_6_7.md`, Amendments 18–101). On DEV, wave
+  `analysis/mrofyt/REVIEW_PACKAGE_MANIFEST_v01_6_7.md`, Amendments 18–102). On DEV, wave
   six's L2 (fade the failed break of a daily range level when the order flow turns) is
   the one idea with support: 57 trades, +6.15 points a trade net of costs, most of it from
   one session. Wave fourteen fixes the first L2 signal at each level per session as the
@@ -619,7 +619,7 @@ capture installation and operation.
   Amendment 101).
   `mrofyt_checkpoint.py` (V40, extended through V47) runs every recordings test on one
   read, each wave's report byte-identical to its own command; `--nq-only` reads NQ
-  alone, about half the work. Package V65: 1264/1264 research checks and 46/46
+  alone, about half the work. Package V66: 1304/1304 research checks and 46/46
   dashboard checks from inside the zip.
 - The capture drive recorded file-system damage in two depth files after a disconnect on
   2026-09-22. The audit and recovery tools set those runs aside rather than reading

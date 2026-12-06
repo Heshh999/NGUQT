@@ -86,7 +86,7 @@ twenty-nine a registration is committed before its tool is written.
   no variant made. The forward record goes on as registered.
 - **No order is authorized by any verdict.**
 
-**What it has produced so far** (verdicts; manifest Amendments 52 to 101)
+**What it has produced so far** (verdicts; manifest Amendments 52 to 102)
 
 | Question | Verdict |
 | --- | --- |
