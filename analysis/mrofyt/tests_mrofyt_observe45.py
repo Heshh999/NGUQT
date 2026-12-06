@@ -160,6 +160,20 @@ t('H2b: the profit factor is the trades above 0 over the size of those '
   O.profit_factor([1, 2, 0]) is None and O.profit_factor([]) is None and
   O.profit_factor([-1, -2]) == 0.0)
 ds2 = [1.0, 0.0, -1.0, 2.0, 0.0, 0.0]
+
+
+def plain_fall(ds):
+    """The deepest fall and the longest time under, day by day."""
+    runs = [sum(ds[:j + 1]) for j in range(len(ds))]
+    deep, longest, cur = 0.0, 0, 0
+    for j, r_ in enumerate(runs):
+        high = max([0.0] + runs[:j + 1])
+        deep = max(deep, high - r_)
+        cur = cur + 1 if r_ < high else 0
+        longest = max(longest, cur)
+    return deep, longest
+
+
 t('H2c: the Sharpe ratio is the mean of every forward day\'s result, the '
   'days without a trade counting 0, over its standard deviation (D - 1), '
   'times the root of 252',
@@ -173,7 +187,11 @@ t('H2d: the deepest fall is the most the running sum stands below its '
   O.drawdown([-1, -1, 4]) == (2.0, 2) and
   O.drawdown([1, 2, 3]) == (0.0, 0) and O.drawdown([]) == (0.0, 0) and
   O.drawdown([2, -2, 2, -1, 1]) == (2.0, 1) and
-  O.drawdown([-1, 0, 0, 0]) == (1.0, 4))
+  O.drawdown([-1, 0, 0, 0]) == (1.0, 4) and
+  O.drawdown([1, -1, -1, -1, 3, -1, 2]) == (3.0, 3) and
+  all(O.drawdown(v) == plain_fall(v) for v in (
+      [1, -2, -1, 3, -1, -1, -1, 5], [1, -1, -1, -1, 3, -1, 2],
+      [0.5, -0.25, 0.25, -1.5, 2.0, -0.5, -0.5, 0.25, 1.0, -3.0])))
 se_w = statistics.stdev([-1.0, 1.0] * 15) / math.sqrt(30)
 t('H2e: the word on a rule\'s trades, to read only: with 30 or more, IN '
   'LINE above 0, WEAK at or below 0 within two and a half standard '
@@ -183,6 +201,12 @@ t('H2e: the word on a rule\'s trades, to read only: with 30 or more, IN '
   O.word([x - 2.4 * se_w for x in [-1.0, 1.0] * 15]) == O.WEAK and
   O.word([x - 2.6 * se_w for x in [-1.0, 1.0] * 15]) == O.COLLAPSED and
   O.word([5.0] * 29) == O.TOO_FEW and O.word([]) == O.TOO_FEW)
+old_se = O.WORD_SE
+O.WORD_SE = 0.0
+on_the_line = O.word([-1.0, 1.0] * 15)           # a mean of exactly 0
+O.WORD_SE = old_se
+t('H2e2: a mean exactly on the line is still WEAK, not COLLAPSED',
+  on_the_line == O.WEAK)
 t('H2f: how two daily series move together is their plain correlation',
   near(O.correlation([1, 2, 3, 4], [2, 4, 6, 8]), 1.0) and
   near(O.correlation([1, 2, 3, 4], [4, 3, 2, 1]), -1.0) and
@@ -319,6 +343,41 @@ t('H4b: a rule is SHOWN when its adjusted chance is 0.025 or less and its '
   j4c[1] == [O.NOT_SHOWN] * 5 and j4c[2] == O.TOGETHER and
   j4d[1] == [O.NOT_SHOWN] * 5 and j4d[2] == O.NOT_SHOWN and
   O.judge([cand(0.9)] * 5, None)[2] == O.NOT_SHOWN)
+
+
+
+def row4(name, ch, net, dbl, before=50.0, money_p=0.0001):
+    return dict(rule=name, chance_against_luck=ch, net_points=net,
+                net_points_costs_doubled=dbl, net_points_before_costs=before,
+                money_p=money_p)
+
+
+rows4 = [row4('a', 0.004, 9.0, 4.0), row4('b', 0.004, 9.0, -4.0),
+         row4('c', 0.6, 9.0, 4.0), row4('d', None, 9.0, 4.0),
+         row4('e', 0.9, -9.0, -14.0)]
+
+
+def rep4(rows, together, first=0.9):
+    return dict(rules=rows, together=dict(chance_against_luck=together,
+                                          t=3.0, net_points_costs_doubled=1))
+
+
+jr4 = O.judgment(rep4(rows4, 0.01))
+t('H4c: the judgment of a read is made from its rules\' chances against '
+  'their own luck, never the first question\'s, and from their net '
+  'points as registered and with costs doubled, never before costs; it '
+  'names the rules SHOWN',
+  list(jr4['rules']) == ['a', 'b', 'c', 'd', 'e'] and
+  [v['word'] for v in jr4['rules'].values()] ==
+  [O.SHOWN, O.NOT_SHOWN, O.NOT_SHOWN, O.NOT_SHOWN, O.NOT_SHOWN] and
+  near(jr4['rules']['a']['adjusted_chance'], 0.02) and
+  near(jr4['rules']['d']['adjusted_chance'], 1.0) and
+  jr4['shown'] == ['a'] and jr4['together'] == O.NOT_SHOWN and
+  O.judgment(rep4(rows4[:1] + rows4[2:4], 0.01))['together'] == O.TOGETHER
+  and O.judgment(rep4(rows4[:1] + rows4[2:4], 0.03))['together'] ==
+  O.NOT_SHOWN and
+  O.judgment(rep4([row4('a', 0.9, 9.0, 4.0)] + rows4[2:4],
+                  0.01))['shown'] == [])
 
 # ---------------------------------------------------------------------
 # H5: the registry, and what its rules need
@@ -479,7 +538,10 @@ LEDGER = os.path.join(WORK, 'ledger.json')
 OTHER_WAVES = [                                  # already on the ledger
     dict(version=K.W44_VERSION, part='market', market='NQ', at='-'),
     dict(version='MROF-YT-W39-SHADOW-1.0', part='forward', read=1,
-         market='NQ', at='-')]
+         market='NQ', at='-'),
+    dict(version='SOME-OTHER-WAVE', part='observe', read=1, market='NQ',
+         at='-'),
+    dict(version='SOME-OTHER-WAVE', part='ended', at='-')]
 with open(LEDGER, 'w') as fh_:
     json.dump(dict(reads=OTHER_WAVES), fh_)
 
@@ -526,12 +588,13 @@ def apart(ctx, board, rid, last):
         if pa and pb and s_:
             gs.append((pb / pa - 1.0) / s_)
     bench = sum(gs) / len(gs)
-    cond_f, xs, ys, ds, hold = [], [], [], [], []
+    cond_f, xs, ys, ds, hold, hold_d = [], [], [], [], [], []
     for i in fwd:
         pa, pb, s_ = ctx.P(i, a), ctx.P(i, b), ctx.vol.get(ctx.ses[i])
         on = bool(mask >> i & 1)
         cond_f.append(on)
         x = y = None
+        hold_d.append(side * (pb - pa) - 0.5 if pa and pb else 0.0)
         if pa and pb:
             hold.append(side * (pb - pa) - 0.5)
             if ctx.full(i) and s_:
@@ -544,7 +607,7 @@ def apart(ctx, board, rid, last):
         xs.append(x)
         ds.append(0.0 if y is None else y)
     return dict(fwd=fwd, cond=cond_f, xs=xs, ys=ys, ds=ds, hold=hold,
-                rows=rows)
+                hold_d=hold_d, rows=rows)
 
 
 # ---------------------------------------------------------------------
@@ -583,7 +646,8 @@ t('H6a: the read runs, is recorded before it is shown, and its report '
   [e.get('read') for e in mine()] == [1] and mine()[0]['n'] == 5 and
   mine()[0]['first'] == '20261208' and mine()[0]['last'] == O.READS[1] and
   'read recorded' in txt1 and
-  jload(LEDGER)['reads'][:2] == OTHER_WAVES)
+  jload(LEDGER)['reads'][:4] == OTHER_WAVES and
+  CX.REFUSE_FROM == '20260701')
 t('H6b: no result of a session before 2026-12-08 is computed: a return '
   'is asked only of forward days, and the report holds no earlier day',
   asked and min(asked) == first_fwd and
@@ -593,7 +657,7 @@ ok6c = True
 for rid, _g in RULES5:
     a_, r_ = ap1[rid], rows1[rid]
     n_ = len(a_['ys'])
-    deep_, under_ = O.drawdown(a_['ds'])
+    deep_, under_ = plain_fall(a_['ds'])
     ok6c = ok6c and r_['trades'] == n_ > 0 and \
         near(r_['net_points'], sum(a_['ys']), 1e-6) and \
         near(r_['net_dollars'], 20 * sum(a_['ys']), 1e-6) and \
@@ -606,6 +670,7 @@ for rid, _g in RULES5:
         near(r_['sharpe'], statistics.mean(a_['ds']) /
              statistics.stdev(a_['ds']) * math.sqrt(252), 1e-3) and \
         near(r_['deepest_fall_points'], deep_, 1e-6) and \
+        near(r_['deepest_fall_dollars'], 20 * deep_, 1e-6) and \
         r_['longest_days_under'] == under_ and \
         near(r_['share_of_days_traded'], n_ / float(d1), 1e-3) and \
         near(r_['trades_a_year'], n_ * 252 / float(d1), 1e-3) and \
@@ -638,6 +703,10 @@ for rid, _g in RULES5:
         near(r_['t_x'], naive_t(a_['cond'], a_['xs']), 1e-3) and \
         r_['holding_anyway']['days'] == len(a_['hold']) and \
         near(r_['holding_anyway']['net_points'], sum(a_['hold']), 1e-6) and \
+        near(r_['holding_anyway']['net_points_a_year'],
+             sum(a_['hold']) * 252 / d1, 1e-6) and \
+        near(r_['holding_anyway']['sharpe'], O.sharpe(a_['hold_d']), 1e-3) \
+        and \
         r_['chance_against_luck'] is None and \
         r_['side'] == ('long' if rid.endswith(':L') else 'short')
 t('H6d: beside: the share of winners, the mean win and loss, the best '
@@ -646,6 +715,10 @@ t('H6d: beside: the share of winners, the mean win and loss, the best '
   'on every forward day; below 120 forward days no chance is given',
   ok6d and r1['rotations'] == 0 and
   r1['together']['chance_against_luck'] is None and
+  near(r1['together']['net_points_costs_doubled'],
+       sum(sum(a_['ys']) - 0.5 * len(a_['ys']) for a_ in ap1.values()),
+       1e-6) and
+  any(len(a_['hold']) != d1 for a_ in ap1.values()) and
   near(r1['together']['t'],
        naive_tog([a_['cond'] for a_ in ap1.values()],
                  [a_['xs'] for a_ in ap1.values()]), 1e-3))
@@ -670,7 +743,8 @@ t('H6e: for every pair of rules the share of forward days both trade and '
   g1['rules'] == [RULES5[0][0], RULES5[1][0]] and
   near(g1['net_points'], sum(tot_g1), 1e-6) and
   near(g1['sharpe'], O.sharpe(tot_g1), 1e-3) and
-  near(g1['deepest_fall_points'], O.drawdown(tot_g1)[0], 1e-6) and
+  near(g1['deepest_fall_points'], plain_fall(tot_g1)[0], 1e-6) and
+  g1['longest_days_under'] == plain_fall(tot_g1)[1] and
   r1['groups']['G2']['rules'] == [RULES5[2][0]])
 t('H6f: the text says what this is and is not, shows every rule with '
   'what is tracked, and judges nothing at an early read',
@@ -754,11 +828,89 @@ t('H7c: a read stops when a file beside that a rule needs is missing or '
   rc_y == 2 and "the ten-year yield's file holds no value dated" in txt_y
   and rc_iv == 2 and 'RVXCLS.csv holds no value dated' in txt_iv and
   rc_noy == 2 and 'give --yield' in txt_noy)
+BREAK_DAYS = weekdays(D(2020, 12, 1), D(2020, 12, 11))
+STAMPS = make(os.path.join(WORK, 'NQ_stamps'), 45, SPAN)
+with open(os.path.join(STAMPS, 'NQ 12-27.Last.txt'), 'a') as fh_:
+    for d_ in BREAK_DAYS:                        # bars inside the daily break
+        for mm_ in list(range(570, 960)) + list(range(1020, 1040)):
+            fh_.write('%s;%r;%r;%r;%r;%d\n' % (stamp(d_, mm_), 20000.0,
+                                               20000.25, 19999.75, 20000.0,
+                                               900))
+rc_st, txt_st = run(*args(2, STAMPS, '--gaps-ok'))
+t('H7c2: a read stops when the time stamps fail wave forty-two\'s gate 1',
+  rc_st == 2 and 'the time stamps are not UTC bar ends' in txt_st)
 t('H7d: a stop computes nothing, records nothing and uses nothing up',
   open(LEDGER, 'rb').read() == before7 and not os.path.exists(out_of(2)) and
   all('Nothing was' in x or 'REFUSED' in x for x in (
       txt_skip, txt_bad, txt_reg, txt_short, txt_few, txt_thin, txt_hole,
       txt_old, txt_y, txt_iv, txt_noy, txt_out, txt_gate)))
+LEDGER3 = os.path.join(WORK, 'ledger3.json')
+
+
+def run3(*argv):
+    return said_by(lambda: O.main(list(argv), ledger=LEDGER3))
+
+
+YEXACT = write_series(os.path.join(WORK, 'exact', 'DGS10.csv'), 'DGS10', 7,
+                      4.0, 0.04, last=D(2027, 2, 4), mult=False)
+YDAY = write_series(os.path.join(WORK, 'day', 'DGS10.csv'), 'DGS10', 7,
+                    4.0, 0.04, last=D(2027, 2, 3), mult=False)
+rc_x1, _txt = run3(*args(1))
+rc_xd, txt_xd = run3(*(args(2)[:8] + (YDAY,) + args(2)[9:]))
+rc_x2, _txt = run3(*(args(2)[:8] + (YEXACT,) + args(2)[9:]))
+t('H7c3: a file beside that ends on the trading day before the read\'s '
+  'last session reaches; one that ends a day earlier does not',
+  rc_x1 == 0 and rc_xd == 2 and 'holds no value dated 20270204' in txt_xd
+  and rc_x2 == 0 and [e.get('read') for e in mine(LEDGER3)] == [1, 2])
+EVREG, sha_ev = write_registry(os.path.join(WORK, 'events_reg.json'),
+                               (('notEvent@1000-1600:L', 'G1'),
+                                ('m1030.A@1100-1300:L', 'G2')))
+
+
+def write_events(path, last):
+    with open(path, 'w') as fh:
+        fh.write('date,kind,source\n')
+        for kind, dom in (('NFP', 4), ('CPI', 11), ('FOMC', 17)):
+            for d_ in weekdays(D(2026, 5, 1), last):
+                if d_.day in (dom, dom + 1, dom + 2) and d_.weekday() == 2:
+                    fh.write('%s,%s,synthetic\n' % (d_.isoformat(), kind))
+    return path
+
+
+EV_LONG = write_events(os.path.join(WORK, 'events.csv'), D(2027, 8, 31))
+EV_SHORT = write_events(os.path.join(WORK, 'events_short.csv'),
+                        D(2026, 12, 31))
+LEDGER4 = os.path.join(WORK, 'ledger4.json')
+
+
+def run4(*argv):
+    return said_by(lambda: O.main(list(argv), ledger=LEDGER4))
+
+
+O.REGISTRY_SHA256 = sha_ev
+ev_args = (NQ, '--read', '1', '--registry', EVREG, '--out',
+           os.path.join(OUT, 'w45_ev.json'))
+rc_e0, txt_e0 = run4(*ev_args)
+rc_e1, txt_e1 = run4(*(ev_args + ('--events', EV_SHORT)))
+rc_e2_, txt_e2_ = run4(*(ev_args + ('--events', EV_LONG)))
+O.REGISTRY_SHA256 = sha5
+rev = jload(os.path.join(OUT, 'w45_ev.json')) if rc_e2_ == 0 else None
+ev_days = {l.split(',')[0].replace('-', '')
+           for l in open(EV_LONG).read().split('\n')[1:] if l}
+ctx_e, _b = world(O.READS[1])
+want_ev = [s_ for i_, s_ in enumerate(ctx_e.ses)
+           if O.FIRST <= s_ <= O.READS[1] and s_ not in ev_days and
+           ctx_e.full(i_) and ctx_e.P(i_, 600) and ctx_e.P(i_, 960)]
+t('H7c4: a rule on the events needs the events file, and one that '
+  'reaches the read; with it the rule trades on every full forward day '
+  'that is not an event day, and only the files that are needed are '
+  'asked for',
+  rc_e0 == 2 and 'give --events' in txt_e0 and
+  rc_e1 == 2 and 'the events file holds no' in txt_e1 and
+  rc_e2_ == 0 and rev['beside'] == ['events'] and
+  rev['rules'][0]['trades'] == len(want_ev) > 5 and
+  len(want_ev) < rev['forward_days'] - 1 and
+  [e.get('read') for e in mine(LEDGER4)] == [1])
 rc_old2, _txt = run(*args(2, OLD, '--gaps-ok'))
 t('H7e: with --gaps-ok an older hole is read past, and the read is then '
   'made and recorded like any other',

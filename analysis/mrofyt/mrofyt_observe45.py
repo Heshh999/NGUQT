@@ -345,6 +345,24 @@ def judge(rules, together_chance):
     return adj, words, tog
 
 
+def judgment(rep):
+    """The judgment of the eighth read from its report: each rule's
+    chance against its own luck, its net points and its net points with
+    costs doubled, and the chance of the rules together."""
+    rows = rep['rules']
+    adj, words, tog = judge(
+        [dict(chance=r['chance_against_luck'], net=r['net_points'],
+              net_doubled=r['net_points_costs_doubled']) for r in rows],
+        rep['together']['chance_against_luck'])
+    return collections.OrderedDict((
+        ('rules', collections.OrderedDict(
+            (r['rule'], collections.OrderedDict((
+                ('adjusted_chance', _r(a, 6)), ('word', w))))
+            for r, a, w in zip(rows, adj, words))),
+        ('together', tog),
+        ('shown', [r['rule'] for r, w in zip(rows, words) if w == SHOWN])))
+
+
 # ---------------------------------------------------------------------
 # one read
 # ---------------------------------------------------------------------
@@ -580,18 +598,7 @@ def observe(path, k, rules, iv_dir=None, yield_path=None, events_path=None,
         ('judged', k == LAST_READ), ('judgment', None),
         ('n_rules', len(rows))))
     if k == LAST_READ:
-        adj, words, tog = judge(
-            [dict(chance=r['chance_against_luck'], net=r['net_points'],
-                  net_doubled=r['net_points_costs_doubled']) for r in rows],
-            tog_ch)
-        rep['judgment'] = collections.OrderedDict((
-            ('rules', collections.OrderedDict(
-                (r['rule'], collections.OrderedDict((
-                    ('adjusted_chance', _r(a, 6)), ('word', w))))
-                for r, a, w in zip(rows, adj, words))),
-            ('together', tog),
-            ('shown', [r['rule'] for r, w in zip(rows, words)
-                       if w == SHOWN])))
+        rep['judgment'] = judgment(rep)
     return rep
 
 
@@ -626,7 +633,8 @@ def text(rep):
          'observed sessions %s: %d trading days (of %d weekdays)' % (
              _span(rep['window']), rep['forward_days'], rep['weekdays']),
          'read for states only, with no result computed: %d trading days '
-         'before %s' % (rep['history_days'], rep['window'][0]),
+         'before %s-%s-%s' % (rep['history_days'], rep['window'][0][:4],
+                              rep['window'][0][4:6], rep['window'][0][6:]),
          'round trip %.2f points; a point is %d dollars (one NQ contract)'
          % (rep['round_trip'], rep['point_dollars']),
          '']
